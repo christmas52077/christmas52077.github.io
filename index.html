@@ -553,6 +553,38 @@
     .foot-links a { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; word-break: break-word; }
     .faq-a, .legal, .legal-box, .note, .tile p, .tile h3, .sec-lead { overflow-wrap: anywhere; }
     .tools-note { margin-top: 18px; }
+    .hero-guide { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); gap: 8px 18px; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.55; }
+    .hero-guide div { min-width: 0; }
+    .hero-guide dt { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--muted); }
+    .hero-guide dd { margin: 2px 0 0; }
+    .compare, .preview { margin-top: 32px; scroll-margin-top: calc(var(--header-h) + 12px); }
+    .preview { margin: 4px 0 24px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+    .cmp { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+    .cmp th, .cmp td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+    .cmp thead th { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--muted); font-weight: 500; }
+    .cmp tbody th { font-family: var(--serif); font-weight: 600; }
+    .cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
+    .buy-notes { margin: 14px 0 0; padding-left: 1.2em; font-size: 14px; color: var(--muted); }
+    .buy-notes li { margin: 4px 0; }
+    .pv-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16em), 1fr)); gap: 12px; }
+    .pv-card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .pv-src { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--muted); margin: 0; }
+    .pv-word { font-family: var(--serif); font-size: 22px; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+    .pv-ex { margin: 0; font-style: italic; overflow-wrap: anywhere; }
+    .pv-ans { margin: 4px 0 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+    .pv-ans p { margin: 0 0 4px; }
+    .pv-btn { align-self: flex-start; margin-top: auto; min-height: 44px; }
+    .pv-dl { margin: 14px 0 0; }
+    .btn, .btn-x { min-height: 44px; }
+    @media (max-width: 560px) {
+      .cmp thead { display: none; }
+      .cmp, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; width: 100%; }
+      .cmp tr { border-bottom: 1px solid var(--line); padding: 6px 0; }
+      .cmp tr:last-child { border-bottom: 0; }
+      .cmp th, .cmp td { border: 0; padding: 4px 14px; }
+      .cmp td::before { content: attr(data-label) "："; color: var(--muted); font-size: 12px; }
+    }
     .tool-group { margin-top: 26px; }
     .tool-group:first-of-type { margin-top: 8px; }
     .group-title { font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 2px; }
@@ -663,8 +695,17 @@
               <p>给在国内或海外学习西语的中文使用者。需要系统补词，或要在墨西哥和拉美现场沟通时，也可以从这里开始。释义、搭配和场景批注都是中文。</p>
               <p>词包含全阶核心 5,113 词，以及拉美实战 358 条核心词句；交付格式为可导入 CSV 和 A4 可打印 PDF。词包是练习材料，学得怎样取决于你自己的练习量，这里不做效果承诺。</p>
             </div>
+            <dl class="hero-guide">
+              <div><dt>是什么</dt><dd>中文释义的西语词包：可导入 CSV + A4 可打印 PDF。</dd></div>
+              <div><dt>适合谁</dt><dd>在国内或海外学西语的中文使用者，尤其要在墨西哥和拉美现场沟通的人。</dd></div>
+              <div><dt>解决什么</dt><dd>系统补词，以及收银、管理、防损、谈判等现场词句。</dd></div>
+              <div><dt>免费试读</dt><dd>50 条精选 CSV，页面上可先翻 4 条，直接下载，不用留邮箱。</dd></div>
+              <div><dt>怎么选</dt><dd>打基础看版本 1；柜台和店务沟通看版本 2；两套都要看版本 3。</dd></div>
+            </dl>
             <div class="cta-row">
               <a class="btn btn-inv" href="https://jinglebellz.gumroad.com/l/wvvxw" rel="noopener noreferrer" target="_blank">查看《破局西语》词包</a>
+              <a class="btn btn-ghost" href="#preview">免费试读 50 条</a>
+              <a class="btn btn-ghost" href="#compare">怎么选版本</a>
             </div>
           </div>
           <div class="tile tile-yellow s-4">
@@ -755,35 +796,28 @@
               <a class="btn btn-inv" href="https://jinglebellz.gumroad.com/l/wvvxw" rel="noopener noreferrer" target="_blank">购买《破局西语》词包</a>
             </div>
           </article>
-          <article class="tile s-4">
-            <p class="kicker">版本 1</p>
-            <h3>5,113 核心词单买版</h3>
-            <p>CSV + 可打印 PDF。不含 120 条增补包。</p>
-            <div class="card-foot">
-              <span class="price">$9.9</span>
-              <a class="link-go" href="https://jinglebellz.gumroad.com/l/wvvxw" rel="noopener noreferrer" target="_blank">在 Gumroad 查看 ↗</a>
-            </div>
-          </article>
-          <article class="tile s-4">
-            <p class="kicker">版本 2</p>
-            <h3>拉美实战单买版</h3>
-            <p>358 条核心词句的 CSV + 可打印 PDF，并赠送 120 条「墨西哥一线实景增补包」，合计 478 条。</p>
-            <div class="card-foot">
-              <span class="price">$9.9</span>
-              <a class="link-go" href="https://jinglebellz.gumroad.com/l/wvvxw" rel="noopener noreferrer" target="_blank">在 Gumroad 查看 ↗</a>
-            </div>
-          </article>
-          <article class="tile s-4">
-            <p class="kicker">版本 3</p>
-            <h3>两套全拿终极合购版</h3>
-            <p>全部 4 个核心文件，并赠送 120 条增补包。</p>
-            <div class="card-foot">
-              <span class="price">$14.9</span>
-              <a class="link-go" href="https://jinglebellz.gumroad.com/l/wvvxw" rel="noopener noreferrer" target="_blank">在 Gumroad 查看 ↗</a>
-            </div>
-          </article>
         </div>
-        <p class="note">数字文件属于可即时下载的虚拟商品，一经购买下载，原则上不支持无理由退款。如遇文件损坏、无法打开或导入异常，凭订单号在 X 联系 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">@christmas52077</a>，会免费补发并协助解决。也可通过 Gumroad 订单回执邮件联系。</p>
+        <div class="compare" id="compare">
+          <h3 class="group-title">版本对比与购买指南</h3>
+          <p class="group-sub">价格以购买页为准。三个版本都在同一个 Gumroad 购买页里选择。</p>
+          <div class="table-wrap" role="region" aria-label="版本对比表" tabindex="0">
+            <table class="cmp">
+              <thead><tr><th scope="col">版本</th><th scope="col">内容</th><th scope="col">120 条增补</th><th scope="col">价格（USD）</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">版本 1 · 5,113 核心词单买版</th><td data-label="内容">5,113 核心词，CSV + 可打印 PDF</td><td data-label="120 条增补">不含</td><td data-label="价格（USD）">$9.9</td></tr>
+                <tr><th scope="row">版本 2 · 拉美实战单买版</th><td data-label="内容">358 条实战核心词句，CSV + 可打印 PDF</td><td data-label="120 条增补">赠送，合计 478 条</td><td data-label="价格（USD）">$9.9</td></tr>
+                <tr><th scope="row">版本 3 · 两套全拿终极合购版</th><td data-label="内容">两套完整内容（全部 4 个核心文件）</td><td data-label="120 条增补">赠送</td><td data-label="价格（USD）">$14.9</td></tr>
+                <tr><th scope="row">免费 · 自检手册（试读版）</th><td data-label="内容">3 页可打印 PDF，不是医疗或营养建议</td><td data-label="120 条增补">—</td><td data-label="价格（USD）">$0+，自愿付费</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="buy-notes">
+            <li><strong>格式</strong>：CSV（UTF-8，可用 Excel 打开，或导入支持 CSV 的背词工具）；PDF 为 A4，可直接打印。</li>
+            <li><strong>适合</strong>：打基础选版本 1；柜台和店务沟通选版本 2；两套都要选版本 3。</li>
+            <li><strong>售后</strong>：文件损坏、打不开或导入异常，凭订单号在 X 联系 @christmas52077 免费补发；也可通过 Gumroad 订单回执邮件联系。</li>
+          </ul>
+          <div class="cta-row"><a class="btn btn-inv" href="https://jinglebellz.gumroad.com/l/wvvxw" rel="noopener noreferrer" target="_blank">去 Gumroad 选择版本</a></div>
+        </div>
       </section>
 
       <section class="section" id="free">
@@ -792,6 +826,13 @@
           <h2>免费资源</h2>
         </div>
         <p class="sec-lead">两份免费资源：一份可直接下载的 50 条词句试读包，和一份可打印的自检手册。</p>
+        <div class="preview" id="preview" aria-labelledby="pv-title">
+          <h3 class="group-title" id="pv-title">先翻 4 条：主动回忆试试</h3>
+          <p class="group-sub">内容直接读取自试读包 CSV 原文。先看西语，想一想意思，再点「看答案」。</p>
+          <ol class="pv-list" id="pv-list" aria-live="polite"><li class="pv-msg">正在读取试读包…</li></ol>
+          <noscript><p class="group-sub">需要启用 JavaScript 才能在页面上预览；也可以直接下载 CSV。</p></noscript>
+          <p class="pv-dl"><a class="btn btn-ghost" href="downloads/free-trial-50-mexico-spanish-v1.0.csv" download="免费试读体验包（50 条精选）_V1.0.csv">下载完整 50 条 CSV ↓</a></p>
+        </div>
         <div class="bento">
           <a class="tile tile-yellow s-6" href="downloads/free-trial-50-mexico-spanish-v1.0.csv" download="免费试读体验包（50 条精选）_V1.0.csv" type="text/csv">
             <p class="kicker">CSV · 免费 · 直接下载</p>
@@ -818,17 +859,17 @@
           <h3 class="group-title" id="tg-input">外语输入与口语</h3>
           <p class="group-sub">翻译辅助、一对一口语、学习辅助。</p>
           <div class="bento">
-            <a class="tile tool tile-blue s-4" href="https://immersivetranslate.com/zh-Hans/?via=christmas52077" rel="sponsored noopener" target="_blank">
+            <a class="tile tool s-4" href="https://immersivetranslate.com/zh-Hans/?via=christmas52077" rel="sponsored noopener" target="_blank">
               <p class="kicker">翻译</p>
               <h4>AI 沉浸式翻译（Immersive Translate）</h4>
               <p class="tile-go">前往官网 ↗</p>
             </a>
-            <a class="tile tool tile-yellow s-4" href="https://www.italki.com/affshare?ref=af26039816" rel="sponsored noopener" target="_blank">
+            <a class="tile tool s-4" href="https://www.italki.com/affshare?ref=af26039816" rel="sponsored noopener" target="_blank">
               <p class="kicker">口语</p>
               <h4>italki（一对一母语外教）</h4>
               <p class="tile-go">前往官网 ↗</p>
             </a>
-            <a class="tile tool tile-red s-4" href="https://tolt.link/burro" rel="sponsored noopener" target="_blank">
+            <a class="tile tool s-4" href="https://tolt.link/burro" rel="sponsored noopener" target="_blank">
               <p class="kicker">学习</p>
               <h4>ZeroSTUDY（高效学习辅助）</h4>
               <p class="tile-go">前往官网 ↗</p>
@@ -907,7 +948,7 @@
             <p class="faq-a">日常内容发布在 X：<a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">https://x.com/christmas52077</a> 。也在 Bluesky 同步：<a href="https://bsky.app/profile/christmas52077.bsky.social" rel="noopener noreferrer" target="_blank">https://bsky.app/profile/christmas52077.bsky.social</a> 。数字产品在 Gumroad 购买或领取。本站不公开私人邮箱、电话和住址。如需领取免费试读，在 Gumroad 填写邮箱即可收到下载链接。部分外链（含站内「常用工具」）可能含有推广分佣，不会因此增加你的费用。</p>
           </details>
         </div>
-        <div class="legal-box">
+        <div class="legal-box" id="legal">
           本站用于介绍已上线的数字产品。自检手册不是医疗或营养建议。产品价格以购买页为准。数字文件一经购买下载，原则上不支持无理由退款；如遇文件损坏、无法打开或导入异常，凭订单号在 X 联系 @christmas52077，会免费补发并协助解决，也可通过 Gumroad 订单回执邮件联系。部分外链可能包含推广分佣，不会增加你的费用；返佣用于维持工具订阅与内容输出。本站不公开私人邮箱、电话和住址。本站为纯静态页面，不主动收集访客表单数据（基础访问日志遵循托管平台政策）。
         </div>
       </section>
@@ -929,10 +970,8 @@
         <li><a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">x.com/christmas52077</a></li>
         <li><a href="https://bsky.app/profile/christmas52077.bsky.social" rel="noopener noreferrer" target="_blank">bsky.app/profile/christmas52077.bsky.social</a></li>
       </ul>
-      <p class="legal">本站用于介绍已上线的数字产品。自检手册不是医疗或营养建议。产品价格以购买页为准。</p>
-      <p class="legal">数字文件一经购买下载，原则上不支持无理由退款。如遇文件损坏、无法打开或导入异常，凭订单号在 X 联系 @christmas52077，会免费补发并协助解决。也可通过 Gumroad 订单回执邮件联系。</p>
-      <p class="legal">部分外链可能包含推广分佣，不会增加你的费用；返佣用于维持工具订阅与内容输出。本站不公开私人邮箱、电话和住址。</p>
-      <p class="legal">本站为纯静态页面，不主动收集访客表单数据（基础访问日志遵循托管平台政策）。</p>
+      <p class="legal">价格以购买页为准。退款、免责、推广分佣与隐私说明集中在「<a href="#legal">问答 · 说明</a>」。本站为纯静态页面，不主动收集访客表单数据。</p>
+      <p class="legal"><a href="learn/">学习指南（入门）</a></p>
       <p class="copy">© 2026 《破局西语》</p>
     </div>
   </footer>
@@ -984,6 +1023,60 @@
         mark(cur);
       }, { rootMargin: "-30% 0px -60% 0px", threshold: 0 });
       ids.forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    })();
+  </script>
+  <script>
+    (function () {
+      var list = document.getElementById("pv-list");
+      if (!list || !window.fetch) return;
+      var PICK = [6, 38, 47, 50];
+      /* RFC 4180：支持引号、字段内逗号与换行、"" 转义；去掉 UTF-8 BOM */
+      function parseCSV(text) {
+        if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+        var rows = [], row = [], field = "", i = 0, q = false, c;
+        while (i < text.length) {
+          c = text[i];
+          if (q) {
+            if (c === '"') { if (text[i + 1] === '"') { field += '"'; i += 2; continue; } q = false; i++; continue; }
+            field += c; i++; continue;
+          }
+          if (c === '"') { q = true; i++; continue; }
+          if (c === ",") { row.push(field); field = ""; i++; continue; }
+          if (c === "\r") { i++; continue; }
+          if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; i++; continue; }
+          field += c; i++;
+        }
+        if (field !== "" || row.length) { row.push(field); rows.push(row); }
+        return rows;
+      }
+      window.__pojuParseCSV = parseCSV;
+      function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+      fetch("downloads/free-trial-50-mexico-spanish-v1.0.csv").then(function (r) {
+        if (!r.ok) throw new Error(r.status); return r.text();
+      }).then(function (t) {
+        var rows = parseCSV(t);
+        list.textContent = "";
+        PICK.forEach(function (n, k) {
+          var r = rows[n]; if (!r || r.length < 6) return;
+          var li = el("li", "pv-card");
+          li.appendChild(el("p", "pv-src", r[0] + (r[2] ? " · " + r[2] : "")));
+          li.appendChild(el("p", "pv-word", r[1]));
+          if (r[4]) { var ex = el("p", "pv-ex", r[4]); ex.lang = "es"; li.appendChild(ex); }
+          li.querySelector(".pv-word").lang = "es";
+          var ans = el("div", "pv-ans"); ans.id = "pv-a" + k; ans.hidden = true;
+          ans.appendChild(el("p", null, "解释：" + r[3]));
+          if (r[5]) ans.appendChild(el("p", null, "例句翻译：" + r[5]));
+          var b = el("button", "btn btn-ghost pv-btn", "看答案"); b.type = "button";
+          b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", ans.id);
+          b.addEventListener("click", function () {
+            var open = ans.hidden; ans.hidden = !open;
+            b.setAttribute("aria-expanded", String(open)); b.textContent = open ? "收起答案" : "看答案";
+          });
+          li.appendChild(ans); li.appendChild(b); list.appendChild(li);
+        });
+      }).catch(function () {
+        list.textContent = ""; list.appendChild(el("li", "pv-msg", "预览暂时读取失败，可以直接下载完整 CSV。"));
+      });
     })();
   </script>
 </body>
