@@ -103,6 +103,19 @@
         }
       },
       {
+        "@type": "Product",
+        "name": "50 条墨西哥实战西语免费试读包（CSV）",
+        "description": "从全阶核心词汇 30 条、经商与生活实战 12 条、一线实景 8 条中精选的 50 条试读词句，UTF-8 带 BOM 的 CSV，直接下载。",
+        "url": "https://christmas52077.github.io/downloads/free-trial-50-mexico-spanish-v1.0.csv",
+        "offers": {
+          "@type": "Offer",
+          "url": "https://christmas52077.github.io/downloads/free-trial-50-mexico-spanish-v1.0.csv",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
         "@type": "FAQPage",
         "mainEntity": [
           {
@@ -119,6 +132,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Gumroad 上有三个版本。版本 1「5,113 核心词单买版」售价 $9.9，包含 CSV 和可打印 PDF，不含 120 条增补包。版本 2「拉美实战单买版」售价 $9.9，包含 358 条核心词句的 CSV 和可打印 PDF，并赠送 120 条「墨西哥一线实景增补包」，合计 478 条。版本 3「两套全拿终极合购版」售价 $14.9，包含全部 4 个核心文件和 120 条增补包。120 条增补包只随版本 2 和版本 3 赠送。价格如有变动，以 Gumroad 当期页面为准。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "有没有免费的西语试读材料可以先看？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "有。除了《35+ 精力稳态与家庭零内耗自检手册（免费试读版）》，还有一份「50 条墨西哥实战西语免费试读包」（CSV，UTF-8 带 BOM，可直接用 Excel 打开或导入）。50 条精选来自全阶核心词汇 30 条、经商与生活实战 12 条、一线实景 8 条，字段包括来源、单词、词性、解释、例句和例句翻译。直接下载，不用留邮箱：https://christmas52077.github.io/downloads/free-trial-50-mexico-spanish-v1.0.csv 。这是完整词包的一小部分，用来先试读，不替代词包。"
             }
           },
           {
@@ -532,6 +553,20 @@
     .foot-links a { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; word-break: break-word; }
     .faq-a, .legal, .legal-box, .note, .tile p, .tile h3, .sec-lead { overflow-wrap: anywhere; }
     .tools-note { margin-top: 18px; }
+    .tool-group { margin-top: 26px; }
+    .tool-group:first-of-type { margin-top: 8px; }
+    .group-title { font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 2px; }
+    .group-sub { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+    .tile h4 { font-family: var(--serif); font-size: 20px; line-height: 1.35; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 10px; overflow-wrap: anywhere; }
+    .tile { transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+    a.tile:hover, a.tile:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(26, 23, 20, 0.08); }
+    html[data-theme="dark"] a.tile:hover, html[data-theme="dark"] a.tile:focus-visible { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+    a.tile:hover .tile-go, a.tile:focus-visible .tile-go { text-decoration: underline; text-underline-offset: 3px; }
+    .nav-desk a[aria-current="true"], .nav-mob a[aria-current="true"], .foot-nav a[aria-current="true"] {
+      color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--accent);
+    }
+    .nav-desk a, .nav-mob a { padding: 4px 0; }
+    @media (prefers-reduced-motion: reduce) { a.tile:hover, a.tile:focus-visible { transform: none; } }
     .legal, .copy { margin: 0 0 6px; font-size: 12px; color: var(--muted); }
     .copy { margin-top: 16px; }
 
@@ -677,7 +712,7 @@
         <a href="#free">
           <span class="idx-num"><svg class="yu" viewBox="0 0 72 36" aria-hidden="true"><use href="#mark-yu"/></svg> 02</span>
           <h2>免费</h2>
-          <p>自检手册试读</p>
+          <p>50 条试读包 · 自检手册</p>
         </a>
         <a href="#tools">
           <span class="idx-num"><svg class="yu" viewBox="0 0 72 36" aria-hidden="true"><use href="#mark-yu"/></svg> 03</span>
@@ -756,9 +791,15 @@
           <span class="num"><svg class="yu" viewBox="0 0 72 36" aria-hidden="true"><use href="#mark-yu"/></svg> 02</span>
           <h2>免费资源</h2>
         </div>
-        <p class="sec-lead">可以领取《35+ 精力稳态与家庭零内耗自检手册（免费试读版）》。</p>
+        <p class="sec-lead">两份免费资源：一份可直接下载的 50 条词句试读包，和一份可打印的自检手册。</p>
         <div class="bento">
-          <a class="tile tile-blue s-12" href="https://jinglebellz.gumroad.com/l/lfxncu" rel="noopener noreferrer" target="_blank">
+          <a class="tile tile-yellow s-6" href="downloads/free-trial-50-mexico-spanish-v1.0.csv" download="免费试读体验包（50 条精选）_V1.0.csv" type="text/csv">
+            <p class="kicker">CSV · 免费 · 直接下载</p>
+            <h3>50 条墨西哥实战西语免费试读包</h3>
+            <p>从全阶核心词汇 30 条、经商与生活实战 12 条、一线实景 8 条中精选 50 条。字段：来源、单词、词性、解释、例句、例句翻译。UTF-8 带 BOM，可直接用 Excel 打开或导入。不用留邮箱。</p>
+            <p class="tile-go">下载 CSV（约 12 KB） ↓</p>
+          </a>
+          <a class="tile tile-blue s-6" href="https://jinglebellz.gumroad.com/l/lfxncu" rel="noopener noreferrer" target="_blank">
             <p class="kicker">PDF · $0+</p>
             <h3>《35+ 精力稳态与家庭零内耗自检手册（免费试读版）》</h3>
             <p>节选自《中年突围与觉醒养育》的 3 页可打印 PDF（约 730 KB）。大约 10 分钟即可逐条打勾，用来查看精力、作息和家庭沟通里最耗能的环节。这是自检清单，不是医疗或营养建议；身体有状况请咨询医生。价格为 $0+：填 0 即可领取，也可以自愿付费。Gumroad 会把下载链接发到你的邮箱。</p>
@@ -773,27 +814,37 @@
           <h2>常用工具</h2>
         </div>
         <p class="sec-lead">学习和写作时会用到的几个工具。使用这些链接我可能获得分佣，不增加你的费用。</p>
-        <div class="bento">
-          <a class="tile tile-blue s-6" href="https://immersivetranslate.com/zh-Hans/?via=christmas52077" rel="sponsored noopener" target="_blank">
-            <p class="kicker">翻译</p>
-            <h3>AI 沉浸式翻译（Immersive Translate）</h3>
-            <p class="tile-go">前往官网 ↗</p>
-          </a>
-          <a class="tile tile-yellow s-6" href="https://www.italki.com/affshare?ref=af26039816" rel="sponsored noopener" target="_blank">
-            <p class="kicker">口语</p>
-            <h3>italki（一对一母语外教）</h3>
-            <p class="tile-go">前往官网 ↗</p>
-          </a>
-          <a class="tile tile-red s-6" href="https://tolt.link/burro" rel="sponsored noopener" target="_blank">
-            <p class="kicker">学习</p>
-            <h3>ZeroSTUDY（高效学习辅助）</h3>
-            <p class="tile-go">前往官网 ↗</p>
-          </a>
-          <a class="tile s-6" href="https://typefully.com/?via=christmas52077" rel="sponsored noopener" target="_blank">
-            <p class="kicker">写作</p>
-            <h3>Typefully（X 长文排版与排期）</h3>
-            <p class="tile-go">前往官网 ↗</p>
-          </a>
+        <div class="tool-group" role="group" aria-labelledby="tg-input">
+          <h3 class="group-title" id="tg-input">外语输入与口语</h3>
+          <p class="group-sub">翻译辅助、一对一口语、学习辅助。</p>
+          <div class="bento">
+            <a class="tile tool tile-blue s-4" href="https://immersivetranslate.com/zh-Hans/?via=christmas52077" rel="sponsored noopener" target="_blank">
+              <p class="kicker">翻译</p>
+              <h4>AI 沉浸式翻译（Immersive Translate）</h4>
+              <p class="tile-go">前往官网 ↗</p>
+            </a>
+            <a class="tile tool tile-yellow s-4" href="https://www.italki.com/affshare?ref=af26039816" rel="sponsored noopener" target="_blank">
+              <p class="kicker">口语</p>
+              <h4>italki（一对一母语外教）</h4>
+              <p class="tile-go">前往官网 ↗</p>
+            </a>
+            <a class="tile tool tile-red s-4" href="https://tolt.link/burro" rel="sponsored noopener" target="_blank">
+              <p class="kicker">学习</p>
+              <h4>ZeroSTUDY（高效学习辅助）</h4>
+              <p class="tile-go">前往官网 ↗</p>
+            </a>
+          </div>
+        </div>
+        <div class="tool-group" role="group" aria-labelledby="tg-sched">
+          <h3 class="group-title" id="tg-sched">极简排期</h3>
+          <p class="group-sub">X 长文排版与排期。</p>
+          <div class="bento">
+            <a class="tile tool s-12" href="https://typefully.com/?via=christmas52077" rel="sponsored noopener" target="_blank">
+              <p class="kicker">写作</p>
+              <h4>Typefully（X 长文排版与排期）</h4>
+              <p class="tile-go">前往官网 ↗</p>
+            </a>
+          </div>
         </div>
         <p class="note tools-note">以上为推广链接：使用这些链接我可能获得分佣，不增加你的费用。</p>
       </section>
@@ -825,7 +876,7 @@
           <span class="num"><svg class="yu" viewBox="0 0 72 36" aria-hidden="true"><use href="#mark-yu"/></svg> 05</span>
           <h2>问答</h2>
         </div>
-        <p class="sec-lead">《破局西语》是面向中文学习者的西语词包，含全阶核心 5,113 词和拉美实战 358 条核心词句，可导入 CSV、可打印 PDF。也可以领取《35+ 精力稳态与家庭零内耗自检手册（免费试读版）》。价格以购买页为准。</p>
+        <p class="sec-lead">《破局西语》是面向中文学习者的西语词包，含全阶核心 5,113 词和拉美实战 358 条核心词句，可导入 CSV、可打印 PDF。也可以先下载 50 条免费试读包，或领取《35+ 精力稳态与家庭零内耗自检手册（免费试读版）》。价格以购买页为准。</p>
         <div class="faq-list">
           <details>
             <summary>《破局西语》词包里有什么？在哪里购买？</summary>
@@ -834,6 +885,10 @@
           <details>
             <summary>《破局西语》三个版本有什么区别？价格分别是多少？</summary>
             <p class="faq-a">Gumroad 上有三个版本。版本 1「5,113 核心词单买版」售价 $9.9，包含 CSV 和可打印 PDF，不含 120 条增补包。版本 2「拉美实战单买版」售价 $9.9，包含 358 条核心词句的 CSV 和可打印 PDF，并赠送 120 条「墨西哥一线实景增补包」，合计 478 条。版本 3「两套全拿终极合购版」售价 $14.9，包含全部 4 个核心文件和 120 条增补包。120 条增补包只随版本 2 和版本 3 赠送。价格如有变动，以 Gumroad 当期页面为准。</p>
+          </details>
+          <details>
+            <summary>有没有免费的西语试读材料可以先看？</summary>
+            <p class="faq-a">有。除了《35+ 精力稳态与家庭零内耗自检手册（免费试读版）》，还有一份「50 条墨西哥实战西语免费试读包」（CSV，UTF-8 带 BOM，可直接用 Excel 打开或导入）。50 条精选来自全阶核心词汇 30 条、经商与生活实战 12 条、一线实景 8 条，字段包括来源、单词、词性、解释、例句和例句翻译。直接下载，不用留邮箱：<a href="downloads/free-trial-50-mexico-spanish-v1.0.csv" download="免费试读体验包（50 条精选）_V1.0.csv">https://christmas52077.github.io/downloads/free-trial-50-mexico-spanish-v1.0.csv</a> 。这是完整词包的一小部分，用来先试读，不替代词包。</p>
           </details>
           <details>
             <summary>《35+ 精力稳态与家庭零内耗自检手册》免费试读版是什么？如何领取？</summary>
@@ -908,6 +963,27 @@
           applyTheme(next);
         });
       }
+    })();
+  </script>
+  <script>
+    (function () {
+      var ids = ["spanish", "free", "tools", "links", "about"];
+      var links = document.querySelectorAll('.nav-desk a, .nav-mob a');
+      function mark(id) {
+        for (var i = 0; i < links.length; i++) {
+          if (links[i].getAttribute("href") === "#" + id) links[i].setAttribute("aria-current", "true");
+          else links[i].removeAttribute("aria-current");
+        }
+      }
+      if (!("IntersectionObserver" in window) || !links.length) return;
+      var visible = {};
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+        var cur = null;
+        for (var i = 0; i < ids.length; i++) { if (visible[ids[i]]) { cur = ids[i]; break; } }
+        mark(cur);
+      }, { rootMargin: "-30% 0px -60% 0px", threshold: 0 });
+      ids.forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
     })();
   </script>
 </body>

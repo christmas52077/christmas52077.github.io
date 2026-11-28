@@ -13,8 +13,8 @@ https://christmas52077.github.io/
 - 开篇标题「说得清，用得上」，以及 V1.0 数字（2026-11-27 封版）：5,113 个核心词、358 条拉美实战词句、120 条一线实景增补（随版本 2、3，合计 478 条）
 - 三行「关于我」（不写店名、邮箱或地址）
 - 词包三个版本（Gumroad：https://jinglebellz.gumroad.com/l/wvvxw ，$9.9 / $9.9 / $14.9，以购买页为准）
-- 免费资源：《35+ 精力稳态与家庭零内耗自检手册（免费试读版）》（https://jinglebellz.gumroad.com/l/lfxncu ，$0+）
-- 常用工具（站内板块，推广链接，`rel="sponsored noopener"`，页面已写明可能获得分佣、不增加访客费用）：AI 沉浸式翻译、italki、ZeroSTUDY、Typefully
+- 免费资源：50 条墨西哥实战西语免费试读包（`downloads/free-trial-50-mexico-spanish-v1.0.csv`，UTF-8 带 BOM，直接下载）；《35+ 精力稳态与家庭零内耗自检手册（免费试读版）》（https://jinglebellz.gumroad.com/l/lfxncu ，$0+）
+- 常用工具（分「外语输入与口语」「极简排期」两组；站内板块，推广链接，`rel="sponsored noopener"`，页面已写明可能获得分佣、不增加访客费用）：AI 沉浸式翻译、italki、ZeroSTUDY、Typefully
 - 关注：X https://x.com/christmas52077 ；Bluesky https://bsky.app/profile/christmas52077.bsky.social（展示名 @christmas52077.bsky.social）
 - 与上述产品相关的常见问题（页内 FAQ 与 `<head>` 中的 FAQPage JSON-LD 保持一致）
 - 完整 Open Graph / Twitter Card，分享图为 `og.png`（1200×630）
@@ -41,5 +41,6 @@ https://christmas52077.github.io/
 
 ## 版本记录
 
+- V1.3（2026-11-28）：免费区新增 50 条试读包 CSV 下载卡（与自检手册双卡对称）；常用工具按场景分组；顶部导航滚动高亮（IntersectionObserver，aria-current）；卡片悬停与留白微调；FAQ 与 JSON-LD 同步。
 - V1.2（2026-11-28）：下线未完成的网页工具入口；新增站内「常用工具」；小屏（320/360px）适配、主题按钮 44×44、首绘前恢复主题；Bluesky 展示名、「词包 V1.0」版本标；Product JSON-LD、meta 摘要、robots.txt、sitemap.xml。
 - V1.1：去掉使用说明浮层，补三行关于我与完整 OG，社交只保留 X 和 Bluesky。
