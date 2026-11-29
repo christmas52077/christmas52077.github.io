@@ -6,11 +6,11 @@
   var MAX_HISTORY_ITEMS = 8; // 最近 4 轮对话
   var QUICK_QUESTIONS = [
     "三个词包版本怎么选？",
-    "Excel 打开 CSV 乱码怎么办？",
+    "词包用 Excel 打开乱码怎么办？",
     "iPhone 怎么调高清西语语音？"
   ];
   var WELCOME_TEXT =
-    "你好，我是破局助手。关于《破局西语》词包版本、听打软件 V2.1.1、CSV 导入防乱码或 iPhone/Edge 西语语音设置，都可以直接问我。";
+    "你好，我是破局助手。关于《破局西语》词包版本、免费听打软件、Excel 打开乱码或 iPhone/Edge 西语语音设置，都可以直接问我。";
 
   function stripTrailingUrlPunct(rawUrl) {
     var cleanUrl = String(rawUrl || "").replace(/[),.;:!?'"\]]+$/, "");
@@ -124,7 +124,9 @@
   if (typeof globalThis !== "undefined") {
     globalThis.__pojuAssistant = {
       tokenizeInline: tokenizeInline,
-      renderRichText: renderRichText
+      renderRichText: renderRichText,
+      QUICK_QUESTIONS: QUICK_QUESTIONS,
+      WELCOME_TEXT: WELCOME_TEXT
     };
   }
 

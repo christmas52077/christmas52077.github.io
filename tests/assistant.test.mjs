@@ -132,9 +132,27 @@ test("frontend: cleans inline backticks, bold-wrapped backticks, stray backticks
   assert.equal(links[0].rel, "noopener noreferrer");
 });
 
-test("backend: KB parity and zero fs usage in functions/", () => {
+test("frontend: quick questions and welcome text exclude V2.1.1 and CSV", () => {
+  const { QUICK_QUESTIONS, WELCOME_TEXT } = loadFrontendRenderer();
+  assert.deepEqual(Array.from(QUICK_QUESTIONS), [
+    "三个词包版本怎么选？",
+    "词包用 Excel 打开乱码怎么办？",
+    "iPhone 怎么调高清西语语音？",
+  ]);
+  assert.ok(!/V2\.1\.1|CSV/i.test(WELCOME_TEXT));
+  for (const q of QUICK_QUESTIONS) {
+    assert.ok(!/V2\.1\.1|CSV/i.test(q));
+  }
+});
+
+test("backend: KB parity, new v1.7.2 dictation facts, CSV synonym, and zero fs usage", () => {
   const mdText = fs.readFileSync(path.join(ROOT_DIR, "kb", "knowledge.md"), "utf8").replace(/\r\n/g, "\n");
   assert.equal(kbMod.KNOWLEDGE_BASE, mdText);
+  assert.equal(kbMod.KB_VERSION, "v1.7.2");
+  assert.ok(mdText.includes("严格校验重音"));
+  assert.ok(mdText.includes("自然女声"));
+  assert.ok(mdText.includes("男声"));
+  assert.ok(mdText.includes("CSV"));
 
   const kbCode = fs.readFileSync(path.join(ROOT_DIR, "functions", "_kb.js"), "utf8");
   const chatCode = fs.readFileSync(path.join(ROOT_DIR, "functions", "api", "chat.js"), "utf8");

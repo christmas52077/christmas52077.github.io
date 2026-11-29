@@ -1,6 +1,6 @@
 /* 破局助手 · 极简暖米色杂志风悬浮客服样式（无第三方依赖） */
 body {
-  padding-bottom: 76px;
+  padding-bottom: 88px;
 }
 
 .pj-chat-fab {
@@ -10,16 +10,16 @@ body {
   z-index: 60;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 16px;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 20px;
   border-radius: 999px;
   border: 1px solid var(--line, #d6cdc2);
   background: var(--paper, #fffdf9);
   color: var(--ink, #1a1714);
   font-family: var(--sans, system-ui, sans-serif);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 16.5px;
+  font-weight: 600;
   line-height: 1.2;
   cursor: pointer;
   box-shadow: 0 6px 20px rgba(26, 23, 20, 0.12);
@@ -47,6 +47,11 @@ html[data-theme="dark"] .pj-chat-fab {
   height: 12px;
   flex: 0 0 auto;
   color: var(--accent, #2c5580);
+}
+
+.pj-chat-fab .pj-chat-fish {
+  width: 29px;
+  height: 15px;
 }
 
 .pj-chat-backdrop {
@@ -357,8 +362,15 @@ html[data-theme="dark"] .pj-chat-drawer {
   .pj-chat-fab {
     right: max(12px, env(safe-area-inset-right));
     bottom: max(12px, env(safe-area-inset-bottom));
-    padding: 9px 14px;
-    font-size: 13px;
+    gap: 8px;
+    min-height: 48px;
+    padding: 11px 17px;
+    font-size: 15px;
+  }
+
+  .pj-chat-fab .pj-chat-fish {
+    width: 26px;
+    height: 13px;
   }
 
   .pj-chat-drawer {

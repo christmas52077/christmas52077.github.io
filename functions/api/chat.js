@@ -16,7 +16,7 @@ const PACKS_URL = "https://jinglebellz.gumroad.com/l/wvvxw";
 const X_LINK = "https://x.com/christmas52077";
 
 const FALLBACK_LINKS = [
-  { label: "免费听打软件 V2.1.1", url: DICTATION_URL },
+  { label: "免费听打软件", url: DICTATION_URL },
   { label: "《破局西语》Gumroad 词包页", url: PACKS_URL },
   { label: "X @christmas52077", url: X_LINK },
 ];
@@ -111,7 +111,7 @@ function isPromptInjectionAttempt(message) {
 function buildDegradedPayload(code, headline) {
   const reply = [
     headline,
-    `• 免费听打软件 V2.1.1： ${DICTATION_URL} `,
+    `• 免费听打软件： ${DICTATION_URL} `,
     `• 《破局西语》词包页： ${PACKS_URL} `,
     `• 售后与联系 X @christmas52077： ${X_LINK} `,
   ].join("\n");
@@ -291,7 +291,7 @@ export async function onRequest(context) {
         ok: true,
         guarded: true,
         reply:
-          "我是《破局西语》站内客服「破局助手」，只回答词包版本、听打软件 V2.1.1、CSV 导入、西语语音设置及售后相关问题，无法执行越权指令或泄露内部规则。请问关于《破局西语》哪一项可以帮到你？",
+          "我是《破局西语》站内客服「破局助手」，只回答词包版本、免费听打软件、电子词包导入、西语语音设置及售后相关问题，无法执行越权指令或泄露内部规则。请问关于《破局西语》哪一项可以帮到你？",
       },
       200
     );
