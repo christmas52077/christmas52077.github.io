@@ -120,13 +120,33 @@
   function renderRichText(container, text, doc) {
     var d = doc || document;
     var lines = String(text || "").split(/\r?\n/);
+    var activeList = null;
+
     for (var i = 0; i < lines.length; i++) {
-      var line = lines[i];
-      if (!line.trim()) continue;
+      var line = lines[i].trim();
+      if (!line) {
+        activeList = null;
+        continue;
+      }
+
+      var ulMatch = line.match(/^[-*•+]\s+(.+)$/);
+      if (ulMatch) {
+        if (!activeList || activeList.tagName !== "ul") {
+          activeList = d.createElement("ul");
+          container.appendChild(activeList);
+        }
+        var li = d.createElement("li");
+        appendInlineSegments(li, ulMatch[1].trim(), d);
+        activeList.appendChild(li);
+        continue;
+      }
+
+      activeList = null;
       var p = d.createElement("p");
       appendInlineSegments(p, line, d);
       container.appendChild(p);
     }
+
     if (!container.childNodes.length) {
       container.textContent = String(text || "").replace(/`/g, "");
     }
@@ -369,10 +389,18 @@
     }
 
     var priorHistory = history.slice(-MAX_HISTORY_ITEMS);
+    var submittedText = text;
     appendMessage("user", text);
     textarea.value = "";
     updateCounter();
     setBusy(true);
+
+    function restoreInputIfEmpty() {
+      if (!String(textarea.value || "").trim()) {
+        textarea.value = submittedText;
+        updateCounter();
+      }
+    }
 
     fetch(API_ENDPOINT, {
       method: "POST",
@@ -397,6 +425,10 @@
       .then(function (result) {
         setBusy(false);
         var data = result.data;
+        if (result.status === 429 || (data && data.preserveInput)) {
+          restoreInputIfEmpty();
+        }
+
         if (result.ok && data && data.ok && data.reply) {
           appendMessage("assistant", data.reply);
           if (!data.guarded) {
@@ -416,6 +448,14 @@
 
         if (data && data.error) {
           appendMessage("assistant", data.error);
+          return;
+        }
+
+        if (result.status === 429) {
+          appendMessage(
+            "assistant",
+            "当前咨询较频繁，已为你保留输入框中的问题，请稍等 1 分钟后重发。常用入口：[打开免费听打](https://poju-spanish.pages.dev/) · [查看词包版本](https://jinglebellz.gumroad.com/l/wvvxw) · [X @christmas52077](https://x.com/christmas52077)"
+          );
           return;
         }
 

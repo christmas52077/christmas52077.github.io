@@ -577,6 +577,8 @@
       .pv-list:not(.is-expanded) .pv-card.pv-extra { display: none; }
       .pv-more-wrap { display: block; }
       .s-6, .s-4 { grid-column: span 12; }
+      .tile .cta-row, .buy-row { padding-right: 68px; }
+      .tile .cta-row .btn, .buy-row .btn { max-width: 100%; }
     }
     @media (min-width: 721px) {
       .nav-mob { display: none !important; }
@@ -606,7 +608,7 @@
           <a href="#story">关于</a>
           <a href="#guides">指南</a>
           <a href="#tools">工具</a>
-          <a href="#about">问答</a>
+          <a href="#faq">问答</a>
         </nav>
         <div class="header-actions">
           <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换浅色或深色外观">
@@ -627,7 +629,7 @@
         <a href="#story">关于</a>
         <a href="#guides">指南</a>
         <a href="#tools">工具</a>
-        <a href="#about">问答</a>
+        <a href="#faq">问答</a>
       </nav>
     </div>
   </header>
@@ -710,12 +712,14 @@
         </div>
         <noscript><p class="note">未启用脚本时，可直接点击下方卡片下载全部 50 条试读词包。</p></noscript>
         <div class="bento trial-dl">
-          <a class="tile tile-yellow s-12" href="downloads/free-trial-50-mexico-spanish-v1.0.csv" download="免费试读体验包（50 条精选）_V1.0.csv" type="text/csv">
+          <article class="tile tile-yellow s-12" id="trial-pack-card">
             <p class="kicker">免费试读词包 · 直接下载</p>
             <h3>50 条墨西哥实战西语免费试读包</h3>
             <p>精选核心词 30 条、经商与生活实战 12 条、一线实景 8 条，含单词、词性、中文释义、例句与翻译。可直接导入免费听打软件或用 Excel 打开，不用留邮箱。</p>
-            <p class="tile-go">下载 50 条免费试读词包 ↓</p>
-          </a>
+            <div class="cta-row">
+              <a class="btn btn-inv" id="trial-pack-btn" href="downloads/free-trial-50-mexico-spanish-v1.0.csv" download="免费试读体验包（50 条精选）_V1.0.csv" type="text/csv">下载 50 条免费试读词包 ↓</a>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -811,12 +815,14 @@
         </div>
 
         <div class="bento">
-          <a class="tile tile-blue s-12" id="free-handbook" href="https://jinglebellz.gumroad.com/l/lfxncu" rel="noopener noreferrer" target="_blank">
+          <article class="tile tile-blue s-12" id="free-handbook">
             <p class="kicker">免费自检手册 · $0+</p>
             <h3>《35+ 精力稳态与家庭零内耗自检手册（免费试读版）》</h3>
             <p>3 页可打印 PDF，约 10 分钟自检，Gumroad 填 0 免费领，链接发到邮箱。非医疗或营养建议，身体有状况请咨询医生。</p>
-            <p class="tile-go">免费领 35+ 精力手册 ↗</p>
-          </a>
+            <div class="cta-row">
+              <a class="btn btn-inv" id="free-handbook-btn" href="https://jinglebellz.gumroad.com/l/lfxncu" rel="noopener noreferrer" target="_blank">免费领 35+ 精力手册 ↗</a>
+            </div>
+          </article>
         </div>
 
         <div class="sub-block" id="tools">
@@ -869,27 +875,30 @@
           <p class="note">品牌赞助与内容合作请通过 <a href="https://transformer.gg/c/christmas52077" rel="noopener noreferrer" target="_blank">合作表单</a> 提交需求（仅接收与外语学习、效率工具或跨境实务相关的合作，本站不公开私人邮箱）。</p>
         </div>
 
-        <div class="faq-list">
-          <details>
-            <summary>「破局西语」听打软件收费吗？词包怎么用？</summary>
-            <p class="faq-a"><a href="https://poju-spanish.pages.dev/" rel="noopener noreferrer" target="_blank">「破局西语」听打软件</a>完全免费、网页直开且离线可用，内置 3 套免费词书，进度存在本机。购买或下载电子词包后，可导入软件直接练，也能用 Excel 打开或打印 A4 PDF 携带。</p>
-          </details>
-          <details>
-            <summary>三个词包版本有什么区别？有没有真人录音？</summary>
-            <p class="faq-a">词包不含真人录音（发音配合听打软件调用设备或浏览器自然人声）。打基础选 5,113 核心词单买版（US$9.90）；柜台与店务沟通选拉美实战 358+120 条单买版（US$9.90）；两套都要选终极合购版（US$14.90，含核心 5,113 词与 478 条实战及后续勘误更新）。价格以 <a href="https://jinglebellz.gumroad.com/l/wvvxw" rel="noopener noreferrer" target="_blank">Gumroad 结算页</a> 为准。</p>
-          </details>
-          <details>
-            <summary>有免费试读和精力自检手册吗？</summary>
-            <p class="faq-a">有。页面上可以直接翻词卡并下载 50 条免费试读包，也可以打开听打软件练 3 套内置免费词书。另外还提供免费<a href="https://jinglebellz.gumroad.com/l/lfxncu" rel="noopener noreferrer" target="_blank">《35+ 精力稳态与家庭零内耗自检手册》</a>（3 页可打印 PDF，在 Gumroad 填 0 领取，非医疗或营养建议）。</p>
-          </details>
-          <details>
-            <summary>购买数字文件后如何退款或售后？</summary>
-            <p class="faq-a">数字文件属于可即时下载的虚拟商品，一经购买下载原则上不支持无理由退款。如遇文件损坏、打不开或导入异常，请凭订单号在 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X 联系 @christmas52077</a> 免费补发并协助解决，也可通过 Gumroad 订单回执邮件联系。</p>
-          </details>
-          <details>
-            <summary>如何关注作者或提交品牌合作？</summary>
-            <p class="faq-a">日常更新发布在 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X (@christmas52077)</a> 并同步到 <a href="https://bsky.app/profile/christmas52077.bsky.social" rel="noopener noreferrer" target="_blank">Bluesky</a>；品牌赞助与内容合作请通过<a href="https://transformer.gg/c/christmas52077" rel="noopener noreferrer" target="_blank">合作表单</a>联系。本站不公开私人邮箱、电话和住址，常用工具外链可能包含推广分佣但不会增加你的费用。</p>
-          </details>
+        <div class="sub-block" id="faq">
+          <h3 class="sub-title">常见问题</h3>
+          <div class="faq-list">
+            <details>
+              <summary>「破局西语」听打软件收费吗？词包怎么用？</summary>
+              <p class="faq-a"><a href="https://poju-spanish.pages.dev/" rel="noopener noreferrer" target="_blank">「破局西语」听打软件</a>完全免费、网页直开且离线可用，内置 3 套免费词书，进度存在本机。购买或下载电子词包后，可导入软件直接练，也能用 Excel 打开或打印 A4 PDF 携带。</p>
+            </details>
+            <details>
+              <summary>三个词包版本有什么区别？有没有真人录音？</summary>
+              <p class="faq-a">词包不含真人录音（发音配合听打软件调用设备或浏览器自然人声）。打基础选 5,113 核心词单买版（US$9.90）；柜台与店务沟通选拉美实战 358+120 条单买版（US$9.90）；两套都要选终极合购版（US$14.90，含核心 5,113 词与 478 条实战及后续勘误更新）。价格以 <a href="https://jinglebellz.gumroad.com/l/wvvxw" rel="noopener noreferrer" target="_blank">Gumroad 结算页</a> 为准。</p>
+            </details>
+            <details>
+              <summary>有免费试读和精力自检手册吗？</summary>
+              <p class="faq-a">有。页面上可以直接翻词卡并下载 50 条免费试读包，也可以打开听打软件练 3 套内置免费词书。另外还提供免费<a href="https://jinglebellz.gumroad.com/l/lfxncu" rel="noopener noreferrer" target="_blank">《35+ 精力稳态与家庭零内耗自检手册》</a>（3 页可打印 PDF，在 Gumroad 填 0 领取，非医疗或营养建议）。</p>
+            </details>
+            <details>
+              <summary>购买数字文件后如何退款或售后？</summary>
+              <p class="faq-a">数字文件属于可即时下载的虚拟商品，一经购买下载原则上不支持无理由退款。如遇文件损坏、打不开或导入异常，请凭订单号在 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X 联系 @christmas52077</a> 免费补发并协助解决，也可通过 Gumroad 订单回执邮件联系。</p>
+            </details>
+            <details>
+              <summary>如何关注作者或提交品牌合作？</summary>
+              <p class="faq-a">日常更新发布在 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X (@christmas52077)</a> 并同步到 <a href="https://bsky.app/profile/christmas52077.bsky.social" rel="noopener noreferrer" target="_blank">Bluesky</a>；品牌赞助与内容合作请通过<a href="https://transformer.gg/c/christmas52077" rel="noopener noreferrer" target="_blank">合作表单</a>联系。本站不公开私人邮箱、电话和住址，常用工具外链可能包含推广分佣但不会增加你的费用。</p>
+            </details>
+          </div>
         </div>
 
         <div class="legal-box" id="legal">
@@ -910,7 +919,7 @@
         <li><a href="#story">关于我</a></li>
         <li><a href="#guides">实战指南</a></li>
         <li><a href="#tools">常用工具</a></li>
-        <li><a href="#about">问答说明</a></li>
+        <li><a href="#faq">问答说明</a></li>
         <li><a href="learn/">指南目录</a></li>
       </ul>
       <ul class="foot-links">
@@ -957,23 +966,49 @@
   </script>
   <script>
     (function () {
-      var ids = ["dictation", "free", "packs", "story", "guides", "tools", "about"];
+      var ids = ["dictation", "free", "packs", "story", "guides", "tools", "faq"];
       var links = document.querySelectorAll('.nav-desk a, .nav-mob a');
+      var headerEl = document.querySelector('.site-header');
+      var targets = [];
+      for (var i = 0; i < ids.length; i++) {
+        var node = document.getElementById(ids[i]);
+        if (node) targets.push({ id: ids[i], el: node });
+      }
       function mark(id) {
         for (var i = 0; i < links.length; i++) {
           if (links[i].getAttribute("href") === "#" + id) links[i].setAttribute("aria-current", "true");
           else links[i].removeAttribute("aria-current");
         }
       }
-      if (!("IntersectionObserver" in window) || !links.length) return;
-      var visible = {};
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+      if (!links.length || !targets.length) return;
+      function updateActive() {
+        var headerH = headerEl ? headerEl.getBoundingClientRect().height : 64;
+        var scanY = headerH + 48;
         var cur = null;
-        for (var i = 0; i < ids.length; i++) { if (visible[ids[i]]) { cur = ids[i]; break; } }
+        for (var i = 0; i < targets.length; i++) {
+          if (targets[i].el.getBoundingClientRect().top <= scanY) {
+            cur = targets[i].id;
+          }
+        }
+        var docEl = document.documentElement;
+        if (window.scrollY > 0 && window.scrollY + window.innerHeight >= docEl.scrollHeight - 4) {
+          cur = "faq";
+        }
         mark(cur);
-      }, { rootMargin: "-30% 0px -60% 0px", threshold: 0 });
-      ids.forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+      }
+      var scheduled = false;
+      function onScrollOrResize() {
+        if (scheduled) return;
+        scheduled = true;
+        (window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); })(function () {
+          scheduled = false;
+          updateActive();
+        });
+      }
+      window.addEventListener("scroll", onScrollOrResize, { passive: true });
+      window.addEventListener("resize", onScrollOrResize, { passive: true });
+      window.addEventListener("hashchange", function () { setTimeout(updateActive, 20); });
+      updateActive();
     })();
   </script>
   <script>

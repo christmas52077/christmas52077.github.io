@@ -154,10 +154,33 @@ test("frontend: quick questions, welcome text, privacy notice, and Unicode/emoji
   assert.equal(clampCodePoints("😀".repeat(205), 200), "😀".repeat(200));
 });
 
-test("backend: KB parity, v1.8.0 facts, CSV synonym, and zero fs usage", () => {
+test("frontend: renders unordered Markdown list items into semantic ul/li without raw * or -", () => {
+  const { renderRichText } = loadFrontendRenderer();
+  const fakeDoc = createFakeDom();
+  const box = fakeDoc.createContainer();
+
+  renderRichText(
+    box,
+    "先打开听打软件。\n- 第一步导入词包\n* 第二步调节语速\n• 第三步开始默写",
+    fakeDoc
+  );
+
+  const uls = collectElements(box, "ul");
+  const lis = collectElements(box, "li");
+  assert.equal(uls.length, 1);
+  assert.equal(lis.length, 3);
+  assert.equal(collectText(lis[0]), "第一步导入词包");
+  assert.equal(collectText(lis[1]), "第二步调节语速");
+  assert.equal(collectText(lis[2]), "第三步开始默写");
+
+  const fullText = collectText(box);
+  assert.ok(!/(?:^|\n)\s*[-*•]\s+/.test(fullText));
+});
+
+test("backend: KB parity, v1.8.1 facts, domestic payment, 软件设置 wording, and zero fs usage", () => {
   const mdText = fs.readFileSync(path.join(ROOT_DIR, "kb", "knowledge.md"), "utf8").replace(/\r\n/g, "\n");
   assert.equal(kbMod.KNOWLEDGE_BASE, mdText);
-  assert.equal(kbMod.KB_VERSION, "v1.8.0");
+  assert.equal(kbMod.KB_VERSION, "v1.8.1");
   for (const token of [
     "US$9.90",
     "US$14.90",
@@ -168,9 +191,13 @@ test("backend: KB parity, v1.8.0 facts, CSV synonym, and zero fs usage", () => {
     "自然女声",
     "男声",
     "CSV",
+    "软件设置",
+    "手机系统设置",
+    "不支持微信、支付宝直接付款",
   ]) {
     assert.ok(mdText.includes(token), `Missing KB token: ${token}`);
   }
+  assert.ok(!/软件「设置」|右上角「设置」/.test(mdText));
 
   const kbCode = fs.readFileSync(path.join(ROOT_DIR, "functions", "_kb.js"), "utf8");
   const chatCode = fs.readFileSync(path.join(ROOT_DIR, "functions", "api", "chat.js"), "utf8");
@@ -319,37 +346,109 @@ test("backend: enforces 200-char limit, truncates history to 4 rounds / 200 char
     assert.equal(Array.from(capturedBody.contents[8].parts[0].text).length, 200);
 
     const sysPrompt = capturedBody.systemInstruction.parts[0].text;
-    assert.ok(sysPrompt.includes("2–4 句"));
-    assert.ok(sysPrompt.includes("1–2 个"));
-    assert.ok(sysPrompt.includes("严禁直接露出长裸网址"));
+    assert.ok(sysPrompt.includes("1 句结论 + 最多 3 个步骤"));
+    assert.ok(sysPrompt.includes("软件设置"));
+    assert.ok(sysPrompt.includes("越界无关问题"));
+    assert.ok(sysPrompt.includes("严禁直接露出裸网址或裸域名"));
     assert.ok(sysPrompt.includes("严禁使用反引号"));
+    assert.ok(!sysPrompt.includes("(christmas52077.pages.dev)"));
   } finally {
     globalThis.fetch = realFetch;
   }
 });
 
-test("backend: upstream 429 and 500 return structured degraded fallback with clickable links", async () => {
+test("backend: 5 static short answers cover selection, refund, cn_payment, voice_settings, pack_import cleanly", () => {
+  const cases = [
+    ["三个词包版本怎么选？", "pack_selection"],
+    ["数字词包买错了能退款吗？", "refund"],
+    ["国内能用微信支付宝付款吗？", "cn_payment"],
+    ["iPhone 和 Edge 怎么调西语语音设置？", "voice_settings"],
+    ["电子词包怎么导入或用 Excel 打开防乱码？", "pack_import"],
+  ];
+
+  for (const [q, expectedTopic] of cases) {
+    const matched = chatMod.matchStaticShortAnswer(q);
+    assert.ok(matched, `Expected static match for: ${q}`);
+    assert.equal(matched.topic, expectedTopic);
+
+    const lines = matched.reply.split("\n");
+    assert.ok(lines.length >= 2 && lines.length <= 4, `Unexpected line count for ${expectedTopic}: ${lines.length}`);
+    assert.ok(!/^\s*[-*•]\s+/m.test(matched.reply), `Raw bullet leaked in ${expectedTopic}`);
+    assert.ok(!/`/.test(matched.reply), `Backtick leaked in ${expectedTopic}`);
+    assert.ok(!/软件「设置」|右上角「设置」/.test(matched.reply), `Inconsistent settings wording in ${expectedTopic}`);
+
+    const urls = Array.from(matched.reply.matchAll(/https?:\/\/[^\s)]+/g), (m) => m[0].replace(/\/+$/, ""));
+    assert.equal(new Set(urls).size, urls.length, `Duplicate URLs in ${expectedTopic}: ${urls.join(", ")}`);
+  }
+
+  assert.ok(chatMod.STATIC_SHORT_ANSWERS.voice_settings.reply.includes("软件设置"));
+  assert.equal(chatMod.matchStaticShortAnswer("今天北京天气怎么样？"), null);
+});
+
+test("backend: sanitizeReply unifies 软件设置, deduplicates URLs, and cleans raw Markdown bullets", () => {
+  const dirty = [
+    "可以在听打软件「设置」或点击右上角「设置」调整，详情见 https://poju-spanish.pages.dev/ 。",
+    "- 第一步：打开 https://poju-spanish.pages.dev",
+    "* 第二步：查看 [词包页](https://jinglebellz.gumroad.com/l/wvvxw) 和 [再看词包](https://jinglebellz.gumroad.com/l/wvvxw)",
+    "• 第三步：访问 christmas52077.pages.dev",
+  ].join("\n");
+
+  const cleaned = chatMod.sanitizeReply(dirty);
+  assert.ok(!/软件「设置」|右上角「设置」/.test(cleaned), `Unnormalized settings wording: ${cleaned}`);
+  assert.ok(cleaned.includes("软件设置"));
+  assert.ok(!/^\s*[-*•]\s+/m.test(cleaned), `Raw bullets left behind: ${cleaned}`);
+  assert.ok(cleaned.includes("1. 第一步"));
+  assert.ok(cleaned.includes("2. 第二步"));
+  assert.ok(cleaned.includes("3. 第三步"));
+
+  const urlMatches = Array.from(cleaned.matchAll(/https?:\/\/[^\s)]+/g), (m) => m[0].replace(/\/+$/, ""));
+  assert.equal(new Set(urlMatches).size, urlMatches.length, `Duplicate URLs survived sanitizeReply: ${cleaned}`);
+});
+
+test("backend: upstream 429 prioritizes matched static answer with preserveInput, or clean numbered fallback", async () => {
   const realFetch = globalThis.fetch;
   try {
     globalThis.fetch = async () => new Response("rate limited", { status: 429 });
-    const res429 = await chatMod.onRequest({
+
+    const resMatched429 = await chatMod.onRequest({
       request: makeRequest(
         "https://christmas52077.pages.dev/api/chat",
         "POST",
         { Origin: "https://christmas52077.pages.dev", "Content-Type": "application/json" },
-        JSON.stringify({ message: "听打软件怎么安装？" })
+        JSON.stringify({ message: "国内能用微信支付宝支付吗？" })
       ),
       env: { GEMINI_API_KEY: "test-key" },
     });
-    assert.equal(res429.status, 429);
-    const data429 = await res429.json();
-    assert.equal(data429.ok, false);
-    assert.equal(data429.degraded, true);
-    assert.equal(data429.code, "UPSTREAM_RATE_LIMITED");
-    assert.equal(data429.links.length, 3);
-    assert.ok(data429.reply.includes("[打开免费听打](https://poju-spanish.pages.dev)"));
-    assert.ok(data429.reply.includes("[查看词包版本](https://jinglebellz.gumroad.com/l/wvvxw)"));
-    assert.ok(data429.reply.includes("[X @christmas52077](https://x.com/christmas52077)"));
+    assert.equal(resMatched429.status, 429);
+    const dataMatched = await resMatched429.json();
+    assert.equal(dataMatched.ok, false);
+    assert.equal(dataMatched.degraded, true);
+    assert.equal(dataMatched.code, "UPSTREAM_RATE_LIMITED");
+    assert.equal(dataMatched.matchedTopic, "cn_payment");
+    assert.equal(dataMatched.preserveInput, true);
+    assert.ok(dataMatched.reply.includes("国际信用卡"));
+    assert.ok(!/^\s*[-*•]\s+/m.test(dataMatched.reply));
+
+    const resUnmatched429 = await chatMod.onRequest({
+      request: makeRequest(
+        "https://christmas52077.pages.dev/api/chat",
+        "POST",
+        { Origin: "https://christmas52077.pages.dev", "Content-Type": "application/json" },
+        JSON.stringify({ message: "站内有什么学习指南可以看？" })
+      ),
+      env: { GEMINI_API_KEY: "test-key" },
+    });
+    assert.equal(resUnmatched429.status, 429);
+    const dataUnmatched = await resUnmatched429.json();
+    assert.equal(dataUnmatched.ok, false);
+    assert.equal(dataUnmatched.degraded, true);
+    assert.equal(dataUnmatched.code, "UPSTREAM_RATE_LIMITED");
+    assert.equal(dataUnmatched.preserveInput, true);
+    assert.equal(dataUnmatched.links.length, 3);
+    assert.ok(dataUnmatched.reply.includes("1. [打开免费听打](https://poju-spanish.pages.dev)"));
+    assert.ok(dataUnmatched.reply.includes("2. [查看词包版本](https://jinglebellz.gumroad.com/l/wvvxw)"));
+    assert.ok(dataUnmatched.reply.includes("3. [X @christmas52077](https://x.com/christmas52077)"));
+    assert.ok(!/^\s*[-*•]\s+/m.test(dataUnmatched.reply));
 
     globalThis.fetch = async () => new Response("error", { status: 500 });
     const res502 = await chatMod.onRequest({
@@ -366,6 +465,7 @@ test("backend: upstream 429 and 500 return structured degraded fallback with cli
     assert.equal(data502.degraded, true);
     assert.equal(data502.code, "UPSTREAM_ERROR");
     assert.equal(data502.links.length, 3);
+    assert.ok(!/^\s*[-*•]\s+/m.test(data502.reply));
   } finally {
     globalThis.fetch = realFetch;
   }

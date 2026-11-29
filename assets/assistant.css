@@ -259,6 +259,16 @@ html[data-theme="dark"] .pj-chat-drawer {
   margin-top: 6px;
 }
 
+.pj-chat-msg ul,
+.pj-chat-msg ol {
+  margin: 6px 0 0;
+  padding-left: 1.25em;
+}
+
+.pj-chat-msg li + li {
+  margin-top: 4px;
+}
+
 .pj-chat-msg a {
   color: var(--accent, #2c5580);
   text-decoration: underline;
