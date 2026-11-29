@@ -132,8 +132,14 @@ test("frontend: cleans inline backticks, bold-wrapped backticks, stray backticks
   assert.equal(links[0].rel, "noopener noreferrer");
 });
 
-test("frontend: quick questions and welcome text exclude V2.1.1 and CSV", () => {
-  const { QUICK_QUESTIONS, WELCOME_TEXT } = loadFrontendRenderer();
+test("frontend: quick questions, welcome text, privacy notice, and Unicode/emoji counting", () => {
+  const {
+    QUICK_QUESTIONS,
+    WELCOME_TEXT,
+    PRIVACY_NOTICE,
+    countCodePoints,
+    clampCodePoints,
+  } = loadFrontendRenderer();
   assert.deepEqual(Array.from(QUICK_QUESTIONS), [
     "三个词包版本怎么选？",
     "词包用 Excel 打开乱码怎么办？",
@@ -143,16 +149,28 @@ test("frontend: quick questions and welcome text exclude V2.1.1 and CSV", () => 
   for (const q of QUICK_QUESTIONS) {
     assert.ok(!/V2\.1\.1|CSV/i.test(q));
   }
+  assert.equal(PRIVACY_NOTICE, "发送后，问题和最近对话会交给云端助手处理，请勿输入隐私信息");
+  assert.equal(countCodePoints("西语😀"), 3);
+  assert.equal(clampCodePoints("😀".repeat(205), 200), "😀".repeat(200));
 });
 
-test("backend: KB parity, new v1.7.2 dictation facts, CSV synonym, and zero fs usage", () => {
+test("backend: KB parity, v1.8.0 facts, CSV synonym, and zero fs usage", () => {
   const mdText = fs.readFileSync(path.join(ROOT_DIR, "kb", "knowledge.md"), "utf8").replace(/\r\n/g, "\n");
   assert.equal(kbMod.KNOWLEDGE_BASE, mdText);
-  assert.equal(kbMod.KB_VERSION, "v1.7.2");
-  assert.ok(mdText.includes("严格校验重音"));
-  assert.ok(mdText.includes("自然女声"));
-  assert.ok(mdText.includes("男声"));
-  assert.ok(mdText.includes("CSV"));
+  assert.equal(kbMod.KB_VERSION, "v1.8.0");
+  for (const token of [
+    "US$9.90",
+    "US$14.90",
+    "零基础 3 步上手",
+    "不含真人录音",
+    "视频学外语辅助工具",
+    "严格校验重音",
+    "自然女声",
+    "男声",
+    "CSV",
+  ]) {
+    assert.ok(mdText.includes(token), `Missing KB token: ${token}`);
+  }
 
   const kbCode = fs.readFileSync(path.join(ROOT_DIR, "functions", "_kb.js"), "utf8");
   const chatCode = fs.readFileSync(path.join(ROOT_DIR, "functions", "api", "chat.js"), "utf8");
@@ -301,9 +319,10 @@ test("backend: enforces 200-char limit, truncates history to 4 rounds / 200 char
     assert.equal(Array.from(capturedBody.contents[8].parts[0].text).length, 200);
 
     const sysPrompt = capturedBody.systemInstruction.parts[0].text;
-    assert.ok(sysPrompt.includes("120–160 字内"));
+    assert.ok(sysPrompt.includes("2–4 句"));
+    assert.ok(sysPrompt.includes("1–2 个"));
+    assert.ok(sysPrompt.includes("严禁直接露出长裸网址"));
     assert.ok(sysPrompt.includes("严禁使用反引号"));
-    assert.ok(sysPrompt.includes("前后各留一个半角空格"));
   } finally {
     globalThis.fetch = realFetch;
   }
@@ -328,9 +347,9 @@ test("backend: upstream 429 and 500 return structured degraded fallback with cli
     assert.equal(data429.degraded, true);
     assert.equal(data429.code, "UPSTREAM_RATE_LIMITED");
     assert.equal(data429.links.length, 3);
-    assert.ok(data429.reply.includes(" https://poju-spanish.pages.dev "));
-    assert.ok(data429.reply.includes(" https://jinglebellz.gumroad.com/l/wvvxw "));
-    assert.ok(data429.reply.includes(" https://x.com/christmas52077 "));
+    assert.ok(data429.reply.includes("[打开免费听打](https://poju-spanish.pages.dev)"));
+    assert.ok(data429.reply.includes("[查看词包版本](https://jinglebellz.gumroad.com/l/wvvxw)"));
+    assert.ok(data429.reply.includes("[X @christmas52077](https://x.com/christmas52077)"));
 
     globalThis.fetch = async () => new Response("error", { status: 500 });
     const res502 = await chatMod.onRequest({

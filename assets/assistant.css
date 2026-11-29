@@ -333,6 +333,15 @@ html[data-theme="dark"] .pj-chat-drawer {
   font-variant-numeric: tabular-nums;
 }
 
+.pj-chat-count.is-limit {
+  color: #9a3412;
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .pj-chat-count.is-limit {
+  color: #fca5a5;
+}
+
 .pj-chat-send {
   flex: 0 0 auto;
   min-height: 42px;
@@ -359,18 +368,28 @@ html[data-theme="dark"] .pj-chat-drawer {
 }
 
 @media (max-width: 560px) {
+  body {
+    padding-bottom: 76px;
+  }
+
   .pj-chat-fab {
-    right: max(12px, env(safe-area-inset-right));
-    bottom: max(12px, env(safe-area-inset-bottom));
-    gap: 8px;
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: 48px;
+    height: 48px;
     min-height: 48px;
-    padding: 11px 17px;
-    font-size: 15px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+  }
+
+  .pj-chat-fab-label {
+    display: none;
   }
 
   .pj-chat-fab .pj-chat-fish {
-    width: 26px;
-    height: 13px;
+    width: 24px;
+    height: 12px;
   }
 
   .pj-chat-drawer {

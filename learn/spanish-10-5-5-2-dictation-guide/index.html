@@ -111,6 +111,10 @@
     }
     *, *::before, *::after { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    html:not([data-theme="dark"]) #icon-sun { display: none; }
+    html[data-theme="dark"] #icon-moon { display: none; }
+    [id] { scroll-margin-top: 76px; }
     body {
       font-family: var(--sans); font-size: 17px; line-height: 1.75;
       background: var(--bg); color: var(--ink); overflow-x: clip;

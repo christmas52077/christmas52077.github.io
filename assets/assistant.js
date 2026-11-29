@@ -11,6 +11,17 @@
   ];
   var WELCOME_TEXT =
     "你好，我是破局助手。关于《破局西语》词包版本、免费听打软件、Excel 打开乱码或 iPhone/Edge 西语语音设置，都可以直接问我。";
+  var PRIVACY_NOTICE = "发送后，问题和最近对话会交给云端助手处理，请勿输入隐私信息";
+
+  function countCodePoints(str) {
+    return Array.from(String(str || "")).length;
+  }
+
+  function clampCodePoints(str, limit) {
+    var chars = Array.from(String(str || ""));
+    if (chars.length <= limit) return String(str || "");
+    return chars.slice(0, limit).join("");
+  }
 
   function stripTrailingUrlPunct(rawUrl) {
     var cleanUrl = String(rawUrl || "").replace(/[),.;:!?'"\]]+$/, "");
@@ -125,6 +136,9 @@
     globalThis.__pojuAssistant = {
       tokenizeInline: tokenizeInline,
       renderRichText: renderRichText,
+      countCodePoints: countCodePoints,
+      clampCodePoints: clampCodePoints,
+      PRIVACY_NOTICE: PRIVACY_NOTICE,
       QUICK_QUESTIONS: QUICK_QUESTIONS,
       WELCOME_TEXT: WELCOME_TEXT
     };
@@ -170,11 +184,12 @@
   var fab = el("button", "pj-chat-fab");
   fab.id = "pj-chat-fab";
   fab.type = "button";
+  fab.setAttribute("aria-label", "问问破局助手");
   fab.setAttribute("aria-haspopup", "dialog");
   fab.setAttribute("aria-expanded", "false");
   fab.setAttribute("aria-controls", "pj-chat-drawer");
   fab.appendChild(createSvgFish("pj-chat-fish"));
-  fab.appendChild(el("span", null, "问问破局助手"));
+  fab.appendChild(el("span", "pj-chat-fab-label", "问问破局助手"));
 
   // 构建遮罩层与抽屉
   var backdrop = el("div", "pj-chat-backdrop");
@@ -240,7 +255,6 @@
 
   var textarea = el("textarea", "pj-chat-input");
   textarea.rows = 1;
-  textarea.maxLength = MAX_CHARS;
   textarea.placeholder = "输入问题（200 字以内）…";
   textarea.setAttribute("aria-label", "向破局助手提问");
 
@@ -251,7 +265,7 @@
   composer.appendChild(sendBtn);
 
   var metaRow = el("div", "pj-chat-meta-row");
-  metaRow.appendChild(el("span", "pj-chat-hint", "售后请前往 X @christmas52077"));
+  metaRow.appendChild(el("span", "pj-chat-hint", PRIVACY_NOTICE));
   var countEl = el("span", "pj-chat-count", "0/" + MAX_CHARS);
   metaRow.appendChild(countEl);
 
@@ -297,9 +311,15 @@
     }
   }
 
+  var isImeComposing = false;
+
   function updateCounter() {
-    var len = Array.from(textarea.value).length;
+    if (!isImeComposing && countCodePoints(textarea.value) > MAX_CHARS) {
+      textarea.value = clampCodePoints(textarea.value, MAX_CHARS);
+    }
+    var len = countCodePoints(textarea.value);
     countEl.textContent = len + "/" + MAX_CHARS;
+    countEl.classList.toggle("is-limit", len >= MAX_CHARS);
     textarea.style.height = "auto";
     textarea.style.height = Math.min(textarea.scrollHeight, 96) + "px";
   }
@@ -401,14 +421,14 @@
 
         appendMessage(
           "assistant",
-          "云端问答接口暂未就绪（本地静态预览或服务维护中）。常用入口：听打软件 https://poju-spanish.pages.dev 、词包页 https://jinglebellz.gumroad.com/l/wvvxw 、售后请联系 X @christmas52077（ https://x.com/christmas52077 ）。"
+          "云端问答接口暂未就绪（本地静态预览或服务维护中）。常用入口：[打开免费听打](https://poju-spanish.pages.dev/) · [查看词包版本](https://jinglebellz.gumroad.com/l/wvvxw) · [X @christmas52077](https://x.com/christmas52077)"
         );
       })
       .catch(function () {
         setBusy(false);
         appendMessage(
           "assistant",
-          "当前网络或云端服务暂时不可达，请稍后再试。常用入口：听打软件 https://poju-spanish.pages.dev 、词包页 https://jinglebellz.gumroad.com/l/wvvxw 、售后请联系 X @christmas52077（ https://x.com/christmas52077 ）。"
+          "当前网络或云端服务暂时不可达，请稍后再试。常用入口：[打开免费听打](https://poju-spanish.pages.dev/) · [查看词包版本](https://jinglebellz.gumroad.com/l/wvvxw) · [X @christmas52077](https://x.com/christmas52077)"
         );
       });
   }
@@ -429,9 +449,16 @@
     }
   });
 
+  textarea.addEventListener("compositionstart", function () {
+    isImeComposing = true;
+  });
+  textarea.addEventListener("compositionend", function () {
+    isImeComposing = false;
+    updateCounter();
+  });
   textarea.addEventListener("input", updateCounter);
   textarea.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+    if (e.key === "Enter" && !e.shiftKey && !isImeComposing && !e.isComposing && e.keyCode !== 229) {
       e.preventDefault();
       submitQuestion(textarea.value);
     }
