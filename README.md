@@ -15,6 +15,8 @@
 - `functions/_kb.js`：纯 ESM 知识库字符串模块（无 Node `fs` 依赖，供 Cloudflare Pages Functions 直接导入）
 - `functions/api/chat.js`：Cloudflare Pages Function 客服接口（`POST /api/chat`，对接 Gemini API）
 - `assets/assistant.css`、`assets/assistant.js`：暖米色极简悬浮客服气泡与轻量对话抽屉（零第三方 SDK）
+- `scripts/sync-kb.mjs`：知识库单源同步脚本（一键将 `kb/knowledge.md` 同步生成为 `functions/_kb.js`，支持 `--check` 校验）
+- `tests/assistant.test.mjs`：前端渲染与后端 `POST /api/chat` 单元测试
 - `_headers`：Cloudflare Pages 基础安全响应头
 - `robots.txt`、`sitemap.xml`、`favicon.svg`、`og.png`
 
@@ -52,10 +54,16 @@
 - **环境变量（V1.7.0 云端 AI 客服，在 Cloudflare Pages → Settings → Environment variables 配置）**：
   - `GEMINI_API_KEY`（必填，建议设为 Encrypted/Secret）：Google Gemini API 密钥
   - `GEMINI_MODEL`（可选）：默认 `gemini-3.5-flash-lite`
-- **维护知识库**：手动修改 `kb/knowledge.md` 后，请同步更新 `functions/_kb.js` 中的 `KNOWLEDGE_BASE` 字符串常量（Pages Functions 运行于 Workers 环境，不使用 Node `fs` 读文件）。
+- **维护知识库**：修改 `kb/knowledge.md` 后，运行以下 Node 命令一键同步更新 `functions/_kb.js`（Pages Functions 运行于 Workers 环境，不直接用 `fs` 读 `.md`）：
+  ```powershell
+  node scripts/sync-kb.mjs
+  # 校验是否一致：
+  node scripts/sync-kb.mjs --check
+  ```
 
 ## 版本记录
 
+- V1.7.1（2026-11-29）：修复客服气泡 URL 正则吞进中文括号/标点与行内反引号残留渲染 Bug，优化抽屉底部输入区与字数统计间距；后端升级为动态同源放行（无缝适配未来自定义域名）、精炼系统提示词与防注入护栏、429/异常返回结构化兜底链接；新增 `scripts/sync-kb.mjs` 单源同步脚本与 `tests/assistant.test.mjs` 全量单元测试。
 - V1.7.0（2026-11-29）：接入「云端知识库 AI 客服（破局助手）」：新增 `kb/knowledge.md` 与无 `fs` 依赖的 `functions/_kb.js`；新增 Cloudflare Pages Function `functions/api/chat.js`（仅 `POST`、校验同源 Origin/Referer、单条 ≤ 200 字、最多保留 4 轮上下文、限流与未配置密钥友好降级、对接 Gemini API）；全站首页与 `/learn/` 指南页接入极简暖米色悬浮客服气泡与 3 个高频快捷提问胶囊。
 - V1.6.0（2026-11-28）：全站主域名切换至 `https://christmas52077.pages.dev/`；首屏大幅减字并按优先级重排 3 个直达 CTA 与 7 大板块顺序；预留「30 秒实操演示视频」隐藏折叠占位；调整听打工具介绍口径，保持低调务实说明；「常用工具」重排为 2×2 对称网格并充实 2 行介绍；更新真诚版「关于我」；修复 `/learn/` 指南页 `.tldr` 内强调词异常换行缩进的 CSS Bug。
 - V1.5.0（2026-11-28）：接入听打软件 V2.1.1（`https://poju-spanish.pages.dev`）；同步修订版词包参数；恢复品牌合作入口；新增 2 篇 `/learn/` 静态实战指南并更新 `sitemap.xml`；新增 `_headers`。
