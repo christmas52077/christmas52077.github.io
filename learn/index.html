@@ -124,6 +124,7 @@
     footer { margin: 48px 0 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
     @media (max-width: 680px) { .cards { grid-template-columns: 1fr; } }
   </style>
+  <link rel="stylesheet" href="../assets/assistant.css">
 </head>
 <body>
   <div class="tri" aria-hidden="true"></div>
@@ -216,5 +217,6 @@
       if (btn) btn.addEventListener("click", function () { sync(root.getAttribute("data-theme") === "dark" ? "light" : "dark"); });
     })();
   </script>
+  <script defer src="../assets/assistant.js"></script>
 </body>
 </html>

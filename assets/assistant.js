@@ -1,0 +1,372 @@
+(function () {
+  "use strict";
+
+  var API_ENDPOINT = "/api/chat";
+  var MAX_CHARS = 200;
+  var MAX_HISTORY_ITEMS = 8; // 最近 4 轮对话
+  var QUICK_QUESTIONS = [
+    "三个词包版本怎么选？",
+    "Excel 打开 CSV 乱码怎么办？",
+    "iPhone 怎么调高清西语语音？"
+  ];
+  var WELCOME_TEXT =
+    "你好，我是破局助手。关于《破局西语》词包版本、听打软件 V2.1.1、CSV 导入防乱码或 iPhone/Edge 西语语音设置，都可以直接问我。";
+
+  if (document.getElementById("pj-chat-fab")) return;
+
+  var history = [];
+  var isSending = false;
+  var isOpen = false;
+  var typingNode = null;
+
+  function createSvgFish(className) {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 72 36");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("class", className);
+    var path = document.createElementNS(ns, "path");
+    path.setAttribute(
+      "d",
+      "M4 18c8-12 26-15 42-6l12-7-8 13 8 13-12-7c-16 9-34 6-42-6z"
+    );
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "2.1");
+    path.setAttribute("stroke-linejoin", "round");
+    path.setAttribute("stroke-linecap", "round");
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  // 安全渲染纯文本、**加粗** 与 https:// 链接，绝不使用 innerHTML
+  function appendInlineSegments(parent, line) {
+    var tokenRe = /(\*\*[^*]+\*\*|https?:\/\/[^\s<>"'）】》」』，。；：、！？]+)/g;
+    var lastIndex = 0;
+    var match;
+
+    while ((match = tokenRe.exec(line)) !== null) {
+      if (match.index > lastIndex) {
+        parent.appendChild(document.createTextNode(line.slice(lastIndex, match.index)));
+      }
+      var token = match[0];
+      if (token.indexOf("**") === 0 && token.lastIndexOf("**") === token.length - 2 && token.length > 4) {
+        var strong = document.createElement("strong");
+        strong.textContent = token.slice(2, -2);
+        parent.appendChild(strong);
+      } else {
+        var cleanUrl = token.replace(/[),.;:!?]+$/, "");
+        var trailing = token.slice(cleanUrl.length);
+        var link = document.createElement("a");
+        link.href = cleanUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = cleanUrl;
+        parent.appendChild(link);
+        if (trailing) {
+          parent.appendChild(document.createTextNode(trailing));
+        }
+      }
+      lastIndex = tokenRe.lastIndex;
+    }
+
+    if (lastIndex < line.length) {
+      parent.appendChild(document.createTextNode(line.slice(lastIndex)));
+    }
+  }
+
+  function renderRichText(container, text) {
+    var lines = String(text || "").split(/\r?\n/);
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (!line.trim()) continue;
+      var p = document.createElement("p");
+      appendInlineSegments(p, line);
+      container.appendChild(p);
+    }
+    if (!container.childNodes.length) {
+      container.textContent = String(text || "");
+    }
+  }
+
+  // 构建悬浮触发按钮
+  var fab = el("button", "pj-chat-fab");
+  fab.id = "pj-chat-fab";
+  fab.type = "button";
+  fab.setAttribute("aria-haspopup", "dialog");
+  fab.setAttribute("aria-expanded", "false");
+  fab.setAttribute("aria-controls", "pj-chat-drawer");
+  fab.appendChild(createSvgFish("pj-chat-fish"));
+  fab.appendChild(el("span", null, "问问破局助手"));
+
+  // 构建遮罩层与抽屉
+  var backdrop = el("div", "pj-chat-backdrop");
+  backdrop.hidden = true;
+
+  var drawer = el("section", "pj-chat-drawer");
+  drawer.id = "pj-chat-drawer";
+  drawer.setAttribute("role", "dialog");
+  drawer.setAttribute("aria-modal", "false");
+  drawer.setAttribute("aria-label", "破局助手客服窗口");
+  drawer.hidden = true;
+
+  drawer.appendChild(el("div", "pj-chat-tri"));
+
+  var head = el("div", "pj-chat-head");
+  var titleWrap = el("div", "pj-chat-title-wrap");
+  titleWrap.appendChild(createSvgFish("pj-chat-fish"));
+  var titleText = el("div", "pj-chat-title-text");
+  titleText.appendChild(el("h2", "pj-chat-title", "破局助手"));
+  titleText.appendChild(el("p", "pj-chat-sub", "基于站内知识库回答"));
+  titleWrap.appendChild(titleText);
+
+  var headActions = el("div", "pj-chat-head-actions");
+  var clearBtn = el("button", "pj-chat-btn-clear", "清空");
+  clearBtn.type = "button";
+  clearBtn.setAttribute("aria-label", "清空当前对话");
+
+  var closeBtn = el("button", "pj-chat-btn-close", "×");
+  closeBtn.type = "button";
+  closeBtn.setAttribute("aria-label", "关闭破局助手");
+
+  headActions.appendChild(clearBtn);
+  headActions.appendChild(closeBtn);
+  head.appendChild(titleWrap);
+  head.appendChild(headActions);
+  drawer.appendChild(head);
+
+  // 顶部 3 个高频一键提问胶囊
+  var chipsBar = el("div", "pj-chat-chips");
+  chipsBar.setAttribute("aria-label", "常见快捷提问");
+  var chipButtons = [];
+  for (var c = 0; c < QUICK_QUESTIONS.length; c++) {
+    (function (qText) {
+      var chip = el("button", "pj-chat-chip", qText);
+      chip.type = "button";
+      chip.addEventListener("click", function () {
+        if (isSending) return;
+        submitQuestion(qText);
+      });
+      chipsBar.appendChild(chip);
+      chipButtons.push(chip);
+    })(QUICK_QUESTIONS[c]);
+  }
+  drawer.appendChild(chipsBar);
+
+  var msgList = el("div", "pj-chat-messages");
+  msgList.setAttribute("aria-live", "polite");
+  drawer.appendChild(msgList);
+
+  var foot = el("div", "pj-chat-foot");
+  var form = el("form", "pj-chat-form");
+  var inputWrap = el("div", "pj-chat-input-wrap");
+
+  var textarea = el("textarea", "pj-chat-input");
+  textarea.rows = 1;
+  textarea.maxLength = MAX_CHARS;
+  textarea.placeholder = "输入问题（200 字以内）…";
+  textarea.setAttribute("aria-label", "向破局助手提问");
+
+  var metaRow = el("div", "pj-chat-meta-row");
+  metaRow.appendChild(el("span", null, "售后请前往 X @christmas52077"));
+  var countEl = el("span", "pj-chat-count", "0/" + MAX_CHARS);
+  metaRow.appendChild(countEl);
+
+  inputWrap.appendChild(textarea);
+  inputWrap.appendChild(metaRow);
+
+  var sendBtn = el("button", "pj-chat-send", "发送");
+  sendBtn.type = "submit";
+
+  form.appendChild(inputWrap);
+  form.appendChild(sendBtn);
+  foot.appendChild(form);
+  drawer.appendChild(foot);
+
+  document.body.appendChild(backdrop);
+  document.body.appendChild(drawer);
+  document.body.appendChild(fab);
+
+  function scrollToBottom() {
+    msgList.scrollTop = msgList.scrollHeight;
+  }
+
+  function appendMessage(role, text) {
+    var cls = role === "user" ? "pj-chat-msg pj-chat-msg-user" : "pj-chat-msg pj-chat-msg-bot";
+    var box = el("div", cls);
+    if (role === "user") {
+      box.textContent = text;
+    } else {
+      renderRichText(box, text);
+    }
+    msgList.appendChild(box);
+    scrollToBottom();
+    return box;
+  }
+
+  function setBusy(busy) {
+    isSending = busy;
+    sendBtn.disabled = busy;
+    for (var i = 0; i < chipButtons.length; i++) {
+      chipButtons[i].disabled = busy;
+    }
+    if (busy) {
+      typingNode = el("div", "pj-chat-msg pj-chat-msg-bot pj-chat-msg-typing", "正在查阅站内知识库…");
+      msgList.appendChild(typingNode);
+      scrollToBottom();
+    } else if (typingNode && typingNode.parentNode) {
+      typingNode.parentNode.removeChild(typingNode);
+      typingNode = null;
+    }
+  }
+
+  function updateCounter() {
+    var len = Array.from(textarea.value).length;
+    countEl.textContent = len + "/" + MAX_CHARS;
+    textarea.style.height = "auto";
+    textarea.style.height = Math.min(textarea.scrollHeight, 96) + "px";
+  }
+
+  function resetConversation() {
+    history = [];
+    msgList.textContent = "";
+    appendMessage("assistant", WELCOME_TEXT);
+  }
+
+  function openDrawer() {
+    isOpen = true;
+    drawer.hidden = false;
+    backdrop.hidden = false;
+    fab.hidden = true;
+    fab.setAttribute("aria-expanded", "true");
+    scrollToBottom();
+    if (window.innerWidth > 560) {
+      setTimeout(function () {
+        try {
+          textarea.focus();
+        } catch (e) {}
+      }, 30);
+    }
+  }
+
+  function closeDrawer() {
+    isOpen = false;
+    drawer.hidden = true;
+    backdrop.hidden = true;
+    fab.hidden = false;
+    fab.setAttribute("aria-expanded", "false");
+    try {
+      fab.focus();
+    } catch (e) {}
+  }
+
+  function submitQuestion(rawText) {
+    if (isSending) return;
+    var text = String(rawText || "").trim();
+    if (!text) return;
+
+    var chars = Array.from(text);
+    if (chars.length > MAX_CHARS) {
+      appendMessage("assistant", "单条提问请控制在 " + MAX_CHARS + " 字以内，精简后再试试。");
+      return;
+    }
+
+    var priorHistory = history.slice(-MAX_HISTORY_ITEMS);
+    appendMessage("user", text);
+    textarea.value = "";
+    updateCounter();
+    setBusy(true);
+
+    fetch(API_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: text,
+        history: priorHistory
+      })
+    })
+      .then(function (res) {
+        return res
+          .json()
+          .catch(function () {
+            return null;
+          })
+          .then(function (data) {
+            return { ok: res.ok, status: res.status, data: data };
+          });
+      })
+      .then(function (result) {
+        setBusy(false);
+        var data = result.data;
+        if (result.ok && data && data.ok && data.reply) {
+          appendMessage("assistant", data.reply);
+          history.push({ role: "user", text: text });
+          history.push({ role: "assistant", text: data.reply });
+          if (history.length > MAX_HISTORY_ITEMS) {
+            history = history.slice(-MAX_HISTORY_ITEMS);
+          }
+          return;
+        }
+
+        if (data && data.reply) {
+          appendMessage("assistant", data.reply);
+          return;
+        }
+
+        if (data && data.error) {
+          appendMessage("assistant", data.error);
+          return;
+        }
+
+        appendMessage(
+          "assistant",
+          "云端问答接口暂未就绪（本地静态预览或服务维护中）。你可以先看页面常见问题，或前往 X 联系 @christmas52077（https://x.com/christmas52077）。"
+        );
+      })
+      .catch(function () {
+        setBusy(false);
+        appendMessage(
+          "assistant",
+          "当前网络或云端服务暂时不可达，请稍后再试；也可以先查阅页面说明或到 X 联系 @christmas52077（https://x.com/christmas52077）。"
+        );
+      });
+  }
+
+  resetConversation();
+
+  fab.addEventListener("click", openDrawer);
+  closeBtn.addEventListener("click", closeDrawer);
+  backdrop.addEventListener("click", closeDrawer);
+  clearBtn.addEventListener("click", function () {
+    if (isSending) return;
+    resetConversation();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && isOpen) {
+      closeDrawer();
+    }
+  });
+
+  textarea.addEventListener("input", updateCounter);
+  textarea.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+      e.preventDefault();
+      submitQuestion(textarea.value);
+    }
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    submitQuestion(textarea.value);
+  });
+})();

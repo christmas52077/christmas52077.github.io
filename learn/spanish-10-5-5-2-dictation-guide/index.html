@@ -180,6 +180,7 @@
       .table-wrap td::before { content: attr(data-label) "："; color: var(--muted); font-size: 12px; }
     }
   </style>
+  <link rel="stylesheet" href="../../assets/assistant.css">
 </head>
 <body>
   <div class="tri" aria-hidden="true"></div>
@@ -353,5 +354,6 @@
       if (btn) btn.addEventListener("click", function () { sync(root.getAttribute("data-theme") === "dark" ? "light" : "dark"); });
     })();
   </script>
+  <script defer src="../../assets/assistant.js"></script>
 </body>
 </html>
