@@ -1,12 +1,12 @@
-# 《破局西语》官方云端知识库（V1.8.1）
+# 《破局西语》官方云端知识库（V1.8.3）
 
 ## 1. 站点与核心入口
-- 主站定位：在墨西哥开店的普通华人整理的实战西语词包、免费离线听打工具与极简 AI 实战指南（不写“自研”）。
+- 主站定位：在墨西哥开店的普通华人整理的实战西语词包、免费离线听打软件与极简 AI 实战指南（不写“自研”）。
 - 主站地址：https://christmas52077.pages.dev/
 - 免费听打软件：https://poju-spanish.pages.dev/
-- 词包统一购买页（Gumroad）：https://jinglebellz.gumroad.com/l/wvvxw
+- 词包统一购买页（Gumroad）：https://christmas52077.gumroad.com/l/wvvxw
 - 50 条墨西哥实战西语免费试读包下载：https://christmas52077.pages.dev/downloads/free-trial-50-mexico-spanish-v1.0.csv
-- 免费《35+ 精力稳态与家庭零内耗自检手册（免费试读版）》领取页：https://jinglebellz.gumroad.com/l/lfxncu
+- 免费《35+ 精力稳态与家庭零内耗自检手册（免费试读版）》领取页：https://christmas52077.gumroad.com/l/lfxncu
 - 实战指南总览：https://christmas52077.pages.dev/learn/
   - 指南 1《10-5-5-2 西语听打复习法》：https://christmas52077.pages.dev/learn/spanish-10-5-5-2-dictation-guide/
   - 指南 2《实体经营者的极简 AI 工作流》：https://christmas52077.pages.dev/learn/minimalist-ai-workflow-for-business-owners/
@@ -22,7 +22,7 @@
 ---
 
 ## 3. 《破局西语》3 个付费词包版本（定价与选型）
-统一购买页：https://jinglebellz.gumroad.com/l/wvvxw （价格以 Gumroad 结算页为准）。所有版本释义、搭配与批注均为中文，练习材料不承诺固定时间达到某一语言水平。
+统一购买页：https://christmas52077.gumroad.com/l/wvvxw （美元计价，Gumroad 会按所在地区自动换算当地货币，如墨西哥显示 MX$，金额相同；如首次打开较慢请刷新；价格以结算页为准）。所有版本释义、搭配与批注均为中文，练习材料不承诺固定时间达到某一语言水平。
 
 - **版本 1 · 打基础：5,113 核心词单买版（US$9.90）**
   - 内容：全阶核心 5,113 词（103 组），配词性、中文释义、常见搭配、易混辨析与例句。
@@ -74,7 +74,7 @@
 ---
 
 ## 7. 免费精力手册、常用工具与作者/合作
-- **《35+ 精力稳态与家庭零内耗自检手册（免费试读版）》**：3 页可打印 PDF，约 10 分钟逐条自检，在 Gumroad（ https://jinglebellz.gumroad.com/l/lfxncu ）填 `0` 免费领取（链接发到邮箱）。**非医疗或营养建议**，身体有状况请咨询医生。
+- **《35+ 精力稳态与家庭零内耗自检手册（免费试读版）》**：3 页可打印 PDF，约 10 分钟逐条自检，在 Gumroad（ https://christmas52077.gumroad.com/l/lfxncu ）填 `0` 免费领取（链接发到邮箱）。**非医疗或营养建议**，身体有状况请咨询医生。
 - **常用工具（含第三方推广链接，可能获分佣但不会增加访客费用）**：
   - AI 沉浸式翻译 (Immersive Translate)：网页、文档与视频的双语对照翻译插件。
   - italki：1 对 1 母语外教平台，按次预约练口语与纠音。

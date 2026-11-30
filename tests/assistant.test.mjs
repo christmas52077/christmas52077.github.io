@@ -98,12 +98,12 @@ test("frontend: URL followed by ASCII punctuation trims trailing punctuation", (
   const fakeDoc = createFakeDom();
   const box = fakeDoc.createContainer();
 
-  renderRichText(box, "购买页见 (https://jinglebellz.gumroad.com/l/wvvxw).", fakeDoc);
+  renderRichText(box, "购买页见 (https://christmas52077.gumroad.com/l/wvvxw).", fakeDoc);
 
   const links = collectElements(box, "a");
   assert.equal(links.length, 1);
-  assert.equal(links[0].href, "https://jinglebellz.gumroad.com/l/wvvxw");
-  assert.equal(collectText(box), "购买页见 (https://jinglebellz.gumroad.com/l/wvvxw).");
+  assert.equal(links[0].href, "https://christmas52077.gumroad.com/l/wvvxw");
+  assert.equal(collectText(box), "购买页见 (https://christmas52077.gumroad.com/l/wvvxw).");
 });
 
 test("frontend: cleans inline backticks, bold-wrapped backticks, stray backticks, and Markdown links", () => {
@@ -177,10 +177,21 @@ test("frontend: renders unordered Markdown list items into semantic ul/li withou
   assert.ok(!/(?:^|\n)\s*[-*•]\s+/.test(fullText));
 });
 
-test("backend: KB parity, v1.8.1 facts, domestic payment, 软件设置 wording, and zero fs usage", () => {
+test("frontend: formatCounterState derives strictly from value and needsContactFallback detects out-of-scope", () => {
+  const { formatCounterState, needsContactFallback } = loadFrontendRenderer();
+  assert.deepEqual(JSON.parse(JSON.stringify(formatCounterState("", 200))), { len: 0, text: "0/200", isLimit: false });
+  assert.deepEqual(JSON.parse(JSON.stringify(formatCounterState("西语词包😀", 200))), { len: 5, text: "5/200", isLimit: false });
+  assert.deepEqual(JSON.parse(JSON.stringify(formatCounterState("a".repeat(200), 200))), { len: 200, text: "200/200", isLimit: true });
+
+  assert.equal(needsContactFallback("这个问题不在本站服务范围内。"), true);
+  assert.equal(needsContactFallback("暂时无法回答这个天气问题。"), true);
+  assert.equal(needsContactFallback("打基础建议选版本 1。"), false);
+});
+
+test("backend: KB parity, v1.8.3 facts, zero old Gumroad links, and zero fs usage", () => {
   const mdText = fs.readFileSync(path.join(ROOT_DIR, "kb", "knowledge.md"), "utf8").replace(/\r\n/g, "\n");
   assert.equal(kbMod.KNOWLEDGE_BASE, mdText);
-  assert.equal(kbMod.KB_VERSION, "v1.8.1");
+  assert.equal(kbMod.KB_VERSION, "v1.8.3");
   for (const token of [
     "US$9.90",
     "US$14.90",
@@ -194,10 +205,32 @@ test("backend: KB parity, v1.8.1 facts, domestic payment, 软件设置 wording, 
     "软件设置",
     "手机系统设置",
     "不支持微信、支付宝直接付款",
+    "https://christmas52077.gumroad.com/l/wvvxw",
+    "https://christmas52077.gumroad.com/l/lfxncu",
+    "当地货币",
   ]) {
     assert.ok(mdText.includes(token), `Missing KB token: ${token}`);
   }
   assert.ok(!/软件「设置」|右上角「设置」/.test(mdText));
+
+  const oldBrand = ["jingle", "bellz"].join("");
+  const badGearRe = new RegExp("自动" + "挡");
+  const badSceneRe = new RegExp("100\\s*" + "场景");
+  const walkAndCheck = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === ".git" || entry.name === "node_modules") continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walkAndCheck(full);
+      } else if (/\.(html|js|mjs|css|md|xml|txt|json)$/i.test(entry.name)) {
+        const txt = fs.readFileSync(full, "utf8");
+        assert.equal(txt.includes(oldBrand), false, `Old Gumroad account found in ${full}`);
+        assert.equal(badGearRe.test(txt), false, `Non-standard gear wording in ${full}`);
+        assert.equal(badSceneRe.test(txt), false, `Inaccurate scene wording in ${full}`);
+      }
+    }
+  };
+  walkAndCheck(ROOT_DIR);
 
   const kbCode = fs.readFileSync(path.join(ROOT_DIR, "functions", "_kb.js"), "utf8");
   const chatCode = fs.readFileSync(path.join(ROOT_DIR, "functions", "api", "chat.js"), "utf8");
@@ -389,7 +422,7 @@ test("backend: sanitizeReply unifies 软件设置, deduplicates URLs, and cleans
   const dirty = [
     "可以在听打软件「设置」或点击右上角「设置」调整，详情见 https://poju-spanish.pages.dev/ 。",
     "- 第一步：打开 https://poju-spanish.pages.dev",
-    "* 第二步：查看 [词包页](https://jinglebellz.gumroad.com/l/wvvxw) 和 [再看词包](https://jinglebellz.gumroad.com/l/wvvxw)",
+    "* 第二步：查看 [词包页](https://christmas52077.gumroad.com/l/wvvxw) 和 [再看词包](https://christmas52077.gumroad.com/l/wvvxw)",
     "• 第三步：访问 christmas52077.pages.dev",
   ].join("\n");
 
@@ -446,9 +479,32 @@ test("backend: upstream 429 prioritizes matched static answer with preserveInput
     assert.equal(dataUnmatched.preserveInput, true);
     assert.equal(dataUnmatched.links.length, 3);
     assert.ok(dataUnmatched.reply.includes("1. [打开免费听打](https://poju-spanish.pages.dev)"));
-    assert.ok(dataUnmatched.reply.includes("2. [查看词包版本](https://jinglebellz.gumroad.com/l/wvvxw)"));
-    assert.ok(dataUnmatched.reply.includes("3. [X @christmas52077](https://x.com/christmas52077)"));
+    assert.ok(dataUnmatched.reply.includes("2. [查看词包版本](https://christmas52077.gumroad.com/l/wvvxw)"));
+    assert.ok(dataUnmatched.reply.includes("3. [去 X 私信站长](https://x.com/christmas52077)"));
+    assert.equal(dataUnmatched.needsContact, true);
     assert.ok(!/^\s*[-*•]\s+/m.test(dataUnmatched.reply));
+
+    globalThis.fetch = async () =>
+      new Response(
+        JSON.stringify({
+          candidates: [{ content: { parts: [{ text: "抱歉，这个问题不在本站服务范围内。" }] } }],
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    const resOut = await chatMod.onRequest({
+      request: makeRequest(
+        "https://christmas52077.pages.dev/api/chat",
+        "POST",
+        { Origin: "https://christmas52077.pages.dev", "Content-Type": "application/json" },
+        JSON.stringify({ message: "明天墨西哥城会下雨吗？" })
+      ),
+      env: { GEMINI_API_KEY: "test-key" },
+    });
+    assert.equal(resOut.status, 200);
+    const dataOut = await resOut.json();
+    assert.equal(dataOut.ok, true);
+    assert.equal(dataOut.needsContact, true);
+    assert.ok(dataOut.reply.includes("[去 X 私信站长](https://x.com/christmas52077)"));
 
     globalThis.fetch = async () => new Response("error", { status: 500 });
     const res502 = await chatMod.onRequest({

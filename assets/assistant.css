@@ -275,6 +275,35 @@ html[data-theme="dark"] .pj-chat-drawer {
   text-underline-offset: 2px;
 }
 
+.pj-chat-handoff {
+  margin-top: 8px !important;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line, #d6cdc2);
+  font-size: 13px;
+}
+
+.pj-chat-contact {
+  margin: 8px 0 0;
+  padding: 6px 2px 0;
+  border-top: 1px dashed var(--line, #d6cdc2);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted, #5a534b);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pj-chat-contact a {
+  color: var(--accent, #2c5580);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
 .pj-chat-msg-typing {
   color: var(--muted, #5a534b);
   font-size: 13px;

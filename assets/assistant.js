@@ -152,12 +152,32 @@
     }
   }
 
+  function formatCounterState(value, maxChars) {
+    var limit = typeof maxChars === "number" && maxChars > 0 ? maxChars : MAX_CHARS;
+    var len = countCodePoints(value);
+    return {
+      len: len,
+      text: len + "/" + limit,
+      isLimit: len >= limit
+    };
+  }
+
+  function needsContactFallback(text) {
+    var src = String(text || "").trim();
+    if (!src) return false;
+    return /不在本站(?:服务|知识库|咨询|解答|支持|说明)?范围|超出(?:了)?(?:本站|知识库|我的)(?:说明|服务|解答|知识)?范围|无法(?:回答|解答|提供|核实|处理)|暂不支持(?:回答|查询|提供)|暂无相关信息|不在《破局西语》站内|暂未就绪|暂时繁忙|暂时不可达|未能生成合适回复/i.test(
+      src
+    );
+  }
+
   if (typeof globalThis !== "undefined") {
     globalThis.__pojuAssistant = {
       tokenizeInline: tokenizeInline,
       renderRichText: renderRichText,
       countCodePoints: countCodePoints,
       clampCodePoints: clampCodePoints,
+      formatCounterState: formatCounterState,
+      needsContactFallback: needsContactFallback,
       PRIVACY_NOTICE: PRIVACY_NOTICE,
       QUICK_QUESTIONS: QUICK_QUESTIONS,
       WELCOME_TEXT: WELCOME_TEXT
@@ -292,6 +312,16 @@
   form.appendChild(composer);
   form.appendChild(metaRow);
   foot.appendChild(form);
+
+  var contactRow = el("p", "pj-chat-contact");
+  contactRow.appendChild(el("span", null, "未解决或需要人工协助？"));
+  var contactLink = el("a", null, "去 X 私信站长 ↗");
+  contactLink.href = "https://x.com/christmas52077";
+  contactLink.target = "_blank";
+  contactLink.rel = "noopener noreferrer";
+  contactRow.appendChild(contactLink);
+  foot.appendChild(contactRow);
+
   drawer.appendChild(foot);
 
   document.body.appendChild(backdrop);
@@ -302,13 +332,31 @@
     msgList.scrollTop = msgList.scrollHeight;
   }
 
-  function appendMessage(role, text) {
+  function appendMessage(role, text, options) {
     var cls = role === "user" ? "pj-chat-msg pj-chat-msg-user" : "pj-chat-msg pj-chat-msg-bot";
     var box = el("div", cls);
     if (role === "user") {
       box.textContent = text;
     } else {
       renderRichText(box, text, document);
+      var hasXLink = false;
+      var anchors = box.querySelectorAll("a");
+      for (var i = 0; i < anchors.length; i++) {
+        if (/^https?:\/\/x\.com\/christmas52077/i.test(anchors[i].href || "")) {
+          hasXLink = true;
+          break;
+        }
+      }
+      var shouldAttach = (options && options.needsContact) || needsContactFallback(text);
+      if (shouldAttach && !hasXLink) {
+        var handoff = el("p", "pj-chat-handoff");
+        var handoffLink = el("a", null, "去 X 私信站长 ↗");
+        handoffLink.href = "https://x.com/christmas52077";
+        handoffLink.target = "_blank";
+        handoffLink.rel = "noopener noreferrer";
+        handoff.appendChild(handoffLink);
+        box.appendChild(handoff);
+      }
     }
     msgList.appendChild(box);
     scrollToBottom();
@@ -333,15 +381,26 @@
 
   var isImeComposing = false;
 
+  function syncCounterDisplay() {
+    var state = formatCounterState(textarea.value, MAX_CHARS);
+    countEl.textContent = state.text;
+    countEl.classList.toggle("is-limit", state.isLimit);
+    textarea.style.height = "auto";
+    textarea.style.height = Math.min(textarea.scrollHeight, 96) + "px";
+  }
+
   function updateCounter() {
     if (!isImeComposing && countCodePoints(textarea.value) > MAX_CHARS) {
       textarea.value = clampCodePoints(textarea.value, MAX_CHARS);
     }
-    var len = countCodePoints(textarea.value);
-    countEl.textContent = len + "/" + MAX_CHARS;
-    countEl.classList.toggle("is-limit", len >= MAX_CHARS);
-    textarea.style.height = "auto";
-    textarea.style.height = Math.min(textarea.scrollHeight, 96) + "px";
+    syncCounterDisplay();
+  }
+
+  function clearInputAndCounter() {
+    isImeComposing = false;
+    textarea.value = "";
+    syncCounterDisplay();
+    setTimeout(syncCounterDisplay, 0);
   }
 
   function resetConversation() {
@@ -391,12 +450,12 @@
     var priorHistory = history.slice(-MAX_HISTORY_ITEMS);
     var submittedText = text;
     appendMessage("user", text);
-    textarea.value = "";
-    updateCounter();
+    clearInputAndCounter();
     setBusy(true);
 
     function restoreInputIfEmpty() {
       if (!String(textarea.value || "").trim()) {
+        isImeComposing = false;
         textarea.value = submittedText;
         updateCounter();
       }
@@ -427,10 +486,12 @@
         var data = result.data;
         if (result.status === 429 || (data && data.preserveInput)) {
           restoreInputIfEmpty();
+        } else {
+          syncCounterDisplay();
         }
 
         if (result.ok && data && data.ok && data.reply) {
-          appendMessage("assistant", data.reply);
+          appendMessage("assistant", data.reply, { needsContact: Boolean(data.needsContact) });
           if (!data.guarded) {
             history.push({ role: "user", text: text });
             history.push({ role: "assistant", text: data.reply });
@@ -442,7 +503,7 @@
         }
 
         if (data && data.reply) {
-          appendMessage("assistant", data.reply);
+          appendMessage("assistant", data.reply, { needsContact: Boolean(data.needsContact) });
           return;
         }
 
@@ -454,21 +515,22 @@
         if (result.status === 429) {
           appendMessage(
             "assistant",
-            "当前咨询较频繁，已为你保留输入框中的问题，请稍等 1 分钟后重发。常用入口：[打开免费听打](https://poju-spanish.pages.dev/) · [查看词包版本](https://jinglebellz.gumroad.com/l/wvvxw) · [X @christmas52077](https://x.com/christmas52077)"
+            "当前咨询较频繁，已为你保留输入框中的问题，请稍等 1 分钟后重发。常用入口：[打开免费听打](https://poju-spanish.pages.dev/) · [查看词包版本](https://christmas52077.gumroad.com/l/wvvxw) · [去 X 私信站长](https://x.com/christmas52077)"
           );
           return;
         }
 
         appendMessage(
           "assistant",
-          "云端问答接口暂未就绪（本地静态预览或服务维护中）。常用入口：[打开免费听打](https://poju-spanish.pages.dev/) · [查看词包版本](https://jinglebellz.gumroad.com/l/wvvxw) · [X @christmas52077](https://x.com/christmas52077)"
+          "云端问答接口暂未就绪（本地静态预览或服务维护中）。常用入口：[打开免费听打](https://poju-spanish.pages.dev/) · [查看词包版本](https://christmas52077.gumroad.com/l/wvvxw) · [去 X 私信站长](https://x.com/christmas52077)"
         );
       })
       .catch(function () {
         setBusy(false);
+        syncCounterDisplay();
         appendMessage(
           "assistant",
-          "当前网络或云端服务暂时不可达，请稍后再试。常用入口：[打开免费听打](https://poju-spanish.pages.dev/) · [查看词包版本](https://jinglebellz.gumroad.com/l/wvvxw) · [X @christmas52077](https://x.com/christmas52077)"
+          "当前网络或云端服务暂时不可达，请稍后再试。常用入口：[打开免费听打](https://poju-spanish.pages.dev/) · [查看词包版本](https://christmas52077.gumroad.com/l/wvvxw) · [去 X 私信站长](https://x.com/christmas52077)"
         );
       });
   }
@@ -497,6 +559,9 @@
     updateCounter();
   });
   textarea.addEventListener("input", updateCounter);
+  textarea.addEventListener("change", syncCounterDisplay);
+  textarea.addEventListener("keyup", syncCounterDisplay);
+  textarea.addEventListener("blur", syncCounterDisplay);
   textarea.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && !e.shiftKey && !isImeComposing && !e.isComposing && e.keyCode !== 229) {
       e.preventDefault();
@@ -507,5 +572,8 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     submitQuestion(textarea.value);
+  });
+  form.addEventListener("reset", function () {
+    setTimeout(syncCounterDisplay, 0);
   });
 })();
