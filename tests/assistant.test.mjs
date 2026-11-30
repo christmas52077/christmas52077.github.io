@@ -141,17 +141,52 @@ test("frontend: quick questions, welcome text, privacy notice, and Unicode/emoji
     clampCodePoints,
   } = loadFrontendRenderer();
   assert.deepEqual(Array.from(QUICK_QUESTIONS), [
-    "三个词包版本怎么选？",
-    "词包用 Excel 打开乱码怎么办？",
-    "iPhone 怎么调高清西语语音？",
+    "免费听打和付费词包有什么区别？",
+    "手机和电脑怎么输入西语重音？",
+    "买了词包怎么导入听打工具？",
+    "墨西哥口音和西班牙口音怎么选？",
+    "怎么联系站长或反馈问题？",
   ]);
-  assert.ok(!/V2\.1\.1|CSV/i.test(WELCOME_TEXT));
+  assert.ok(!/V\d+\.\d+|CSV|\d+\s*KB/i.test(WELCOME_TEXT));
   for (const q of QUICK_QUESTIONS) {
-    assert.ok(!/V2\.1\.1|CSV/i.test(q));
+    assert.ok(!/V\d+\.\d+|CSV|\d+\s*KB/i.test(q));
   }
   assert.equal(PRIVACY_NOTICE, "发送后，问题和最近对话会交给云端助手处理，请勿输入隐私信息");
   assert.equal(countCodePoints("西语😀"), 3);
   assert.equal(clampCodePoints("😀".repeat(205), 200), "😀".repeat(200));
+});
+
+test("frontend: QUICK_QA presets match local answers with zero red-line leaks", () => {
+  const { QUICK_QA, QUICK_QUESTIONS, getLocalQuickAnswer } = loadFrontendRenderer();
+  assert.equal(QUICK_QA.length, 5);
+  const oldBrand = ["jingle", "bellz"].join("");
+  const badSelfDev = ["独家", "自研"].join("");
+
+  for (const q of QUICK_QUESTIONS) {
+    const ans = getLocalQuickAnswer(q);
+    assert.ok(ans && ans.length > 0, `Missing local answer for preset: ${q}`);
+    assert.ok(!/^\s*[-*•]\s+/m.test(ans), `Raw bullet leaked in ${q}`);
+    assert.ok(!/`/.test(ans), `Backtick leaked in ${q}`);
+    assert.ok(!/\bCSV\b/i.test(ans), `CSV leaked in ${q}`);
+    assert.ok(!/\bV\d+\.\d+/i.test(ans), `Version leaked in ${q}`);
+    assert.ok(!/\d+\s*KB\b/i.test(ans), `KB size leaked in ${q}`);
+    assert.ok(!ans.includes(badSelfDev), `Forbidden self-dev wording in ${q}`);
+    assert.ok(!ans.toLowerCase().includes(oldBrand), `Old Gumroad link in ${q}`);
+
+    // Visible text length excluding URL target
+    const visibleOnly = ans.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+    const visibleLen = Array.from(visibleOnly).length;
+    assert.ok(visibleLen >= 120 && visibleLen <= 180, `Unexpected length (${visibleLen}) for ${q}`);
+  }
+
+  const q1 = getLocalQuickAnswer("免费听打和付费词包有什么区别？");
+  assert.ok(q1.includes("TypeWords"));
+  assert.ok(q1.includes("https://christmas52077.gumroad.com/l/wvvxw"));
+
+  const q5 = getLocalQuickAnswer("怎么联系站长或反馈问题？");
+  assert.ok(q5.includes("https://x.com/christmas52077"));
+
+  assert.equal(getLocalQuickAnswer("随便问一个不在胶囊里的问题"), null);
 });
 
 test("frontend: renders unordered Markdown list items into semantic ul/li without raw * or -", () => {
@@ -188,10 +223,10 @@ test("frontend: formatCounterState derives strictly from value and needsContactF
   assert.equal(needsContactFallback("打基础建议选版本 1。"), false);
 });
 
-test("backend: KB parity, v1.8.3 facts, zero old Gumroad links, and zero fs usage", () => {
+test("backend: KB parity, v1.8.4 facts, zero old Gumroad links, and zero fs usage", () => {
   const mdText = fs.readFileSync(path.join(ROOT_DIR, "kb", "knowledge.md"), "utf8").replace(/\r\n/g, "\n");
   assert.equal(kbMod.KNOWLEDGE_BASE, mdText);
-  assert.equal(kbMod.KB_VERSION, "v1.8.3");
+  assert.equal(kbMod.KB_VERSION, "v1.8.4");
   for (const token of [
     "US$9.90",
     "US$14.90",
@@ -208,6 +243,12 @@ test("backend: KB parity, v1.8.3 facts, zero old Gumroad links, and zero fs usag
     "https://christmas52077.gumroad.com/l/wvvxw",
     "https://christmas52077.gumroad.com/l/lfxncu",
     "当地货币",
+    "TypeWords",
+    "韦拉克鲁斯",
+    "哑铃",
+    "es-MX",
+    "es-ES",
+    "/now/",
   ]) {
     assert.ok(mdText.includes(token), `Missing KB token: ${token}`);
   }
@@ -216,6 +257,8 @@ test("backend: KB parity, v1.8.3 facts, zero old Gumroad links, and zero fs usag
   const oldBrand = ["jingle", "bellz"].join("");
   const badGearRe = new RegExp("自动" + "挡");
   const badSceneRe = new RegExp("100\\s*" + "场景");
+  const badGmail = ["g", "mail.com"].join("");
+  const badSelfDev = ["独家", "自研"].join("");
   const walkAndCheck = (dir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       if (entry.name === ".git" || entry.name === "node_modules") continue;
@@ -227,10 +270,44 @@ test("backend: KB parity, v1.8.3 facts, zero old Gumroad links, and zero fs usag
         assert.equal(txt.includes(oldBrand), false, `Old Gumroad account found in ${full}`);
         assert.equal(badGearRe.test(txt), false, `Non-standard gear wording in ${full}`);
         assert.equal(badSceneRe.test(txt), false, `Inaccurate scene wording in ${full}`);
+        assert.equal(txt.toLowerCase().includes(badGmail), false, `Gmail address found in ${full}`);
+        if (!full.endsWith("knowledge.md") && !full.endsWith("_kb.js") && !full.endsWith("chat.js") && !full.endsWith("assistant.test.mjs")) {
+          assert.equal(txt.includes(badSelfDev), false, `Forbidden self-dev wording in ${full}`);
+        }
       }
     }
   };
   walkAndCheck(ROOT_DIR);
+
+  // Verify public HTML visible text complies with red-line constraints and includes v1.8.4 structures
+  const htmlFiles = [
+    "index.html",
+    path.join("now", "index.html"),
+    path.join("learn", "index.html"),
+    path.join("learn", "spanish-10-5-5-2-dictation-guide", "index.html"),
+    path.join("learn", "minimalist-ai-workflow-for-business-owners", "index.html"),
+  ];
+  for (const rel of htmlFiles) {
+    const rawHtml = fs.readFileSync(path.join(ROOT_DIR, rel), "utf8");
+    const visibleText = rawHtml
+      .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ");
+    assert.equal(/\bCSV\b/i.test(visibleText), false, `Visible CSV term in ${rel}`);
+    assert.equal(/\bv\d+\.\d+(?:\.\d+)?\b/i.test(visibleText), false, `Visible version number in ${rel}`);
+    assert.equal(/\b\d+\s*KB\b/i.test(visibleText), false, `Visible KB file size in ${rel}`);
+  }
+
+  const nowHtml = fs.readFileSync(path.join(ROOT_DIR, "now", "index.html"), "utf8");
+  for (const nowToken of ["韦拉克鲁斯", "守店", "哑铃", "每周 1 条实战工具演示视频", "最近更新：2026 年 12 月"]) {
+    assert.ok(nowHtml.includes(nowToken), `Missing token in now/index.html: ${nowToken}`);
+  }
+  const sitemap = fs.readFileSync(path.join(ROOT_DIR, "sitemap.xml"), "utf8");
+  assert.ok(sitemap.includes("https://christmas52077.pages.dev/now/"), "sitemap.xml missing /now/");
+  const indexHtml = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
+  assert.ok(indexHtml.includes('id="path"'), "index.html missing #path 3-step ladder");
+  assert.ok(indexHtml.includes("新手怎么开始"), "index.html missing newcomer 3-step router");
+  assert.ok(indexHtml.includes("TypeWords"), "index.html missing TypeWords attribution");
 
   const kbCode = fs.readFileSync(path.join(ROOT_DIR, "functions", "_kb.js"), "utf8");
   const chatCode = fs.readFileSync(path.join(ROOT_DIR, "functions", "api", "chat.js"), "utf8");
@@ -379,9 +456,11 @@ test("backend: enforces 200-char limit, truncates history to 4 rounds / 200 char
     assert.equal(Array.from(capturedBody.contents[8].parts[0].text).length, 200);
 
     const sysPrompt = capturedBody.systemInstruction.parts[0].text;
-    assert.ok(sysPrompt.includes("1 句结论 + 最多 3 个步骤"));
+    assert.ok(sysPrompt.includes("120–180 字"));
+    assert.ok(sysPrompt.includes("TypeWords"));
     assert.ok(sysPrompt.includes("软件设置"));
-    assert.ok(sysPrompt.includes("越界无关问题"));
+    assert.ok(sysPrompt.includes("越界或未覆盖问题"));
+    assert.ok(sysPrompt.includes("去 X 私信站长 (@christmas52077)"));
     assert.ok(sysPrompt.includes("严禁直接露出裸网址或裸域名"));
     assert.ok(sysPrompt.includes("严禁使用反引号"));
     assert.ok(!sysPrompt.includes("(christmas52077.pages.dev)"));
@@ -459,7 +538,9 @@ test("backend: upstream 429 prioritizes matched static answer with preserveInput
     assert.equal(dataMatched.code, "UPSTREAM_RATE_LIMITED");
     assert.equal(dataMatched.matchedTopic, "cn_payment");
     assert.equal(dataMatched.preserveInput, true);
+    assert.equal(dataMatched.needsContact, true);
     assert.ok(dataMatched.reply.includes("国际信用卡"));
+    assert.ok(dataMatched.reply.includes("去 X 私信站长 (@christmas52077)"));
     assert.ok(!/^\s*[-*•]\s+/m.test(dataMatched.reply));
 
     const resUnmatched429 = await chatMod.onRequest({
@@ -480,7 +561,7 @@ test("backend: upstream 429 prioritizes matched static answer with preserveInput
     assert.equal(dataUnmatched.links.length, 3);
     assert.ok(dataUnmatched.reply.includes("1. [打开免费听打](https://poju-spanish.pages.dev)"));
     assert.ok(dataUnmatched.reply.includes("2. [查看词包版本](https://christmas52077.gumroad.com/l/wvvxw)"));
-    assert.ok(dataUnmatched.reply.includes("3. [去 X 私信站长](https://x.com/christmas52077)"));
+    assert.ok(dataUnmatched.reply.includes("3. [去 X 私信站长 (@christmas52077)](https://x.com/christmas52077)"));
     assert.equal(dataUnmatched.needsContact, true);
     assert.ok(!/^\s*[-*•]\s+/m.test(dataUnmatched.reply));
 
@@ -504,7 +585,7 @@ test("backend: upstream 429 prioritizes matched static answer with preserveInput
     const dataOut = await resOut.json();
     assert.equal(dataOut.ok, true);
     assert.equal(dataOut.needsContact, true);
-    assert.ok(dataOut.reply.includes("[去 X 私信站长](https://x.com/christmas52077)"));
+    assert.ok(dataOut.reply.includes("[去 X 私信站长 (@christmas52077)](https://x.com/christmas52077)"));
 
     globalThis.fetch = async () => new Response("error", { status: 500 });
     const res502 = await chatMod.onRequest({

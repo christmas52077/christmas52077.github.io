@@ -4,14 +4,68 @@
   var API_ENDPOINT = "/api/chat";
   var MAX_CHARS = 200;
   var MAX_HISTORY_ITEMS = 8; // 最近 4 轮对话
-  var QUICK_QUESTIONS = [
-    "三个词包版本怎么选？",
-    "词包用 Excel 打开乱码怎么办？",
-    "iPhone 怎么调高清西语语音？"
+  var QUICK_QA = [
+    {
+      question: "免费听打和付费词包有什么区别？",
+      answer: [
+        "[打开免费听打](https://poju-spanish.pages.dev/) 是基于开源 TypeWords 改造的免费西语听打工具，[查看完整词包](https://christmas52077.gumroad.com/l/wvvxw) 为付费词库：",
+        "1. 免费练：内置 3 套免费词书与 50 条试读。",
+        "2. 基础（US$9.90）：5,113 核心词 + 302 页 PDF。",
+        "3. 实战（US$9.90 / 合购 US$14.90）：拉美 358 条 + 120 条实景。"
+      ].join("\n")
+    },
+    {
+      question: "手机和电脑怎么输入西语重音？",
+      answer: [
+        "[打开免费听打](https://poju-spanish.pages.dev/) 无需切换西语输入法，页面自带重音支持：",
+        "1. 虚拟键盘：答题框下方有 á、é、í、ó、ú、ü、ñ 按键，手机电脑点按即输入。",
+        "2. 手机长按：系统键盘长按 a、e、i、o、u、n 字母即可滑选重音字符。",
+        "3. 重音开关：默认严格校验，新手可在软件设置练习选项中切为忽略重音。"
+      ].join("\n")
+    },
+    {
+      question: "买了词包怎么导入听打工具？",
+      answer: [
+        "电子词包无需转码，可在 [打开免费听打](https://poju-spanish.pages.dev/) 直接导入离线练：",
+        "1. 导入工具：点顶部「词库」→「导入词包」，选中原始电子词包文件即可练习。",
+        "2. Excel 防乱码：新建空白工作簿，「数据」→「从文本导入」，编码选 UTF-8。",
+        "3. 异常协助：如打不开或报错，凭订单号找 [去 X 私信站长 (@christmas52077)](https://x.com/christmas52077)。"
+      ].join("\n")
+    },
+    {
+      question: "墨西哥口音和西班牙口音怎么选？",
+      answer: [
+        "词包不含真人录音，由 [打开免费听打](https://poju-spanish.pages.dev/) 调用设备自然人声，可按场景选口音：",
+        "1. 墨西哥或拉美开店：优先选墨西哥口音，如 Edge 的 Dalia 女声、Jorge 男声。",
+        "2. 偏欧洲或通用考试：可选西班牙口音，如 Elvira 或 Alvaro。",
+        "3. 切换方式：在软件设置一键切换男女声；iPhone 先在手机系统设置下增强语音。"
+      ].join("\n")
+    },
+    {
+      question: "怎么联系站长或反馈问题？",
+      answer: [
+        "本站不公开私人邮箱、电话和住址，售后补发与问题反馈统一联系 [去 X 私信站长 (@christmas52077)](https://x.com/christmas52077)：",
+        "1. 词包售后：文件损坏、打不开或导入异常，凭 Gumroad 订单号在 X 私信免费补发。",
+        "2. 其他渠道：也可直接回复 Gumroad 订单回执邮件，合作见 [合作表单](https://transformer.gg/c/christmas52077)。"
+      ].join("\n")
+    }
   ];
+  var QUICK_QUESTIONS = QUICK_QA.map(function (item) {
+    return item.question;
+  });
   var WELCOME_TEXT =
-    "你好，我是破局助手。关于《破局西语》词包版本、免费听打软件、Excel 打开乱码或 iPhone/Edge 西语语音设置，都可以直接问我。";
+    "你好，我是破局助手。你可以直接点下方常见问题立刻查看解答，或手动输入关于《破局西语》词包、听打工具与语音设置的问题。";
   var PRIVACY_NOTICE = "发送后，问题和最近对话会交给云端助手处理，请勿输入隐私信息";
+
+  function getLocalQuickAnswer(questionText) {
+    var key = String(questionText || "").trim();
+    for (var i = 0; i < QUICK_QA.length; i++) {
+      if (QUICK_QA[i].question === key) {
+        return QUICK_QA[i].answer;
+      }
+    }
+    return null;
+  }
 
   function countCodePoints(str) {
     return Array.from(String(str || "")).length;
@@ -178,7 +232,9 @@
       clampCodePoints: clampCodePoints,
       formatCounterState: formatCounterState,
       needsContactFallback: needsContactFallback,
+      getLocalQuickAnswer: getLocalQuickAnswer,
       PRIVACY_NOTICE: PRIVACY_NOTICE,
+      QUICK_QA: QUICK_QA,
       QUICK_QUESTIONS: QUICK_QUESTIONS,
       WELCOME_TEXT: WELCOME_TEXT
     };
@@ -267,23 +323,7 @@
   head.appendChild(headActions);
   drawer.appendChild(head);
 
-  // 顶部 3 个高频一键提问胶囊
-  var chipsBar = el("div", "pj-chat-chips");
-  chipsBar.setAttribute("aria-label", "常见快捷提问");
   var chipButtons = [];
-  for (var c = 0; c < QUICK_QUESTIONS.length; c++) {
-    (function (qText) {
-      var chip = el("button", "pj-chat-chip", qText);
-      chip.type = "button";
-      chip.addEventListener("click", function () {
-        if (isSending) return;
-        submitQuestion(qText);
-      });
-      chipsBar.appendChild(chip);
-      chipButtons.push(chip);
-    })(QUICK_QUESTIONS[c]);
-  }
-  drawer.appendChild(chipsBar);
 
   var msgList = el("div", "pj-chat-messages");
   msgList.setAttribute("aria-live", "polite");
@@ -315,7 +355,7 @@
 
   var contactRow = el("p", "pj-chat-contact");
   contactRow.appendChild(el("span", null, "未解决或需要人工协助？"));
-  var contactLink = el("a", null, "去 X 私信站长 ↗");
+  var contactLink = el("a", null, "去 X 私信站长 (@christmas52077) ↗");
   contactLink.href = "https://x.com/christmas52077";
   contactLink.target = "_blank";
   contactLink.rel = "noopener noreferrer";
@@ -350,7 +390,7 @@
       var shouldAttach = (options && options.needsContact) || needsContactFallback(text);
       if (shouldAttach && !hasXLink) {
         var handoff = el("p", "pj-chat-handoff");
-        var handoffLink = el("a", null, "去 X 私信站长 ↗");
+        var handoffLink = el("a", null, "去 X 私信站长 (@christmas52077) ↗");
         handoffLink.href = "https://x.com/christmas52077";
         handoffLink.target = "_blank";
         handoffLink.rel = "noopener noreferrer";
@@ -403,10 +443,48 @@
     setTimeout(syncCounterDisplay, 0);
   }
 
+  function handleQuickChipClick(qText) {
+    if (isSending) return;
+    var localReply = getLocalQuickAnswer(qText);
+    if (!localReply) {
+      submitQuestion(qText);
+      return;
+    }
+    appendMessage("user", qText);
+    appendMessage("assistant", localReply);
+    history.push({ role: "user", text: qText });
+    history.push({ role: "assistant", text: localReply });
+    if (history.length > MAX_HISTORY_ITEMS) {
+      history = history.slice(-MAX_HISTORY_ITEMS);
+    }
+    syncCounterDisplay();
+  }
+
+  function appendWelcomeChips() {
+    chipButtons = [];
+    var chipsBar = el("div", "pj-chat-welcome-chips");
+    chipsBar.setAttribute("role", "group");
+    chipsBar.setAttribute("aria-label", "常见快捷提问");
+    for (var c = 0; c < QUICK_QUESTIONS.length; c++) {
+      (function (qText) {
+        var chip = el("button", "pj-chat-chip", qText);
+        chip.type = "button";
+        chip.addEventListener("click", function () {
+          handleQuickChipClick(qText);
+        });
+        chipsBar.appendChild(chip);
+        chipButtons.push(chip);
+      })(QUICK_QUESTIONS[c]);
+    }
+    msgList.appendChild(chipsBar);
+    scrollToBottom();
+  }
+
   function resetConversation() {
     history = [];
     msgList.textContent = "";
     appendMessage("assistant", WELCOME_TEXT);
+    appendWelcomeChips();
   }
 
   function openDrawer() {
@@ -515,14 +593,14 @@
         if (result.status === 429) {
           appendMessage(
             "assistant",
-            "当前咨询较频繁，已为你保留输入框中的问题，请稍等 1 分钟后重发。常用入口：[打开免费听打](https://poju-spanish.pages.dev/) · [查看词包版本](https://christmas52077.gumroad.com/l/wvvxw) · [去 X 私信站长](https://x.com/christmas52077)"
+            "当前咨询较频繁，已为你保留输入框中的问题，请稍等 1 分钟后重发。常用入口：[打开免费听打](https://poju-spanish.pages.dev/) · [查看完整词包](https://christmas52077.gumroad.com/l/wvvxw) · [去 X 私信站长 (@christmas52077)](https://x.com/christmas52077)"
           );
           return;
         }
 
         appendMessage(
           "assistant",
-          "云端问答接口暂未就绪（本地静态预览或服务维护中）。常用入口：[打开免费听打](https://poju-spanish.pages.dev/) · [查看词包版本](https://christmas52077.gumroad.com/l/wvvxw) · [去 X 私信站长](https://x.com/christmas52077)"
+          "云端问答接口暂未就绪（本地静态预览或服务维护中）。常用入口：[打开免费听打](https://poju-spanish.pages.dev/) · [查看完整词包](https://christmas52077.gumroad.com/l/wvvxw) · [去 X 私信站长 (@christmas52077)](https://x.com/christmas52077)"
         );
       })
       .catch(function () {
@@ -530,7 +608,7 @@
         syncCounterDisplay();
         appendMessage(
           "assistant",
-          "当前网络或云端服务暂时不可达，请稍后再试。常用入口：[打开免费听打](https://poju-spanish.pages.dev/) · [查看词包版本](https://christmas52077.gumroad.com/l/wvvxw) · [去 X 私信站长](https://x.com/christmas52077)"
+          "当前网络或云端服务暂时不可达，请稍后再试。常用入口：[打开免费听打](https://poju-spanish.pages.dev/) · [查看完整词包](https://christmas52077.gumroad.com/l/wvvxw) · [去 X 私信站长 (@christmas52077)](https://x.com/christmas52077)"
         );
       });
   }

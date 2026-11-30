@@ -179,14 +179,13 @@ html[data-theme="dark"] .pj-chat-drawer {
   color: var(--ink, #1a1714);
 }
 
-.pj-chat-chips {
+.pj-chat-welcome-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--line, #d6cdc2);
-  background: color-mix(in srgb, var(--bg, #f4efe7) 62%, var(--paper, #fffdf9));
-  flex: 0 0 auto;
+  align-self: flex-start;
+  max-width: 96%;
+  margin-top: -2px;
 }
 
 .pj-chat-chip {
@@ -439,10 +438,6 @@ html[data-theme="dark"] .pj-chat-count.is-limit {
     height: min(76dvh, 540px);
     max-height: calc(100dvh - 20px);
     border-radius: 18px;
-  }
-
-  .pj-chat-chips {
-    padding: 8px 12px;
   }
 
   .pj-chat-messages {

@@ -53,7 +53,7 @@
       {
         "@type": "SoftwareApplication",
         "name": "「破局西语」听打软件",
-        "description": "受开源英文听打工具启发，为西语练习做了调整。内置 3 套免费词书。看中文默写、听发音写，或照着跟打。进度存在本机。",
+        "description": "基于开源 TypeWords 改造的免费西语听打工具，纯本地离线运行，无广告、无追踪。内置 3 套免费词书。看中文默写、听发音写，或照着跟打。进度存在本机。",
         "url": "https://poju-spanish.pages.dev/",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Web",
@@ -397,6 +397,7 @@
     .s-4 { grid-column: span 4; }
 
     .section { padding: 44px 0 6px; }
+    .section-compact { padding: 24px 0 6px; }
     .sec-rule { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; }
     .sec-rule .num {
       font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; color: var(--muted);
@@ -563,6 +564,9 @@
       text-underline-offset: 6px; text-decoration-color: var(--accent);
     }
 
+    @media (max-width: 960px) {
+      .nav-desk { gap: 14px; }
+    }
     @media (max-width: 900px) {
       .hero-grid, .dict-grid { grid-template-columns: 1fr; }
       .story-grid { grid-template-columns: 1fr; }
@@ -615,6 +619,7 @@
           <a href="#free">试读</a>
           <a href="#packs">词包</a>
           <a href="#story">关于</a>
+          <a href="now/">Now</a>
           <a href="#guides">指南</a>
           <a href="#tools">工具</a>
           <a href="#faq">问答</a>
@@ -636,6 +641,7 @@
         <a href="#free">试读</a>
         <a href="#packs">词包</a>
         <a href="#story">关于</a>
+        <a href="now/">Now</a>
         <a href="#guides">指南</a>
         <a href="#tools">工具</a>
         <a href="#faq">问答</a>
@@ -675,6 +681,34 @@
         </div>
       </section>
 
+      <section class="section section-compact" id="path" aria-label="三步上手路径">
+        <div class="sec-rule">
+          <span class="num"><svg class="yu" viewBox="0 0 72 36" aria-hidden="true"><use href="#mark-yu"/></svg> 路径</span>
+          <h2>3 步阶梯，从零成本开始</h2>
+        </div>
+        <div class="bento">
+          <a class="tile tile-blue s-4" href="https://poju-spanish.pages.dev/" rel="noopener noreferrer" target="_blank">
+            <p class="kicker">第 1 步 · 零成本主入口</p>
+            <h3>免费使用西语听打工具</h3>
+            <p>网页直开、离线可用，内置 3 套免费词书，零成本开始练听写与拼写。</p>
+            <p class="tile-go">打开免费听打 ↗</p>
+          </a>
+          <a class="tile tile-yellow s-4" href="https://christmas52077.gumroad.com/l/lfxncu" rel="noopener noreferrer" target="_blank">
+            <p class="kicker">第 2 步 · 免费领清单</p>
+            <h3>免费领试用词包 / 清单</h3>
+            <p>Gumroad 填 0 免费领精力自检清单；也可下翻免费拿 50 条西语试读词包。</p>
+            <p class="tile-go">免费领清单 ↗</p>
+          </a>
+          <a class="tile tile-red s-4" href="https://christmas52077.gumroad.com/l/wvvxw" rel="noopener noreferrer" target="_blank">
+            <p class="kicker">第 3 步 · 按需入手</p>
+            <h3>完整词包与可打印手册</h3>
+            <p>练顺手后再按场景选全阶 5,113 词或拉美实战 478 条，电子词包 + A4 打印版。</p>
+            <p class="tile-go">查看完整词包 ↗</p>
+          </a>
+        </div>
+        <p class="note">第 2 步也可直接跳到下方 <a href="#free">50 条免费试读区</a>，免留邮箱直接翻词卡并下载试读词包。</p>
+      </section>
+
       <section class="section" id="dictation">
         <div class="sec-rule">
           <span class="num"><svg class="yu" viewBox="0 0 72 36" aria-hidden="true"><use href="#mark-yu"/></svg> 01</span>
@@ -685,7 +719,7 @@
             <p class="kicker">免费配套听打软件 · 网页直开 · 离线可用</p>
             <h3>「破局西语」听打软件</h3>
             <p>内置 3 套免费词书。看中文默写、听发音写，或照着跟打。进度存在本机。</p>
-            <p class="tile-attr">受开源英文听打工具启发，为西语练习做了调整。</p>
+            <p class="tile-attr">基于开源 TypeWords 改造的免费西语听打工具，纯本地离线运行，无广告、无追踪。</p>
             <div class="cta-row">
               <a class="btn btn-inv" href="https://poju-spanish.pages.dev/" rel="noopener noreferrer" target="_blank">打开免费听打 ↗</a>
             </div>
@@ -800,22 +834,29 @@
         <p class="note">也可以先读长文：<a href="https://x.com/christmas52077/status/2113759873783746717" rel="noopener noreferrer" target="_blank">为什么你背了上万单词，实战时依然大脑死机？ ↗</a></p>
 
         <div class="sub-block" id="guides">
-          <h3 class="sub-title">实战指南</h3>
+          <h3 class="sub-title">新手怎么开始（3 步必看）</h3>
+          <p class="sec-lead">首次来访可按当前目标直接分流，挑最需要的一步开始。</p>
           <div class="bento">
-            <a class="tile tile-yellow s-6" href="learn/spanish-10-5-5-2-dictation-guide/">
-              <p class="kicker">西语实战 · 复习法</p>
+            <a class="tile tile-blue s-4" href="learn/spanish-10-5-5-2-dictation-guide/">
+              <p class="kicker">目标 01 · 练西语听打</p>
               <h4>10-5-5-2 西语听打复习法</h4>
               <p>每天 20–30 分钟，用听写与滚动复习把“看得懂”练成“听得清、打得出”。</p>
-              <p class="tile-go">阅读指南 →</p>
+              <p class="tile-go">看听打指南 →</p>
             </a>
-            <a class="tile tile-red s-6" href="learn/minimalist-ai-workflow-for-business-owners/">
-              <p class="kicker">实体经营 · 极简 AI</p>
-              <h4>实体经营者的极简 AI 工作流</h4>
-              <p>4 条筛选原则与 4 步沉淀法，不折腾复杂订阅，把一线经验变成可复用资产。</p>
-              <p class="tile-go">阅读指南 →</p>
+            <a class="tile tile-yellow s-4" href="#packs">
+              <p class="kicker">目标 02 · 看完整词包</p>
+              <h4>按场景选对电子词包</h4>
+              <p>打基础看全阶 5,113 词，守店看拉美实战 478 条，可导入听打也能打印。</p>
+              <p class="tile-go">对比词包版本 ↓</p>
+            </a>
+            <a class="tile tile-red s-4" href="learn/minimalist-ai-workflow-for-business-owners/">
+              <p class="kicker">目标 03 · 极简 AI 工作流</p>
+              <h4>实体经营者的极简 AI 法</h4>
+              <p>4 条筛选原则 + 4 步沉淀法，不折腾复杂订阅，把一线经验变成长期资产。</p>
+              <p class="tile-go">看 AI 指南 →</p>
             </a>
           </div>
-          <p class="note"><a href="learn/">查看学习与实战指南总览（含 3 步快速上手） →</a></p>
+          <p class="note"><a href="learn/">查看学习与实战指南总览 →</a> · <a href="now/">我在做什么 / Now →</a></p>
         </div>
       </section>
 
@@ -928,6 +969,7 @@
         <li><a href="#free">免费试读</a></li>
         <li><a href="#packs">词包版本</a></li>
         <li><a href="#story">关于我</a></li>
+        <li><a href="now/">我在做什么 / Now</a></li>
         <li><a href="#guides">实战指南</a></li>
         <li><a href="#tools">常用工具</a></li>
         <li><a href="#faq">问答说明</a></li>
