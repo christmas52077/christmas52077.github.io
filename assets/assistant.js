@@ -46,7 +46,7 @@
       answer: [
         "本站不公开私人邮箱、电话和住址，售后补发与问题反馈统一联系 [去 X 私信站长 (@christmas52077)](https://x.com/christmas52077)：",
         "1. 词包售后：文件损坏、打不开或导入异常，凭 Gumroad 订单号在 X 私信免费补发。",
-        "2. 其他渠道：也可直接回复 Gumroad 订单回执邮件，合作见 [合作表单](https://transformer.gg/c/christmas52077)。"
+        "2. 其他渠道：也可直接回复 Gumroad 订单回执邮件，合作见 [商务赞助 / 推广合作](https://transformer.gg/c/christmas52077)。"
       ].join("\n")
     }
   ];

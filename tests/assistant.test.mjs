@@ -190,6 +190,7 @@ test("frontend: QUICK_QA presets match local answers with zero red-line leaks", 
 
   const q5 = getLocalQuickAnswer("怎么联系站长或反馈问题？");
   assert.ok(q5.includes("https://x.com/christmas52077"));
+  assert.ok(q5.includes("商务赞助 / 推广合作"));
 
   assert.equal(getLocalQuickAnswer("随便问一个不在胶囊里的问题"), null);
 });
@@ -228,10 +229,10 @@ test("frontend: formatCounterState derives strictly from value and needsContactF
   assert.equal(needsContactFallback("打基础建议选版本 1。"), false);
 });
 
-test("backend: KB parity, v1.8.7 facts, zero old domains/links, headers, and zero fs usage", () => {
+test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zero fs usage", () => {
   const mdText = fs.readFileSync(path.join(ROOT_DIR, "kb", "knowledge.md"), "utf8").replace(/\r\n/g, "\n");
   assert.equal(kbMod.KNOWLEDGE_BASE, mdText);
-  assert.equal(kbMod.KB_VERSION, "v1.8.7");
+  assert.equal(kbMod.KB_VERSION, "v1.8.8");
   for (const token of [
     "US$9.90",
     "US$14.90",
@@ -253,11 +254,14 @@ test("backend: KB parity, v1.8.7 facts, zero old domains/links, headers, and zer
     "https://afdian.com/item/92d76816ed2c11f1afff52540025c377",
     "https://christmas52077.gumroad.com/l/lfxncu",
     "https://www.youtube.com/@christmas52077",
+    "海内外为同一份词包、内容完全相同",
     "当地币种与最终金额",
     "订单邮件与 Gumroad 下载页",
     "永久链接与提取码",
     "重复付款",
+    "切勿重复付款",
     "不支持因个人主观原因的无理由退换",
+    "商务赞助 / 推广合作",
     "TypeWords",
     "韦拉克鲁斯",
     "哑铃",
@@ -328,7 +332,8 @@ test("backend: KB parity, v1.8.7 facts, zero old domains/links, headers, and zer
   assert.ok(indexHtml.includes("TypeWords"), "index.html missing TypeWords attribution");
   assert.ok(indexHtml.includes('id="buy-afdian-btn"'), "index.html missing #buy-afdian-btn");
   assert.ok(indexHtml.includes("https://afdian.com/item/92d76816ed2c11f1afff52540025c377"), "index.html missing Afdian URL");
-  assert.ok(indexHtml.includes("国内购买（微信 / 支付宝 · 爱发电）"), "index.html missing Afdian button label");
+  assert.ok(indexHtml.includes("国内购买 · 微信/支付宝 · ¥68–¥98 — 爱发电"), "index.html missing Afdian button label");
+  assert.ok(indexHtml.includes("海外购买 · 卡 / PayPal · US$9.90–$14.90 — Gumroad"), "index.html missing Gumroad button label");
   assert.ok(indexHtml.includes("拉美实战（含一线实景 120 条）"), "index.html missing updated LatAm pack wording");
   assert.ok(indexHtml.includes("https://www.youtube.com/@christmas52077"), "index.html missing YouTube URL");
   assert.ok(indexHtml.includes('data-pack="core"') && indexHtml.includes('data-pack="latam"') && indexHtml.includes('data-pack="bundle"'), "index.html missing interactive data-pack cards");
@@ -336,10 +341,15 @@ test("backend: KB parity, v1.8.7 facts, zero old domains/links, headers, and zer
   assert.ok(indexHtml.includes('id="pack-modal"'), "index.html missing #pack-modal");
   assert.ok(indexHtml.includes("买家导入与使用指南"), "index.html missing buyer import guide in modal data");
   assert.ok(indexHtml.includes('id="pack-modal-afdian"') && indexHtml.includes('id="pack-modal-gumroad"'), "index.html missing dual modal buy buttons");
-  assert.ok(indexHtml.includes("https://christmas52077.gumroad.com/l/wvvxw?utm_source=christmas52077&utm_medium=pack_summary"), "index.html missing summary Gumroad UTM");
-  assert.ok(indexHtml.includes("https://afdian.com/item/92d76816ed2c11f1afff52540025c377?utm_source=christmas52077&utm_medium=pack_summary"), "index.html missing summary Afdian UTM");
-  assert.ok(indexHtml.includes("https://afdian.com/item/92d76816ed2c11f1afff52540025c377?utm_source=christmas52077&utm_medium=pack_modal"), "index.html missing modal Afdian UTM");
-  assert.ok(indexHtml.includes("https://christmas52077.gumroad.com/l/wvvxw?utm_source=christmas52077&utm_medium=pack_modal"), "index.html missing modal Gumroad UTM");
+  assert.ok(indexHtml.includes("https://christmas52077.gumroad.com/l/wvvxw?utm_source=christmas52077.com&utm_medium=pack_summary"), "index.html missing summary Gumroad UTM");
+  assert.ok(indexHtml.includes("https://afdian.com/item/92d76816ed2c11f1afff52540025c377?utm_source=christmas52077.com&utm_medium=pack_summary"), "index.html missing summary Afdian UTM");
+  assert.ok(indexHtml.includes("https://afdian.com/item/92d76816ed2c11f1afff52540025c377?utm_source=christmas52077.com&utm_medium=pack_modal"), "index.html missing modal Afdian UTM");
+  assert.ok(indexHtml.includes("https://christmas52077.gumroad.com/l/wvvxw?utm_source=christmas52077.com&utm_medium=pack_modal"), "index.html missing modal Gumroad UTM");
+  assert.equal(indexHtml.includes("utm_source=christmas52077&"), false, "Found incomplete utm_source missing .com in index.html");
+  assert.ok(indexHtml.includes("海内外为同一份词包、内容完全相同，仅按支付方式选择渠道。"), "index.html missing same-content statement");
+  assert.ok(indexHtml.includes("切勿重复付款"), "index.html missing anti-duplicate-payment notice");
+  assert.ok(indexHtml.includes("（需登录 X 查看）"), "index.html missing X login hint");
+  assert.ok(indexHtml.includes("商务赞助 / 推广合作"), "index.html missing sponsorship label");
   assert.ok(indexHtml.includes("订单邮件与 Gumroad 下载页自动交付"), "index.html missing Gumroad delivery detail");
   assert.ok(indexHtml.includes("百度网盘永久链接与提取码"), "index.html missing Afdian permanent link + extract code");
   assert.ok(indexHtml.includes("不支持因个人主观原因的无理由退换"), "index.html missing refined refund wording");

@@ -37,7 +37,7 @@
   - X：https://x.com/christmas52077
   - YouTube (@christmas52077)：https://www.youtube.com/@christmas52077
   - Bluesky：https://bsky.app/profile/christmas52077.bsky.social
-  - 品牌合作 / 赞助：https://transformer.gg/c/christmas52077
+  - 商务赞助 / 推广合作：https://transformer.gg/c/christmas52077
 - **JSON-LD**：首页含 WebSite、SoftwareApplication（听打软件 V2.1.1）、Product 与 FAQPage；指南页含 BreadcrumbList、Article / CollectionPage 与 FAQPage。
 
 ## 本站不放的内容
@@ -66,6 +66,7 @@
 
 ## 版本记录
 
+- V1.8.8（2026-11-30）：转化文案与链接细节收口：词包弹窗购买按钮动态渲染支付方式、币种与准确金额（`¥68`/`¥98` 与 `US$9.90`/`US$14.90`），补充「海内外为同一份词包、内容完全相同，仅按支付方式选择渠道」及防重复付款提示；为 X 长文链接补充「需登录 X 查看」提示并并列站内 `/learn/` 免费指南入口；统一全站购买入口 `utm_source=christmas52077.com`；将 `transformer.gg` 入口明确标注为「商务赞助 / 推广合作」。
 - V1.8.7（2026-11-30）：按审计建议收口文案与安全细节：拆清海内外双渠道（Gumroad 按地区换算当地币种与最终金额，通过订单邮件与下载页交付；爱发电支持微信支付/支付宝与快捷登录，自动回复发放百度网盘永久链接与提取码）；优化数字商品退款与售后表述并同步至 `kb/knowledge.md` 与 `functions/api/chat.js`；为词包区底部汇总与弹窗购买按钮补充轻量 `utm_source` / `utm_medium` 来源标识；在 `_headers` 补充 `Permissions-Policy: camera=(), microphone=(), geolocation=()`。
 - V1.8.6（2026-11-30）：「按场景选词包」交互升级：将 3 张词包卡片改造为可点击交互卡片（悬停微浮起与右下角「查看详情与购买 →」提示）；点击任意卡片弹出适配深浅色模式与移动端 `390×844` 的详情弹窗（支持点击遮罩、右上角 `×` 与 `Esc` 关闭），完整展示交付明细、随包附赠 1 页《买家导入与使用指南》、后续勘误权益、海内外双价及爱发电/Gumroad 并列主按钮；同步保留原折叠明细与汇总双按钮。
 - V1.8.5（2026-11-30）：正式域名切换与国内爱发电支付通道封版：全站由 Pages 默认域名切换至正式自定义域名 `https://christmas52077.com/` 与 `https://es.christmas52077.com/`（含 canonical、OG、JSON-LD、`sitemap.xml`、`robots.txt`、`functions/api/chat.js`、`kb/knowledge.md`）；补充 YouTube (@christmas52077) 入口；「按场景选词包」并列接入爱发电国内支付通道（微信/支付宝，¥68 / ¥68 / ¥98，自动发百度网盘链接免翻墙直连），词包文案统一调整为「拉美实战（含一线实景 120 条）」；更新 AI 客服与口音胶囊为「内置 5 国 6 种离线真人神经音色，手机和电脑点开即听，无需额外下载系统语音包」。

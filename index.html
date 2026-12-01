@@ -163,7 +163,7 @@
             "name": "购买数字文件后如何退款或售后？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，请凭订单号在 X 联系 @christmas52077 或通过对应平台订单/私信渠道免费补发或按平台规则处理（具体以 Gumroad / 爱发电各自政策为准）。"
+              "text": "数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，请凭订单号在 X 联系 @christmas52077 或通过对应平台订单/私信渠道免费补发或按平台规则处理（具体以 Gumroad / 爱发电各自政策为准）。如遇扣款异常或选错渠道，请先查收邮件或爱发电订单再联系 @christmas52077，切勿重复付款。"
             }
           },
           {
@@ -171,7 +171,7 @@
             "name": "如何关注作者或提交品牌合作？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "日常更新发布在 X (@christmas52077) 并同步到 Bluesky；品牌赞助与内容合作请通过站内合作表单联系。本站不公开私人邮箱、电话和住址，常用工具外链可能包含推广分佣但不会增加你的费用。"
+              "text": "日常更新发布在 X (@christmas52077) 并同步到 Bluesky；商务赞助 / 推广合作请通过商务赞助 / 推广合作表单联系（仅接收商务合作，买家售后请私信 X @christmas52077）。本站不公开私人邮箱、电话和住址，常用工具外链可能包含推广分佣但不会增加你的费用。"
             }
           }
         ]
@@ -554,6 +554,7 @@
       display: grid; place-items: center;
     }
     .pack-modal-close:hover { background: var(--bg); color: var(--ink); }
+    .pack-modal-same { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); }
     .pack-modal-prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
     .pack-modal-price-pill {
       background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px;
@@ -827,7 +828,7 @@
           <span class="num"><svg class="yu" viewBox="0 0 72 36" aria-hidden="true"><use href="#mark-yu"/></svg> 03</span>
           <h2>按场景选词包</h2>
         </div>
-        <p class="sec-lead" id="compare">释义、搭配与场景批注均为中文。海外走 Gumroad，国内走爱发电（微信/支付宝），按需选择版本。</p>
+        <p class="sec-lead" id="compare">释义、搭配与场景批注均为中文。海内外为同一份词包、内容完全相同，仅按支付方式选择渠道。</p>
         <div class="bento">
           <article class="tile tile-yellow tile-pack s-4" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="pack-modal" data-pack="core">
             <p class="kicker">打基础</p>
@@ -868,10 +869,10 @@
 
         <div class="buy-row">
           <div class="buy-actions">
-            <a class="btn btn-inv" id="buy-gumroad-btn" href="https://christmas52077.gumroad.com/l/wvvxw?utm_source=christmas52077&utm_medium=pack_summary" rel="noopener noreferrer" target="_blank">去 Gumroad 选择版本 ↗</a>
-            <a class="btn btn-inv btn-cn" id="buy-afdian-btn" href="https://afdian.com/item/92d76816ed2c11f1afff52540025c377?utm_source=christmas52077&utm_medium=pack_summary" rel="noopener noreferrer" target="_blank">国内购买（微信 / 支付宝 · 爱发电） ↗</a>
+            <a class="btn btn-inv btn-cn" id="buy-afdian-btn" href="https://afdian.com/item/92d76816ed2c11f1afff52540025c377?utm_source=christmas52077.com&utm_medium=pack_summary" rel="noopener noreferrer" target="_blank">国内购买 · 微信/支付宝 · ¥68–¥98 — 爱发电 ↗</a>
+            <a class="btn btn-inv" id="buy-gumroad-btn" href="https://christmas52077.gumroad.com/l/wvvxw?utm_source=christmas52077.com&utm_medium=pack_summary" rel="noopener noreferrer" target="_blank">海外购买 · 卡 / PayPal · US$9.90–$14.90 — Gumroad ↗</a>
           </div>
-          <p class="buy-trust">不含真人录音；数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，请凭订单号在 X 联系 @christmas52077 或通过对应平台订单/私信渠道免费补发或按平台规则处理（具体以 Gumroad / 爱发电各自政策为准）。</p>
+          <p class="buy-trust">不含真人录音；数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，请凭订单号在 X 联系 @christmas52077 或通过对应平台订单/私信渠道免费补发或按平台规则处理（具体以 Gumroad / 爱发电各自政策为准）。如遇扣款异常或选错渠道，请先查收邮件或爱发电订单再联系 @christmas52077，切勿重复付款。</p>
         </div>
       </section>
 
@@ -894,7 +895,7 @@
             <p>每天在一线柜台与仓库攒下的词句、离线听打练习，以及实测留下的少数顺手工具。</p>
           </div>
         </div>
-        <p class="note">也可以先读长文：<a href="https://x.com/christmas52077/status/2113759873783746717" rel="noopener noreferrer" target="_blank">为什么你背了上万单词，实战时依然大脑死机？ ↗</a></p>
+        <p class="note">也可以先读站内免费指南：<a href="learn/spanish-10-5-5-2-dictation-guide/">10-5-5-2 西语听打实战指南 →</a>，或读原帖长文：<a href="https://x.com/christmas52077/status/2113759873783746717" rel="noopener noreferrer" target="_blank">为什么你背了上万单词，实战时依然大脑死机？ ↗</a>（需登录 X 查看）。</p>
 
         <div class="sub-block" id="guides">
           <h3 class="sub-title">新手怎么开始（3 步必看）</h3>
@@ -993,7 +994,7 @@
               <p class="tile-go">去关注 ↗</p>
             </a>
           </div>
-          <p class="note">品牌赞助与内容合作请通过 <a href="https://transformer.gg/c/christmas52077" rel="noopener noreferrer" target="_blank">合作表单</a> 提交需求（仅接收与外语学习、效率工具或跨境实务相关的合作，本站不公开私人邮箱）。</p>
+          <p class="note">商务赞助 / 推广合作请通过 <a href="https://transformer.gg/c/christmas52077" rel="noopener noreferrer" target="_blank">商务赞助 / 推广合作表单</a> 提交需求（仅接收与外语学习、效率工具或跨境实务相关的商务合作；词包售后与订单咨询请直接在 X 私信 @christmas52077，本站不公开私人邮箱）。</p>
         </div>
 
         <div class="sub-block" id="faq">
@@ -1013,17 +1014,17 @@
             </details>
             <details>
               <summary>购买数字文件后如何退款或售后？</summary>
-              <p class="faq-a">数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，请凭订单号在 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X 联系 @christmas52077</a> 或通过对应平台订单/私信渠道免费补发或按平台规则处理（具体以 Gumroad / 爱发电各自政策为准）。</p>
+              <p class="faq-a">数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，请凭订单号在 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X 联系 @christmas52077</a> 或通过对应平台订单/私信渠道免费补发或按平台规则处理（具体以 Gumroad / 爱发电各自政策为准）。如遇扣款异常或选错渠道，请先查收邮件或爱发电订单再联系 @christmas52077，切勿重复付款。</p>
             </details>
             <details>
               <summary>如何关注作者或提交品牌合作？</summary>
-              <p class="faq-a">日常更新发布在 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X (@christmas52077)</a>，演示视频发在 <a href="https://www.youtube.com/@christmas52077" rel="noopener noreferrer" target="_blank">YouTube (@christmas52077)</a> 并同步到 <a href="https://bsky.app/profile/christmas52077.bsky.social" rel="noopener noreferrer" target="_blank">Bluesky</a>；品牌赞助与内容合作请通过<a href="https://transformer.gg/c/christmas52077" rel="noopener noreferrer" target="_blank">合作表单</a>联系。本站不公开私人邮箱、电话和住址，常用工具外链可能包含推广分佣但不会增加你的费用。</p>
+              <p class="faq-a">日常更新发布在 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X (@christmas52077)</a>，演示视频发在 <a href="https://www.youtube.com/@christmas52077" rel="noopener noreferrer" target="_blank">YouTube (@christmas52077)</a> 并同步到 <a href="https://bsky.app/profile/christmas52077.bsky.social" rel="noopener noreferrer" target="_blank">Bluesky</a>；商务赞助与推广合作请通过<a href="https://transformer.gg/c/christmas52077" rel="noopener noreferrer" target="_blank">商务赞助 / 推广合作表单</a>联系。本站不公开私人邮箱、电话和住址，常用工具外链可能包含推广分佣但不会增加你的费用。</p>
             </details>
           </div>
         </div>
 
         <div class="legal-box" id="legal">
-          本站用于介绍已上线的数字产品与免费配套听打软件。精力自检手册不是医疗或营养建议。海外价格以 Gumroad 结算页为准，国内价格以爱发电结算页为准。数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，请凭订单号在 X 联系 @christmas52077 或通过对应平台订单/私信渠道免费补发或按平台规则处理（具体以 Gumroad / 爱发电各自政策为准）。常用工具外链可能包含推广分佣，不会增加你的费用。本站不公开私人邮箱、电话和住址；页面静态内容纯本地运行、无广告无追踪（仅使用破局助手发送提问时由云端处理，基础访问日志遵循托管平台政策）。
+          本站用于介绍已上线的数字产品与免费配套听打软件。精力自检手册不是医疗或营养建议。海外价格以 Gumroad 结算页为准，国内价格以爱发电结算页为准。数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，请凭订单号在 X 联系 @christmas52077 或通过对应平台订单/私信渠道免费补发或按平台规则处理（具体以 Gumroad / 爱发电各自政策为准）。如遇扣款异常或选错渠道，请先查收邮件或爱发电订单再联系 @christmas52077，切勿重复付款。常用工具外链可能包含推广分佣，不会增加你的费用。本站不公开私人邮箱、电话和住址；页面静态内容纯本地运行、无广告无追踪（仅使用破局助手发送提问时由云端处理，基础访问日志遵循托管平台政策）。
         </div>
       </section>
     </div>
@@ -1049,7 +1050,7 @@
         <li><a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X (@christmas52077)</a></li>
         <li><a href="https://www.youtube.com/@christmas52077" rel="noopener noreferrer" target="_blank">YouTube (@christmas52077)</a></li>
         <li><a href="https://bsky.app/profile/christmas52077.bsky.social" rel="noopener noreferrer" target="_blank">Bluesky</a></li>
-        <li><a href="https://transformer.gg/c/christmas52077" rel="noopener noreferrer" target="_blank">合作表单</a></li>
+        <li><a href="https://transformer.gg/c/christmas52077" rel="noopener noreferrer" target="_blank">商务赞助 / 推广合作</a></li>
       </ul>
       <p class="legal">海外价格以 Gumroad 为准，国内以爱发电结算页为准。退款与隐私说明见「<a href="#legal">问答 · 说明</a>」。页面静态内容纯本地运行；仅使用破局助手发送提问时由云端处理。</p>
       <p class="legal"><a href="learn/">学习指南总览</a> · <a href="learn/spanish-10-5-5-2-dictation-guide/">10-5-5-2 西语听打指南</a> · <a href="learn/minimalist-ai-workflow-for-business-owners/">实体经营者极简 AI 工作流</a></p>
@@ -1292,6 +1293,8 @@
           <button class="pack-modal-close" id="pack-modal-close" type="button" aria-label="关闭词包详情">×</button>
         </div>
 
+        <p class="pack-modal-same">海内外为同一份词包、内容完全相同，仅按支付方式选择渠道。</p>
+
         <div class="pack-modal-prices">
           <div class="pack-modal-price-pill">
             <span class="pack-modal-price-label">国内价（爱发电 · 微信 / 支付宝）</span>
@@ -1306,12 +1309,12 @@
         <ul class="pack-modal-list" id="pack-modal-list"></ul>
 
         <div class="pack-modal-actions">
-          <a class="btn btn-inv btn-cn" id="pack-modal-afdian" href="https://afdian.com/item/92d76816ed2c11f1afff52540025c377?utm_source=christmas52077&utm_medium=pack_modal" rel="noopener noreferrer" target="_blank">国内购买（微信 / 支付宝 · 爱发电） ↗</a>
-          <a class="btn btn-inv" id="pack-modal-gumroad" href="https://christmas52077.gumroad.com/l/wvvxw?utm_source=christmas52077&utm_medium=pack_modal" rel="noopener noreferrer" target="_blank">海外购买（Gumroad） ↗</a>
+          <a class="btn btn-inv btn-cn" id="pack-modal-afdian" href="https://afdian.com/item/92d76816ed2c11f1afff52540025c377?utm_source=christmas52077.com&utm_medium=pack_modal" rel="noopener noreferrer" target="_blank">国内购买 · 微信/支付宝 · ¥68 — 爱发电 ↗</a>
+          <a class="btn btn-inv" id="pack-modal-gumroad" href="https://christmas52077.gumroad.com/l/wvvxw?utm_source=christmas52077.com&utm_medium=pack_modal" rel="noopener noreferrer" target="_blank">海外购买 · 卡 / PayPal · US$9.90 — Gumroad ↗</a>
         </div>
 
         <p class="pack-modal-note">国内爱发电：支持微信支付 / 支付宝，首次打开需快捷登录/验证；付款后通过爱发电自动回复发放百度网盘永久链接与提取码（国内免翻墙直连）。</p>
-        <p class="pack-modal-note">海外 Gumroad：结算页按所在地区自动换算当地币种与最终金额（以付款页为准，不写死某次汇率）；付款后通过订单邮件与 Gumroad 下载页自动交付。</p>
+        <p class="pack-modal-note">海外 Gumroad：结算页按所在地区自动换算当地币种与最终金额（以付款页为准，不写死某次汇率）；付款后通过订单邮件与 Gumroad 下载页自动交付。如遇扣款异常或选错渠道，请先查收邮件或爱发电订单再联系 @christmas52077，切勿重复付款。</p>
       </div>
     </div>
   </div>
@@ -1363,6 +1366,8 @@
       var titleEl = document.getElementById("pack-modal-title");
       var cnEl = document.getElementById("pack-modal-price-cn");
       var overseasEl = document.getElementById("pack-modal-price-overseas");
+      var afdianBtn = document.getElementById("pack-modal-afdian");
+      var gumroadBtn = document.getElementById("pack-modal-gumroad");
       var listEl = document.getElementById("pack-modal-list");
       var cards = document.querySelectorAll(".tile-pack[data-pack]");
       if (!modal || !cards.length) return;
@@ -1377,6 +1382,8 @@
         if (titleEl) titleEl.textContent = info.title;
         if (cnEl) cnEl.textContent = info.cnPrice;
         if (overseasEl) overseasEl.textContent = info.overseasPrice;
+        if (afdianBtn) afdianBtn.textContent = "国内购买 · 微信/支付宝 · " + info.cnPrice + " — 爱发电 ↗";
+        if (gumroadBtn) gumroadBtn.textContent = "海外购买 · 卡 / PayPal · " + info.overseasPrice + " — Gumroad ↗";
         if (listEl) {
           listEl.textContent = "";
           for (var i = 0; i < info.items.length; i++) {

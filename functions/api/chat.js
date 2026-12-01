@@ -39,7 +39,7 @@ const KNOWN_URL_LABELS = [
   { prefix: "https://christmas52077.com/learn", label: "学习指南总览" },
   { prefix: "https://christmas52077.com", label: "《破局西语》主站" },
   { prefix: "https://bsky.app/profile/christmas52077.bsky.social", label: "Bluesky" },
-  { prefix: "https://transformer.gg/c/christmas52077", label: "合作表单" },
+  { prefix: "https://transformer.gg/c/christmas52077", label: "商务赞助 / 推广合作" },
 ];
 
 // 5 类高频问题精准静态短答（1 句结论 + 最多 3 个步骤，无重复链接、无裸网址、无裸列表符）
@@ -49,9 +49,9 @@ export const STATIC_SHORT_ANSWERS = {
     title: "退款与售后",
     reply: [
       `数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，请凭订单号联系 [去 X 私信站长 (@christmas52077)](${X_LINK}) 免费补发或按平台规则处理（具体以 Gumroad / 爱发电各自政策为准）。`,
-      "1. 保留好你的 Gumroad 或爱发电订单号及回执邮件。",
-      "2. 在 X 私信 @christmas52077 说明具体异常（如损坏、重复付款或导入报错）。",
-      "3. 也可通过对应平台订单/私信渠道协助处理。",
+      "1. 先查收邮件或爱发电订单再联系 @christmas52077，如遇扣款异常或选错渠道切勿重复付款。",
+      "2. 在 X 私信说明订单号与具体异常（如文件损坏或导入报错）。",
+      "3. 也可直接通过对应平台订单邮件或私信渠道协助处理。",
     ].join("\n"),
     links: [{ label: "去 X 私信站长 (@christmas52077)", url: X_LINK }],
   },
