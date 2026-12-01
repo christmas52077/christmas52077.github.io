@@ -327,6 +327,12 @@ test("backend: KB parity, v1.8.5 facts, zero old domains/links, and zero fs usag
   assert.ok(indexHtml.includes("国内购买（微信 / 支付宝 · 爱发电）"), "index.html missing Afdian button label");
   assert.ok(indexHtml.includes("拉美实战（含一线实景 120 条）"), "index.html missing updated LatAm pack wording");
   assert.ok(indexHtml.includes("https://www.youtube.com/@christmas52077"), "index.html missing YouTube URL");
+  assert.ok(indexHtml.includes('data-pack="core"') && indexHtml.includes('data-pack="latam"') && indexHtml.includes('data-pack="bundle"'), "index.html missing interactive data-pack cards");
+  assert.ok(indexHtml.includes("查看详情与购买 →"), "index.html missing card CTA prompt");
+  assert.ok(indexHtml.includes('id="pack-modal"'), "index.html missing #pack-modal");
+  assert.ok(indexHtml.includes("买家导入与使用指南"), "index.html missing buyer import guide in modal data");
+  assert.ok(indexHtml.includes('id="pack-modal-afdian"') && indexHtml.includes('id="pack-modal-gumroad"'), "index.html missing dual modal buy buttons");
+  assert.ok(indexHtml.includes("国内爱发电首次访问需快捷登录，拍下自动发百度网盘链接；海外 Gumroad 按地区换算当地货币。"), "index.html missing modal note");
 
   const kbCode = fs.readFileSync(path.join(ROOT_DIR, "functions", "_kb.js"), "utf8");
   const chatCode = fs.readFileSync(path.join(ROOT_DIR, "functions", "api", "chat.js"), "utf8");
