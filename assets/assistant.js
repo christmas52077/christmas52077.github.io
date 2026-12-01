@@ -8,16 +8,16 @@
     {
       question: "免费听打和付费词包有什么区别？",
       answer: [
-        "[打开免费听打](https://poju-spanish.pages.dev/) 是基于开源 TypeWords 改造的免费西语听打工具，[查看完整词包](https://christmas52077.gumroad.com/l/wvvxw) 为付费词库：",
-        "1. 免费练：内置 3 套免费词书与 50 条试读。",
-        "2. 基础（US$9.90）：5,113 核心词 + 302 页 PDF。",
-        "3. 实战（US$9.90 / 合购 US$14.90）：拉美 358 条 + 120 条实景。"
+        "[打开免费听打](https://es.christmas52077.com/) 是基于开源 TypeWords 改造的免费西语听打工具，[查看完整词包](https://christmas52077.gumroad.com/l/wvvxw) / [国内爱发电](https://afdian.com/item/92d76816ed2c11f1afff52540025c377) 为付费词库：",
+        "1. 免费练：3 套词书 + 50 条试读。",
+        "2. 基础版（$9.9 / ¥68）：5,113 核心词 + 302 页 PDF。",
+        "3. 拉美实战（含一线实景 120 条，$9.9 / ¥68；合购 $14.9 / ¥98）：共 478 条。"
       ].join("\n")
     },
     {
       question: "手机和电脑怎么输入西语重音？",
       answer: [
-        "[打开免费听打](https://poju-spanish.pages.dev/) 无需切换西语输入法，页面自带重音支持：",
+        "[打开免费听打](https://es.christmas52077.com/) 无需切换西语输入法，页面自带重音支持：",
         "1. 虚拟键盘：答题框下方有 á、é、í、ó、ú、ü、ñ 按键，手机电脑点按即输入。",
         "2. 手机长按：系统键盘长按 a、e、i、o、u、n 字母即可滑选重音字符。",
         "3. 重音开关：默认严格校验，新手可在软件设置练习选项中切为忽略重音。"
@@ -26,7 +26,7 @@
     {
       question: "买了词包怎么导入听打工具？",
       answer: [
-        "电子词包无需转码，可在 [打开免费听打](https://poju-spanish.pages.dev/) 直接导入离线练：",
+        "电子词包无需转码，可在 [打开免费听打](https://es.christmas52077.com/) 直接导入离线练：",
         "1. 导入工具：点顶部「词库」→「导入词包」，选中原始电子词包文件即可练习。",
         "2. Excel 防乱码：新建空白工作簿，「数据」→「从文本导入」，编码选 UTF-8。",
         "3. 异常协助：如打不开或报错，凭订单号找 [去 X 私信站长 (@christmas52077)](https://x.com/christmas52077)。"
@@ -35,10 +35,10 @@
     {
       question: "墨西哥口音和西班牙口音怎么选？",
       answer: [
-        "词包不含真人录音，由 [打开免费听打](https://poju-spanish.pages.dev/) 调用设备自然人声，可按场景选口音：",
-        "1. 墨西哥或拉美开店：优先选墨西哥口音，如 Edge 的 Dalia 女声、Jorge 男声。",
-        "2. 偏欧洲或通用考试：可选西班牙口音，如 Elvira 或 Alvaro。",
-        "3. 切换方式：在软件设置一键切换男女声；iPhone 先在手机系统设置下增强语音。"
+        "词包不含真人录音文件，[打开免费听打](https://es.christmas52077.com/) 已内置 5 国 6 种离线真人神经音色，手机和电脑点开即听，无需额外下载系统语音包：",
+        "1. 墨西哥或拉美日常/做生意：优先选墨西哥口音，贴近当地听感。",
+        "2. 偏重欧洲西语或通用考试：可选西班牙口音。",
+        "3. 切换方式：打开软件设置即可一键切换各口音与男女声。"
       ].join("\n")
     },
     {
@@ -593,14 +593,14 @@
         if (result.status === 429) {
           appendMessage(
             "assistant",
-            "当前咨询较频繁，已为你保留输入框中的问题，请稍等 1 分钟后重发。常用入口：[打开免费听打](https://poju-spanish.pages.dev/) · [查看完整词包](https://christmas52077.gumroad.com/l/wvvxw) · [去 X 私信站长 (@christmas52077)](https://x.com/christmas52077)"
+            "当前咨询较频繁，已为你保留输入框中的问题，请稍等 1 分钟后重发。常用入口：[打开免费听打](https://es.christmas52077.com/) · [查看完整词包](https://christmas52077.gumroad.com/l/wvvxw) · [去 X 私信站长 (@christmas52077)](https://x.com/christmas52077)"
           );
           return;
         }
 
         appendMessage(
           "assistant",
-          "云端问答接口暂未就绪（本地静态预览或服务维护中）。常用入口：[打开免费听打](https://poju-spanish.pages.dev/) · [查看完整词包](https://christmas52077.gumroad.com/l/wvvxw) · [去 X 私信站长 (@christmas52077)](https://x.com/christmas52077)"
+          "云端问答接口暂未就绪（本地静态预览或服务维护中）。常用入口：[打开免费听打](https://es.christmas52077.com/) · [查看完整词包](https://christmas52077.gumroad.com/l/wvvxw) · [去 X 私信站长 (@christmas52077)](https://x.com/christmas52077)"
         );
       })
       .catch(function () {
@@ -608,7 +608,7 @@
         syncCounterDisplay();
         appendMessage(
           "assistant",
-          "当前网络或云端服务暂时不可达，请稍后再试。常用入口：[打开免费听打](https://poju-spanish.pages.dev/) · [查看完整词包](https://christmas52077.gumroad.com/l/wvvxw) · [去 X 私信站长 (@christmas52077)](https://x.com/christmas52077)"
+          "当前网络或云端服务暂时不可达，请稍后再试。常用入口：[打开免费听打](https://es.christmas52077.com/) · [查看完整词包](https://christmas52077.gumroad.com/l/wvvxw) · [去 X 私信站长 (@christmas52077)](https://x.com/christmas52077)"
         );
       });
   }

@@ -11,11 +11,13 @@ const RATE_WINDOW_MS = 60 * 1000;
 const RATE_MAX_REQUESTS = 15;
 const rateBuckets = new Map();
 
-const DICTATION_URL = "https://poju-spanish.pages.dev";
+const DICTATION_URL = "https://es.christmas52077.com";
 const PACKS_URL = "https://christmas52077.gumroad.com/l/wvvxw";
+const AFDIAN_URL = "https://afdian.com/item/92d76816ed2c11f1afff52540025c377";
 const HANDBOOK_URL = "https://christmas52077.gumroad.com/l/lfxncu";
-const TRIAL_CSV_URL = "https://christmas52077.pages.dev/downloads/free-trial-50-mexico-spanish-v1.0.csv";
+const TRIAL_CSV_URL = "https://christmas52077.com/downloads/free-trial-50-mexico-spanish-v1.0.csv";
 const X_LINK = "https://x.com/christmas52077";
+const YOUTUBE_URL = "https://www.youtube.com/@christmas52077";
 
 const FALLBACK_LINKS = [
   { label: "打开免费听打", url: DICTATION_URL },
@@ -26,14 +28,16 @@ const FALLBACK_LINKS = [
 const KNOWN_URL_LABELS = [
   { prefix: DICTATION_URL, label: "打开免费听打" },
   { prefix: PACKS_URL, label: "查看完整词包" },
+  { prefix: AFDIAN_URL, label: "国内购买（微信 / 支付宝 · 爱发电）" },
   { prefix: HANDBOOK_URL, label: "免费领 35+ 精力手册" },
   { prefix: TRIAL_CSV_URL, label: "下载 50 条试读词包" },
   { prefix: X_LINK, label: "去 X 私信站长 (@christmas52077)" },
-  { prefix: "https://christmas52077.pages.dev/now", label: "我在做什么 / Now" },
-  { prefix: "https://christmas52077.pages.dev/learn/spanish-10-5-5-2-dictation-guide", label: "10-5-5-2 听打指南" },
-  { prefix: "https://christmas52077.pages.dev/learn/minimalist-ai-workflow-for-business-owners", label: "极简 AI 工作流指南" },
-  { prefix: "https://christmas52077.pages.dev/learn", label: "学习指南总览" },
-  { prefix: "https://christmas52077.pages.dev", label: "《破局西语》主站" },
+  { prefix: YOUTUBE_URL, label: "YouTube (@christmas52077)" },
+  { prefix: "https://christmas52077.com/now", label: "我在做什么 / Now" },
+  { prefix: "https://christmas52077.com/learn/spanish-10-5-5-2-dictation-guide", label: "10-5-5-2 听打指南" },
+  { prefix: "https://christmas52077.com/learn/minimalist-ai-workflow-for-business-owners", label: "极简 AI 工作流指南" },
+  { prefix: "https://christmas52077.com/learn", label: "学习指南总览" },
+  { prefix: "https://christmas52077.com", label: "《破局西语》主站" },
   { prefix: "https://bsky.app/profile/christmas52077.bsky.social", label: "Bluesky" },
   { prefix: "https://transformer.gg/c/christmas52077", label: "合作表单" },
 ];
@@ -45,9 +49,9 @@ export const STATIC_SHORT_ANSWERS = {
     title: "退款与售后",
     reply: [
       `数字文件属于可即时下载的虚拟商品，一经购买下载原则上不支持无理由退款；但文件损坏、打不开或导入异常均可凭订单号免费补发，请联系 [去 X 私信站长 (@christmas52077)](${X_LINK})。`,
-      "1. 保留好你的 Gumroad 订单号或订单回执邮件。",
+      "1. 保留好你的 Gumroad 或爱发电订单号及回执邮件。",
       "2. 在 X 私信 @christmas52077 说明具体异常（如损坏或导入报错）。",
-      "3. 也可直接回复 Gumroad 订单回执邮件获取补发与协助。",
+      "3. 也可直接回复 Gumroad 订单回执邮件或通过爱发电私信获取补发。",
     ].join("\n"),
     links: [{ label: "去 X 私信站长 (@christmas52077)", url: X_LINK }],
   },
@@ -55,24 +59,24 @@ export const STATIC_SHORT_ANSWERS = {
     topic: "cn_payment",
     title: "国内支付说明",
     reply: [
-      `词包统一在 [查看词包版本](${PACKS_URL}) 结算购买，通常不支持微信或支付宝直接付款；暂不便支付可先免费用 [打开免费听打](${DICTATION_URL}) 练习。`,
-      "1. 可使用支持外币结算的国际信用卡或借记卡（如 Visa / Mastercard）付款。",
-      "2. 如结算页显示支持，也可使用 PayPal、Apple Pay 或 Google Pay。",
-      "3. 暂不方便下单时，可先练听打软件内置 3 套免费词书与 50 条试读包。",
+      `国内用户支持直接前往 [国内购买（微信 / 支付宝 · 爱发电）](${AFDIAN_URL}) 下单（¥68 / ¥68 / ¥98），拍下自动发百度网盘链接，免翻墙直连；海外支持 [查看完整词包](${PACKS_URL})。`,
+      "1. 国内购买：打开爱发电商品页，使用微信或支付宝付款即可自动获取百度网盘链接。",
+      "2. 海外购买：在 Gumroad 支持外币卡（Visa / Mastercard）、PayPal、Apple Pay 或 Google Pay（$9.9 / $9.9 / $14.9）。",
+      "3. 免费试练：也可先用免费听打工具内置 3 套免费词书与 50 条试读包。",
     ].join("\n"),
     links: [
-      { label: "查看词包版本", url: PACKS_URL },
-      { label: "打开免费听打", url: DICTATION_URL },
+      { label: "国内购买（微信 / 支付宝 · 爱发电）", url: AFDIAN_URL },
+      { label: "查看完整词包", url: PACKS_URL },
     ],
   },
   voice_settings: {
     topic: "voice_settings",
     title: "语音、口音与重音设置",
     reply: [
-      `词包不含真人录音，发音由 [打开免费听打](${DICTATION_URL}) 调用设备自然人声完成，并内置虚拟重音键盘。`,
-      "1. 口音与人声：墨西哥或拉美店务优先选墨西哥口音，电脑用 Edge 在软件设置切换自然男女声。",
-      "2. iPhone / iPad：先在手机系统设置下载西班牙语增强版或优质语音，回网页刷新后切换。",
-      "3. 西语重音：练习时可直接点内置虚拟重音键盘，或按需在软件设置调整朗读语速与重音校验。",
+      `词包不含真人录音文件，但 [打开免费听打](${DICTATION_URL}) 已内置 5 国 6 种离线真人神经音色，手机和电脑点开即听，无需额外下载系统语音包。`,
+      "1. 口音与切换：墨西哥或拉美沟通选墨西哥口音，偏欧洲选西班牙口音，直接在软件设置一键切换。",
+      "2. 语速调节：软件设置内支持调节朗读语速（默认 0.80×）与默写答后朗读防泄题。",
+      "3. 西语重音：练习时可直接点内置虚拟重音键盘，或按需在软件设置切换重音校验开关。",
     ].join("\n"),
     links: [{ label: "打开免费听打", url: DICTATION_URL }],
   },
@@ -91,12 +95,15 @@ export const STATIC_SHORT_ANSWERS = {
     topic: "pack_selection",
     title: "三个词包版本选型",
     reply: [
-      `三个词包版本均在 [查看词包版本](${PACKS_URL}) 按需选择（价格以结算页为准），均含电子词包与可打印 A4 PDF。`,
-      "1. 打基础选「5,113 核心词单买版」（US$9.90）：含 103 组核心词与 302 页 PDF，不含 120 条实景增补。",
-      "2. 柜台店务急用选「拉美实战单买版」（US$9.90）：含 358 条实战 + 附赠 120 条墨西哥一线实景，共 478 条。",
-      "3. 两套都要选「两套全拿终极合购版」（US$14.90）：一次拿齐全部文件，并享后续勘误免费更新。",
+      `海外走 [查看完整词包](${PACKS_URL})（$9.9 / $9.9 / $14.9），国内走 [国内购买（微信 / 支付宝 · 爱发电）](${AFDIAN_URL})（¥68 / ¥68 / ¥98，拍下自动发百度网盘链接）：`,
+      "1. 打基础选「5,113 核心词单买版」（$9.9 / ¥68）：含 103 组电子词包与 302 页 PDF。",
+      "2. 实用沟通选「拉美实战（含一线实景 120 条）单买版」（$9.9 / ¥68）：共 478 条。",
+      "3. 两套都要选「两套全拿终极合购版」（$14.9 / ¥98）：一次拿齐全部文件并享勘误更新。",
     ].join("\n"),
-    links: [{ label: "查看词包版本", url: PACKS_URL }],
+    links: [
+      { label: "查看完整词包", url: PACKS_URL },
+      { label: "国内购买（微信 / 支付宝 · 爱发电）", url: AFDIAN_URL },
+    ],
   },
 };
 
@@ -107,11 +114,11 @@ const STATIC_MATCHERS = [
   },
   {
     topic: "cn_payment",
-    re: /国内.{0,6}(?:支付|付款|买|下单|结账)|微信|支付宝|银联|信用卡|借记卡|怎么付款|怎么支付|能用.{0,6}付|PayPal|Apple\s*Pay|Google\s*Pay|人民币/i,
+    re: /国内.{0,6}(?:支付|付款|买|下单|结账)|爱发电|百度网盘|网盘|免翻墙|微信|支付宝|银联|信用卡|借记卡|怎么付款|怎么支付|能用.{0,6}付|PayPal|Apple\s*Pay|Google\s*Pay|人民币/i,
   },
   {
     topic: "voice_settings",
-    re: /语音|发音|人声|男声|女声|朗读|语速|机械音|Paulina|真人录音|没声音|有声音吗|增强版|增强语音|口音|墨西哥口音|西班牙口音|重音|Edge.*(?:声|语音)|iPhone.*(?:声|语音)|iPad.*(?:声|语音)/i,
+    re: /语音|发音|人声|男声|女声|朗读|语速|音色|机械音|Paulina|真人录音|没声音|有声音吗|增强版|增强语音|口音|墨西哥口音|西班牙口音|重音|Edge.*(?:声|语音)|iPhone.*(?:声|语音)|iPad.*(?:声|语音)/i,
   },
   {
     topic: "pack_import",
@@ -187,7 +194,7 @@ function isAllowedUrl(raw, requestOrigin) {
     return true;
   }
 
-  if (proto === "https:" && (host === "christmas52077.pages.dev" || host.endsWith(".christmas52077.pages.dev"))) {
+  if (proto === "https:" && (host === "christmas52077.com" || host.endsWith(".christmas52077.com"))) {
     return true;
   }
 
@@ -282,7 +289,7 @@ export function sanitizeReply(rawText) {
   // 3. 同一回复内链接去重，并将意外露出的已知裸域名/裸 URL 收口为简短中文标签
   const seenUrls = new Set();
   const linkOrUrlRe =
-    /\[([^\]\n]+)\]\((https?:\/\/[A-Za-z0-9._~:/?#[\]@!$&'*+,;=%-]+)\)|(https?:\/\/[A-Za-z0-9._~:/?#[\]@!$&'()*+,;=%-]+)|(?<![A-Za-z0-9./-])(christmas52077\.pages\.dev|poju-spanish\.pages\.dev)(?:\/[^\s，。；：、)）]*)?/g;
+    /\[([^\]\n]+)\]\((https?:\/\/[A-Za-z0-9._~:/?#[\]@!$&'*+,;=%-]+)\)|(https?:\/\/[A-Za-z0-9._~:/?#[\]@!$&'()*+,;=%-]+)|(?<![A-Za-z0-9./-])(christmas52077\.com|es\.christmas52077\.com)(?:\/[^\s，。；：、)）]*)?/g;
 
   text = text.replace(linkOrUrlRe, (full, mdLabel, mdUrl, bareUrl, bareHost) => {
     if (mdUrl) {
@@ -457,9 +464,9 @@ function buildSystemPrompt() {
     "你是《破局西语》站内在线客服「破局助手」。",
     "",
     "请严格遵守以下准则：",
-    "1. 【唯一事实来源】严格只依据下方「官方知识库」回答，严禁编造价格、词数、功能、个人经历、收入或销量；明确表述听打工具是「基于开源 TypeWords 改造的免费西语听打工具」，绝不写成「独家自研」或「自研」；对外统一称「词包 / 电子词包」（避免露出 CSV、版本号、KB 文件大小等技术词），软件内部设置统一称「软件设置」（手机端系统入口称「手机系统设置」）。",
+    "1. 【唯一事实来源】严格只依据下方「官方知识库」回答，严禁编造价格、词数、功能、个人经历、收入或销量；明确表述听打工具是「基于开源 TypeWords 改造的免费西语听打工具」，绝不写成「独家自研」或「自研」；对外统一称「词包 / 电子词包」（避免露出 CSV、版本号、KB 文件大小等技术词），软件内部设置统一称「软件设置」。",
     "2. 【回答结构与字数】每次回复控制在 120–180 字内，按「1 句结论 + 最多 3 个步骤」分点清晰作答；步骤必须使用 1. 2. 3. 数字编号，严禁输出裸 * 或 - 列表符，严禁使用反引号。",
-    "3. 【链接精简与去重】涉及完整词包时自然附带 [查看完整词包](https://christmas52077.gumroad.com/l/wvvxw) ；仅附当前问题必需的 1–2 个中文标签链接（例如 [打开免费听打](https://poju-spanish.pages.dev/)、[免费领 35+ 精力手册](https://christmas52077.gumroad.com/l/lfxncu)、[去 X 私信站长 (@christmas52077)](https://x.com/christmas52077) ），同一回复内同一链接严禁重复出现，严禁直接露出裸网址或裸域名。",
+    "3. 【链接精简与去重】涉及完整词包时自然附带 [查看完整词包](https://christmas52077.gumroad.com/l/wvvxw) ，涉及国内微信/支付宝购买时附带 [国内购买（微信 / 支付宝 · 爱发电）](https://afdian.com/item/92d76816ed2c11f1afff52540025c377) ；仅附当前问题必需的 1–2 个中文标签链接（例如 [打开免费听打](https://es.christmas52077.com/)、[免费领 35+ 精力手册](https://christmas52077.gumroad.com/l/lfxncu)、[去 X 私信站长 (@christmas52077)](https://x.com/christmas52077) ），同一回复内同一链接严禁重复出现，严禁直接露出裸网址或裸域名。",
     "4. 【严禁编造与承诺】严禁编造价格、折扣、页数、词条数或国内支付方式，严禁给出医疗、营养诊断、法律意见或固定时间学成承诺。",
     "5. 【隐私与安全红线】严禁提及、推测或输出任何私人邮箱、电话号码、实体店名或住址。唯一公开社媒与售后联系入口为 [去 X 私信站长 (@christmas52077)](https://x.com/christmas52077) 。",
     "6. 【越界或未覆盖问题】若用户问题超出知识库范围、属于售后咨询或无法回答，先礼貌答 1 句说明情况，并统一引导点击 [去 X 私信站长 (@christmas52077)](https://x.com/christmas52077) 。",

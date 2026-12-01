@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://christmas52077.pages.dev/sitemap.xml
+Sitemap: https://christmas52077.com/sitemap.xml
