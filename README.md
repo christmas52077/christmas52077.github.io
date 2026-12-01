@@ -15,6 +15,7 @@
 - `kb/knowledge.md`：云端 AI 客服知识库 Markdown 原稿（方便日常维护）
 - `functions/_kb.js`：纯 ESM 知识库字符串模块（无 Node `fs` 依赖，供 Cloudflare Pages Functions 直接导入）
 - `functions/api/chat.js`：Cloudflare Pages Function 客服接口（`POST /api/chat`，对接 Gemini API）
+- `functions/api/x-reply.js`：Cloudflare Pages Function 免费云端转发接口（`POST /api/x-reply` + `OPTIONS`，供「X 助手 Chrome 插件」开箱即用，复用 `GEMINI_API_KEY`、按 IP 限流、无状态不存储用户数据）
 - `assets/assistant.css`、`assets/assistant.js`：暖米色极简悬浮客服气泡与轻量对话抽屉（零第三方 SDK）
 - `scripts/sync-kb.mjs`：知识库单源同步脚本（一键将 `kb/knowledge.md` 同步生成为 `functions/_kb.js`，支持 `--check` 校验）
 - `tests/assistant.test.mjs`：前端渲染与后端 `POST /api/chat` 单元测试
@@ -66,6 +67,7 @@
 
 ## 版本记录
 
+- V1.8.9（2026-12-01）：新增无状态云端接口 `functions/api/x-reply.js`（`POST /api/x-reply` + `OPTIONS` CORS 预检），复用现有 `GEMINI_API_KEY` 为「X 助手 Chrome 插件」提供免费开箱即用草稿生成能力；内置严格长度校验（正文 ≤ 1,500 字、人设/规则/样本总长 ≤ 3,000 字）、话题预过滤、按 IP 保守限流与 429 统一友好降级提示，并补齐单元测试；未改动现有 `/api/chat` 与官网前端。
 - V1.8.8（2026-11-30）：转化文案与链接细节收口：词包弹窗购买按钮动态渲染支付方式、币种与准确金额（`¥68`/`¥98` 与 `US$9.90`/`US$14.90`），补充「海内外为同一份词包、内容完全相同，仅按支付方式选择渠道」及防重复付款提示；为 X 长文链接补充「需登录 X 查看」提示并并列站内 `/learn/` 免费指南入口；统一全站购买入口 `utm_source=christmas52077.com`；将 `transformer.gg` 入口明确标注为「商务赞助 / 推广合作」。
 - V1.8.7（2026-11-30）：按审计建议收口文案与安全细节：拆清海内外双渠道（Gumroad 按地区换算当地币种与最终金额，通过订单邮件与下载页交付；爱发电支持微信支付/支付宝与快捷登录，自动回复发放百度网盘永久链接与提取码）；优化数字商品退款与售后表述并同步至 `kb/knowledge.md` 与 `functions/api/chat.js`；为词包区底部汇总与弹窗购买按钮补充轻量 `utm_source` / `utm_medium` 来源标识；在 `_headers` 补充 `Permissions-Policy: camera=(), microphone=(), geolocation=()`。
 - V1.8.6（2026-11-30）：「按场景选词包」交互升级：将 3 张词包卡片改造为可点击交互卡片（悬停微浮起与右下角「查看详情与购买 →」提示）；点击任意卡片弹出适配深浅色模式与移动端 `390×844` 的详情弹窗（支持点击遮罩、右上角 `×` 与 `Esc` 关闭），完整展示交付明细、随包附赠 1 页《买家导入与使用指南》、后续勘误权益、海内外双价及爱发电/Gumroad 并列主按钮；同步保留原折叠明细与汇总双按钮。

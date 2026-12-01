@@ -11,6 +11,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 
 const kbMod = await import(pathToFileURL(path.join(ROOT_DIR, "functions", "_kb.js")).href);
 const chatMod = await import(pathToFileURL(path.join(ROOT_DIR, "functions", "api", "chat.js")).href);
+const xReplyMod = await import(pathToFileURL(path.join(ROOT_DIR, "functions", "api", "x-reply.js")).href);
 
 function createFakeDom() {
   function makeNode(nodeType, tagName = "") {
@@ -356,6 +357,7 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
 
   const kbCode = fs.readFileSync(path.join(ROOT_DIR, "functions", "_kb.js"), "utf8");
   const chatCode = fs.readFileSync(path.join(ROOT_DIR, "functions", "api", "chat.js"), "utf8");
+  const xReplyCode = fs.readFileSync(path.join(ROOT_DIR, "functions", "api", "x-reply.js"), "utf8");
   const oldRefundPhrase = ["原则上不", "支持无理由退款"].join("");
   for (const [label, content] of [
     ["index.html", indexHtml],
@@ -375,6 +377,8 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
 
   assert.ok(!/\bfs\b|node:fs/.test(kbCode));
   assert.ok(!/node:fs|from\s+["']fs["']|require\s*\(\s*["']fs["']\s*\)/.test(chatCode));
+  assert.ok(!/node:fs|from\s+["']fs["']|require\s*\(\s*["']fs["']\s*\)/.test(xReplyCode));
+  assert.ok(!/console\.(log|info|debug)\(/.test(xReplyCode));
 });
 
 test("backend: rejects non-POST with 405 and Allow: POST", async () => {
@@ -666,6 +670,345 @@ test("backend: upstream 429 prioritizes matched static answer with preserveInput
     assert.equal(data502.code, "UPSTREAM_ERROR");
     assert.equal(data502.links.length, 3);
     assert.ok(!/^\s*[-*•]\s+/m.test(data502.reply));
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("x-reply: handles CORS preflight, origin allowlist, and method restrictions", async () => {
+  const extOrigin = "chrome-extension://abcdefghijklmnopabcdefghijklmnop";
+  const optExt = await xReplyMod.onRequest({
+    request: makeRequest("https://christmas52077.com/api/x-reply", "OPTIONS", { Origin: extOrigin }),
+    env: {},
+  });
+  assert.equal(optExt.status, 204);
+  assert.equal(optExt.headers.get("Access-Control-Allow-Origin"), extOrigin);
+  assert.equal(optExt.headers.get("Access-Control-Allow-Methods"), "POST, OPTIONS");
+  assert.ok(optExt.headers.get("Access-Control-Allow-Headers").includes("Content-Type"));
+
+  const optSite = await xReplyMod.onRequest({
+    request: makeRequest("https://christmas52077.com/api/x-reply", "OPTIONS", {
+      Origin: "https://christmas52077.com",
+    }),
+    env: {},
+  });
+  assert.equal(optSite.status, 204);
+  assert.equal(optSite.headers.get("Access-Control-Allow-Origin"), "https://christmas52077.com");
+
+  const optEvil = await xReplyMod.onRequest({
+    request: makeRequest("https://christmas52077.com/api/x-reply", "OPTIONS", { Origin: "https://evil.example" }),
+    env: {},
+  });
+  assert.equal(optEvil.status, 403);
+  assert.equal(optEvil.headers.get("Access-Control-Allow-Origin"), null);
+
+  const getRes = await xReplyMod.onRequest({
+    request: makeRequest("https://christmas52077.com/api/x-reply", "GET", { Origin: extOrigin }),
+    env: {},
+  });
+  assert.equal(getRes.status, 405);
+  assert.equal(getRes.headers.get("Allow"), "POST, OPTIONS");
+
+  const postEvil = await xReplyMod.onRequest({
+    request: makeRequest(
+      "https://christmas52077.com/api/x-reply",
+      "POST",
+      { Origin: "https://evil.example", "Content-Type": "application/json" },
+      JSON.stringify({ postText: "hola" })
+    ),
+    env: {},
+  });
+  assert.equal(postEvil.status, 403);
+
+  const postMissingOrigin = await xReplyMod.onRequest({
+    request: makeRequest(
+      "https://christmas52077.com/api/x-reply",
+      "POST",
+      { "Content-Type": "application/json" },
+      JSON.stringify({ postText: "hola" })
+    ),
+    env: {},
+  });
+  assert.equal(postMissingOrigin.status, 403);
+});
+
+test("x-reply: validates content-type, empty post, max postText (1500), and max context length (3000)", async () => {
+  xReplyMod.resetRateLimitsForTest();
+  const realFetch = globalThis.fetch;
+  let fetchCalled = false;
+  globalThis.fetch = async () => {
+    fetchCalled = true;
+    throw new Error("should not call Gemini on invalid input");
+  };
+
+  try {
+    const extOrigin = "chrome-extension://abcdefghijklmnopabcdefghijklmnop";
+
+    const resWrongType = await xReplyMod.onRequest({
+      request: makeRequest(
+        "https://christmas52077.com/api/x-reply",
+        "POST",
+        { Origin: extOrigin, "Content-Type": "text/plain" },
+        "hello"
+      ),
+      env: { GEMINI_API_KEY: "test-key" },
+    });
+    assert.equal(resWrongType.status, 415);
+
+    const resBadJson = await xReplyMod.onRequest({
+      request: makeRequest(
+        "https://christmas52077.com/api/x-reply",
+        "POST",
+        { Origin: extOrigin, "Content-Type": "application/json" },
+        "{bad"
+      ),
+      env: { GEMINI_API_KEY: "test-key" },
+    });
+    assert.equal(resBadJson.status, 400);
+
+    const resEmpty = await xReplyMod.onRequest({
+      request: makeRequest(
+        "https://christmas52077.com/api/x-reply",
+        "POST",
+        { Origin: extOrigin, "Content-Type": "application/json" },
+        JSON.stringify({ postText: "   " })
+      ),
+      env: { GEMINI_API_KEY: "test-key" },
+    });
+    assert.equal(resEmpty.status, 400);
+
+    const resTooLongPost = await xReplyMod.onRequest({
+      request: makeRequest(
+        "https://christmas52077.com/api/x-reply",
+        "POST",
+        { Origin: extOrigin, "Content-Type": "application/json" },
+        JSON.stringify({ postText: "字".repeat(1501) })
+      ),
+      env: { GEMINI_API_KEY: "test-key" },
+    });
+    assert.equal(resTooLongPost.status, 400);
+    const dataPostLong = await resTooLongPost.json();
+    assert.equal(dataPostLong.code, "POST_TOO_LONG");
+
+    const resTooLongContext = await xReplyMod.onRequest({
+      request: makeRequest(
+        "https://christmas52077.com/api/x-reply",
+        "POST",
+        { Origin: extOrigin, "Content-Type": "application/json" },
+        JSON.stringify({
+          postText: "正常短帖",
+          persona: "人".repeat(1200),
+          rules: "规".repeat(1200),
+          samples: ["例".repeat(601)],
+        })
+      ),
+      env: { GEMINI_API_KEY: "test-key" },
+    });
+    assert.equal(resTooLongContext.status, 400);
+    const dataCtxLong = await resTooLongContext.json();
+    assert.equal(dataCtxLong.code, "CONTEXT_TOO_LONG");
+
+    assert.equal(fetchCalled, false);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("x-reply: prefilter skips crypto/f4f without calling Gemini and valid call returns structured drafts", async () => {
+  xReplyMod.resetRateLimitsForTest();
+  const realFetch = globalThis.fetch;
+  let capturedUrl = "";
+  let capturedHeaders = null;
+  let capturedBody = null;
+  let fetchCount = 0;
+
+  globalThis.fetch = async (url, init) => {
+    fetchCount++;
+    capturedUrl = String(url);
+    capturedHeaders = init.headers;
+    capturedBody = JSON.parse(init.body);
+    return new Response(
+      JSON.stringify({
+        candidates: [
+          {
+            content: {
+              parts: [
+                {
+                  text: JSON.stringify({
+                    skip: false,
+                    reason: "",
+                    drafts: [
+                      { style: "question", text: "你在测试这一步时，冷启动耗时大概控制到多少？" },
+                      {
+                        style: "experience",
+                        text: "总而言之这个方法很稳，我之前试过 [待你补充：具体做法与数据]。",
+                      },
+                    ],
+                  }),
+                },
+              ],
+            },
+          },
+        ],
+      }),
+      { status: 200, headers: { "Content-Type": "application/json" } }
+    );
+  };
+
+  try {
+    const extOrigin = "chrome-extension://abcdefghijklmnopabcdefghijklmnop";
+    const skipRes = await xReplyMod.onRequest({
+      request: makeRequest(
+        "https://christmas52077.com/api/x-reply",
+        "POST",
+        { Origin: extOrigin, "Content-Type": "application/json", "CF-Connecting-IP": "1.2.3.4" },
+        JSON.stringify({ postText: "互关必回！Check out $SOL airdrop now!" })
+      ),
+      env: { GEMINI_API_KEY: "test-key" },
+    });
+    assert.equal(skipRes.status, 200);
+    const skipData = await skipRes.json();
+    assert.equal(skipData.ok, true);
+    assert.equal(skipData.skip, true);
+    assert.deepEqual(skipData.drafts, []);
+    assert.equal(fetchCount, 0);
+
+    const okRes = await xReplyMod.onRequest({
+      request: makeRequest(
+        "https://christmas52077.com/api/x-reply",
+        "POST",
+        { Origin: extOrigin, "Content-Type": "application/json", "CF-Connecting-IP": "1.2.3.4" },
+        JSON.stringify({
+          postText: "今天把店铺收银台的语音提示精简到两步，结账速度快了不少。",
+          author: "@demo_shop",
+          template: "default",
+          styles: ["question", "experience"],
+          lang: "zh",
+          persona: "实体店老板",
+          rules: "不说空话",
+          samples: ["我们店里也是先试跑一周再定。"],
+          antiAi: true,
+        })
+      ),
+      env: { GEMINI_API_KEY: "test-key" },
+    });
+
+    assert.equal(okRes.status, 200);
+    assert.equal(okRes.headers.get("Access-Control-Allow-Origin"), extOrigin);
+    assert.equal(fetchCount, 1);
+    assert.equal(
+      capturedUrl,
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
+    );
+    assert.equal(capturedHeaders["x-goog-api-key"], "test-key");
+    assert.equal(capturedBody.generationConfig.responseMimeType, "application/json");
+    assert.ok(capturedBody.contents[0].parts[0].text.includes("<tweet>"));
+
+    const okData = await okRes.json();
+    assert.equal(okData.ok, true);
+    assert.equal(okData.skip, false);
+    assert.equal(okData.template, "default");
+    assert.equal(okData.drafts.length, 2);
+    assert.deepEqual(okData.drafts[0], {
+      style: "question",
+      text: "你在测试这一步时，冷启动耗时大概控制到多少？",
+      needsFill: false,
+      flagged: false,
+    });
+    assert.deepEqual(okData.drafts[1], {
+      style: "experience",
+      text: "总而言之这个方法很稳，我之前试过 [待你补充：具体做法与数据]。",
+      needsFill: true,
+      flagged: true,
+    });
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("x-reply: returns unified 429 JSON on upstream 429 and local IP rate limit", async () => {
+  const expectedMsg =
+    "今日公共免费额度已满，可稍后再试，或在设置中填入自己的 Gemini / DeepSeek / 豆包 Key 无限畅用。";
+  const extOrigin = "chrome-extension://abcdefghijklmnopabcdefghijklmnop";
+  const realFetch = globalThis.fetch;
+
+  try {
+    xReplyMod.resetRateLimitsForTest();
+    globalThis.fetch = async () => new Response("rate limited", { status: 429 });
+
+    const upRes = await xReplyMod.onRequest({
+      request: makeRequest(
+        "https://christmas52077.com/api/x-reply",
+        "POST",
+        { Origin: extOrigin, "Content-Type": "application/json", "CF-Connecting-IP": "9.9.9.1" },
+        JSON.stringify({ postText: "测试上游 429 降级返回。" })
+      ),
+      env: { GEMINI_API_KEY: "test-key" },
+    });
+    assert.equal(upRes.status, 429);
+    assert.equal(upRes.headers.get("Access-Control-Allow-Origin"), extOrigin);
+    assert.deepEqual(await upRes.json(), {
+      ok: false,
+      code: "RATE_LIMITED",
+      message: expectedMsg,
+    });
+
+    xReplyMod.resetRateLimitsForTest();
+    let calls = 0;
+    globalThis.fetch = async () => {
+      calls++;
+      return new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify({
+                      skip: false,
+                      reason: "",
+                      drafts: [{ style: "question", text: "这条细节挺实用，你是怎么记录下来的？" }],
+                    }),
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    };
+
+    for (let i = 0; i < 5; i++) {
+      const ok = await xReplyMod.onRequest({
+        request: makeRequest(
+          "https://christmas52077.com/api/x-reply",
+          "POST",
+          { Origin: extOrigin, "Content-Type": "application/json", "CF-Connecting-IP": "9.9.9.2" },
+          JSON.stringify({ postText: `测试限流第 ${i + 1} 次正常请求`, styles: ["question"] })
+        ),
+        env: { GEMINI_API_KEY: "test-key" },
+      });
+      assert.equal(ok.status, 200);
+    }
+    assert.equal(calls, 5);
+
+    const limitedRes = await xReplyMod.onRequest({
+      request: makeRequest(
+        "https://christmas52077.com/api/x-reply",
+        "POST",
+        { Origin: extOrigin, "Content-Type": "application/json", "CF-Connecting-IP": "9.9.9.2" },
+        JSON.stringify({ postText: "第 6 次请求应触发本地限流", styles: ["question"] })
+      ),
+      env: { GEMINI_API_KEY: "test-key" },
+    });
+    assert.equal(limitedRes.status, 429);
+    assert.equal(calls, 5);
+    assert.deepEqual(await limitedRes.json(), {
+      ok: false,
+      code: "RATE_LIMITED",
+      message: expectedMsg,
+    });
   } finally {
     globalThis.fetch = realFetch;
   }
