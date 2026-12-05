@@ -2,6 +2,14 @@
   "use strict";
 
   var API_ENDPOINT = "/api/chat";
+  var OFFICIAL_LINK_ORIGINS = [
+    "https://christmas52077.com",
+    "https://es.christmas52077.com",
+    "https://christmas52077.gumroad.com",
+    "https://afdian.com",
+    "https://youtube.com",
+    "https://www.youtube.com"
+  ];
   var MAX_CHARS = 200;
   var MAX_HISTORY_ITEMS = 8; // 最近 4 轮对话
   var QUICK_QA = [
@@ -155,6 +163,13 @@
     for (var i = 0; i < tokens.length; i++) {
       var tok = tokens[i];
       if (tok.type === "link") {
+        var url = null;
+        try { url = new URL(tok.href); } catch (e) {}
+        if (!url || url.protocol !== "https:" || OFFICIAL_LINK_ORIGINS.indexOf(url.origin) === -1 || url.username || url.password) {
+          var plainLink = tok.text === tok.href ? tok.href : tok.text + "（" + tok.href + "）";
+          parent.appendChild(d.createTextNode(plainLink));
+          continue;
+        }
         var link = d.createElement("a");
         link.href = tok.href;
         link.target = "_blank";
@@ -355,11 +370,7 @@
 
   var contactRow = el("p", "pj-chat-contact");
   contactRow.appendChild(el("span", null, "未解决或需要人工协助？"));
-  var contactLink = el("a", null, "去 X 私信站长 (@christmas52077) ↗");
-  contactLink.href = "https://x.com/christmas52077";
-  contactLink.target = "_blank";
-  contactLink.rel = "noopener noreferrer";
-  contactRow.appendChild(contactLink);
+  contactRow.appendChild(el("span", null, "去 X 私信站长 (@christmas52077)"));
   foot.appendChild(contactRow);
 
   drawer.appendChild(foot);
@@ -379,23 +390,9 @@
       box.textContent = text;
     } else {
       renderRichText(box, text, document);
-      var hasXLink = false;
-      var anchors = box.querySelectorAll("a");
-      for (var i = 0; i < anchors.length; i++) {
-        if (/^https?:\/\/x\.com\/christmas52077/i.test(anchors[i].href || "")) {
-          hasXLink = true;
-          break;
-        }
-      }
       var shouldAttach = (options && options.needsContact) || needsContactFallback(text);
-      if (shouldAttach && !hasXLink) {
-        var handoff = el("p", "pj-chat-handoff");
-        var handoffLink = el("a", null, "去 X 私信站长 (@christmas52077) ↗");
-        handoffLink.href = "https://x.com/christmas52077";
-        handoffLink.target = "_blank";
-        handoffLink.rel = "noopener noreferrer";
-        handoff.appendChild(handoffLink);
-        box.appendChild(handoff);
+      if (shouldAttach && text.indexOf("去 X 私信站长") === -1) {
+        box.appendChild(el("p", "pj-chat-handoff", "去 X 私信站长 (@christmas52077)"));
       }
     }
     msgList.appendChild(box);

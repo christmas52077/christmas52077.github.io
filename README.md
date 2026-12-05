@@ -57,6 +57,8 @@
 - **环境变量（V1.7.0 云端 AI 客服，在 Cloudflare Pages → Settings → Environment variables 配置）**：
   - `GEMINI_API_KEY`（必填，建议设为 Encrypted/Secret）：Google Gemini API 密钥
   - `GEMINI_MODEL`（可选）：默认 `gemini-3.5-flash-lite`
+- **客服限流**：在独立的 Cloudflare Worker 中使用 `workers/chat-limiter/wrangler.toml` 创建 SQLite Durable Object。随后在 Pages 的生产环境配置 Durable Object 绑定 `CHAT_LIMITER`，选择 Worker `poju-chat-limiter` 的 `ChatLimiter` 类。预览环境应绑定独立的 Worker，避免共用生产额度。缺少绑定或限流服务异常时，客服返回中文降级提示并暂停 Gemini 调用。
+- **边缘防护与额度**：为 `POST /api/chat` 在 Cloudflare WAF 配置按 IP 的速率规则，覆盖自定义域名入口，使用高于应用软限制的阈值，让一般超限请求收到应用的中文 `429`。Durable Object 默认每 IP 每 UTC 分钟 15 次，全站每日共 200 次 Gemini 调用尝试，`CHAT_DAILY_REQUEST_LIMIT` 在 Worker 端配置，按 UTC 午夜重置。应用返回 `Retry-After`。同时在 Gemini 项目设置供应商侧的配额，覆盖同一密钥的其他调用入口。
 - **维护知识库**：修改 `kb/knowledge.md` 后，运行以下 Node 命令一键同步更新 `functions/_kb.js`（Pages Functions 运行于 Workers 环境，不直接用 `fs` 读 `.md`）：
   ```powershell
   node scripts/sync-kb.mjs

@@ -1,0 +1,16 @@
+name = "poju-chat-limiter"
+main = "index.mjs"
+compatibility_date = "2025-04-01"
+workers_dev = false
+preview_urls = false
+
+[vars]
+CHAT_DAILY_REQUEST_LIMIT = "200"
+
+[[durable_objects.bindings]]
+name = "CHAT_LIMITER"
+class_name = "ChatLimiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatLimiter"]
