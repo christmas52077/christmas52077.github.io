@@ -319,7 +319,7 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
   const badSelfDev = ["独家", "自研"].join("");
   const walkAndCheck = (dir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (entry.name === ".git" || entry.name === "node_modules") continue;
+      if (entry.name === ".git" || entry.name === "node_modules" || entry.name === ".wrangler") continue;
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) {
         walkAndCheck(full);
@@ -375,8 +375,8 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
   assert.ok(indexHtml.includes("拉美实战（含一线实景 120 条）"), "index.html missing updated LatAm pack wording");
   assert.ok(indexHtml.includes("https://www.youtube.com/@christmas52077"), "index.html missing YouTube URL");
   assert.ok(
-    indexHtml.includes('href="https://www.youtube.com/@christmas52077" rel="noopener noreferrer" target="_blank">前往 YouTube 频道主页 ↗</a>'),
-    "index.html missing YouTube channel entry"
+    indexHtml.includes('href="https://youtu.be/X1VJ5nz1Ffs" rel="noopener noreferrer" target="_blank">视频演示 ↗</a>'),
+    "index.html missing YouTube demo video entry"
   );
   assert.ok(indexHtml.includes('data-pack="core"') && indexHtml.includes('data-pack="latam"') && indexHtml.includes('data-pack="bundle"'), "index.html missing interactive data-pack cards");
   assert.ok(indexHtml.includes("查看详情与购买 →"), "index.html missing card CTA prompt");
