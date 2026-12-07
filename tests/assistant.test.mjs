@@ -575,6 +575,7 @@ test("backend: enforces 200-char limit, truncates history to 4 rounds / 200 char
       capturedUrl,
       "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
     );
+    assert.equal(capturedBody.generationConfig.temperature, undefined);
     assert.equal(capturedBody.contents.length, 9);
     assert.equal(capturedBody.contents[0].parts[0].text, "问题3");
     assert.equal(Array.from(capturedBody.contents[4].parts[0].text).length, 200);
@@ -728,6 +729,7 @@ test("backend: upstream 429 prioritizes matched static answer with preserveInput
     const data503 = await res503.json();
     assert.equal(data503.degraded, true);
     assert.equal(data503.code, "UPSTREAM_ERROR");
+    assert.equal(data503.upstreamStatus, 500);
     assert.equal(data503.links.length, 2);
     assert.ok(!/^\s*[-*•]\s+/m.test(data503.reply));
   } finally {
@@ -808,4 +810,52 @@ test("backend: shared SQLite limiter enforces the per-minute and UTC daily budge
   t.mock.timers.tick(60_000);
   assert.equal((await post(secondEnv, firstIp)).status, 200);
   assert.equal(gemini.mock.callCount(), 19);
+});
+
+test("backend: falls back from retired GEMINI_MODEL 404 to gemini-3.5-flash-lite and strips thought parts", async () => {
+  const realFetch = globalThis.fetch;
+  const calledUrls = [];
+  globalThis.fetch = async (url) => {
+    calledUrls.push(String(url));
+    if (String(url).includes("gemini-2.0-flash")) {
+      return new Response(JSON.stringify({ error: { code: 404, message: "not found" } }), { status: 404 });
+    }
+    return new Response(
+      JSON.stringify({
+        candidates: [
+          {
+            content: {
+              parts: [
+                { thought: true, text: "内部思考过程不应返回" },
+                { text: "词包包含可打印 PDF。" },
+              ],
+            },
+          },
+        ],
+      }),
+      { status: 200, headers: { "Content-Type": "application/json" } }
+    );
+  };
+
+  try {
+    const res = await chatMod.onRequest({
+      request: makeRequest(
+        "https://christmas52077.com/api/chat",
+        "POST",
+        { Origin: "https://christmas52077.com", "Content-Type": "application/json" },
+        JSON.stringify({ message: "词包有 PDF 吗？" })
+      ),
+      env: { ...geminiEnv(), GEMINI_MODEL: "gemini-2.0-flash" },
+    });
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    assert.equal(data.ok, true);
+    assert.equal(data.reply, "词包包含可打印 PDF。");
+    assert.deepEqual(calledUrls, [
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+    ]);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
 });

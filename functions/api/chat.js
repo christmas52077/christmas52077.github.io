@@ -1,6 +1,7 @@
 import { KNOWLEDGE_BASE } from "../_kb.js";
 
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+const FALLBACK_MODEL = "gemini-3.6-flash";
 const MAX_MESSAGE_CHARS = 200;
 const MAX_HISTORY_MODEL_CHARS = 1000;
 const MAX_HISTORY_TURNS = 4; // 最多保留最近 4 轮（8 条消息）历史上下文
@@ -493,7 +494,8 @@ function extractReplyText(data) {
   const parts = candidates[0]?.content?.parts;
   if (!Array.isArray(parts)) return "";
   return parts
-    .map((p) => (typeof p?.text === "string" ? p.text : ""))
+    .filter((p) => !p?.thought && typeof p?.text === "string")
+    .map((p) => p.text)
     .join("")
     .trim();
 }
@@ -608,45 +610,56 @@ export async function onRequest(context) {
 
   const contents = buildContents(body.history, message);
   const systemPrompt = buildSystemPrompt();
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-    model
-  )}:generateContent`;
+  const candidateModels = model !== DEFAULT_MODEL ? [model, DEFAULT_MODEL] : [DEFAULT_MODEL, FALLBACK_MODEL];
+  const requestPayload = JSON.stringify({
+    systemInstruction: {
+      parts: [{ text: systemPrompt }],
+    },
+    contents,
+    generationConfig: {
+      maxOutputTokens: 640,
+    },
+  });
 
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
-
+  let activeModel = candidateModels[0];
   let upstreamResponse;
-  try {
-    upstreamResponse = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey,
-      },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: systemPrompt }],
+  for (let i = 0; i < candidateModels.length; i++) {
+    activeModel = candidateModels[i];
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+      activeModel
+    )}:generateContent`;
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
+
+    try {
+      upstreamResponse = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
         },
-        contents,
-        generationConfig: {
-          temperature: 0.2,
-          maxOutputTokens: 480,
-        },
-      }),
-      signal: controller.signal,
-    });
-  } catch (err) {
-    console.error("[chat] gemini fetch error:", model, err?.name || "", err?.message || String(err));
-    return jsonResponse(
-      buildDegradedPayload(
-        "UPSTREAM_ERROR",
-        "破局助手云端服务暂时繁忙，请稍后再试一次。你也可以先使用下方常用入口：",
-        message
-      ),
-      503
-    );
-  } finally {
-    clearTimeout(timeoutId);
+        body: requestPayload,
+        signal: controller.signal,
+      });
+    } catch (err) {
+      console.error("[chat] gemini fetch error:", activeModel, err?.name || "", err?.message || String(err));
+      return jsonResponse(
+        buildDegradedPayload(
+          "UPSTREAM_ERROR",
+          "破局助手云端服务暂时繁忙，请稍后再试一次。你也可以先使用下方常用入口：",
+          message
+        ),
+        503
+      );
+    } finally {
+      clearTimeout(timeoutId);
+    }
+
+    if (upstreamResponse.status === 404 && i + 1 < candidateModels.length) {
+      console.error("[chat] gemini 404 fallback:", activeModel, "->", candidateModels[i + 1]);
+      continue;
+    }
+    break;
   }
 
   if (upstreamResponse.status === 429) {
@@ -662,13 +675,16 @@ export async function onRequest(context) {
 
   if (!upstreamResponse.ok) {
     const errPreview = await upstreamResponse.text().then((t) => t.slice(0, 300)).catch(() => "");
-    console.error("[chat] gemini non-ok:", upstreamResponse.status, model, errPreview);
+    console.error("[chat] gemini non-ok:", upstreamResponse.status, activeModel, errPreview);
     return jsonResponse(
-      buildDegradedPayload(
-        "UPSTREAM_ERROR",
-        "破局助手云端服务暂时繁忙，请稍后再试一次。你也可以先使用下方常用入口：",
-        message
-      ),
+      {
+        ...buildDegradedPayload(
+          "UPSTREAM_ERROR",
+          "破局助手云端服务暂时繁忙，请稍后再试一次。你也可以先使用下方常用入口：",
+          message
+        ),
+        upstreamStatus: upstreamResponse.status,
+      },
       503
     );
   }
