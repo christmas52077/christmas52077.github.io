@@ -594,7 +594,8 @@ export async function onRequest(context) {
       });
     }
     if (reservation?.allowed !== true) throw new Error("Reservation not granted");
-  } catch {
+  } catch (err) {
+    console.error("[chat] limiter error:", err?.message || String(err));
     return jsonResponse(
       buildDegradedPayload(
         "LIMITER_UNAVAILABLE",
@@ -634,14 +635,15 @@ export async function onRequest(context) {
       }),
       signal: controller.signal,
     });
-  } catch {
+  } catch (err) {
+    console.error("[chat] gemini fetch error:", model, err?.name || "", err?.message || String(err));
     return jsonResponse(
       buildDegradedPayload(
         "UPSTREAM_ERROR",
         "破局助手云端服务暂时繁忙，请稍后再试一次。你也可以先使用下方常用入口：",
         message
       ),
-      502
+      503
     );
   } finally {
     clearTimeout(timeoutId);
@@ -659,13 +661,15 @@ export async function onRequest(context) {
   }
 
   if (!upstreamResponse.ok) {
+    const errPreview = await upstreamResponse.text().then((t) => t.slice(0, 300)).catch(() => "");
+    console.error("[chat] gemini non-ok:", upstreamResponse.status, model, errPreview);
     return jsonResponse(
       buildDegradedPayload(
         "UPSTREAM_ERROR",
         "破局助手云端服务暂时繁忙，请稍后再试一次。你也可以先使用下方常用入口：",
         message
       ),
-      502
+      503
     );
   }
 
@@ -679,7 +683,7 @@ export async function onRequest(context) {
         "破局助手云端返回格式异常，请稍后再试一次。你也可以先使用下方常用入口：",
         message
       ),
-      502
+      503
     );
   }
 
@@ -692,7 +696,7 @@ export async function onRequest(context) {
         "这个问题暂时没能生成合适回复，你可以换个问法试试，或先使用下方常用入口：",
         message
       ),
-      502
+      503
     );
   }
 

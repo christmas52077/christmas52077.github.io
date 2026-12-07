@@ -233,6 +233,26 @@ test("frontend: QUICK_QA presets match local answers with zero red-line leaks", 
   assert.equal(getLocalQuickAnswer("随便问一个不在胶囊里的问题"), null);
 });
 
+test("frontend: getLocalGreetingAnswer intercepts casual greetings locally without hitting /api/chat", () => {
+  const { GREETING_REPLY, getLocalGreetingAnswer } = loadFrontendRenderer();
+  const badSelfDev = ["独家", "自研"].join("");
+
+  for (const g of ["你好", "您好", "你好！", "在吗？", "有人吗", "hi", "Hi!", "Hello", "Hey~", "Hola!"]) {
+    assert.equal(getLocalGreetingAnswer(g), GREETING_REPLY, `Expected local greeting reply for: ${g}`);
+  }
+
+  assert.ok(!/^\s*[-*•]\s+/m.test(GREETING_REPLY));
+  assert.ok(!/`/.test(GREETING_REPLY));
+  assert.ok(!/\bCSV\b/i.test(GREETING_REPLY));
+  assert.ok(!/\bV\d+\.\d+/i.test(GREETING_REPLY));
+  assert.ok(!/\d+\s*KB\b/i.test(GREETING_REPLY));
+  assert.ok(!GREETING_REPLY.includes(badSelfDev));
+
+  for (const realQuestion of ["你好，请问词包怎么买？", "在吗，听打软件怎么用", "三个词包版本怎么选？"]) {
+    assert.equal(getLocalGreetingAnswer(realQuestion), null, `Should not intercept real question: ${realQuestion}`);
+  }
+});
+
 test("frontend: renders unordered Markdown list items into semantic ul/li without raw * or -", () => {
   const { renderRichText } = loadFrontendRenderer();
   const fakeDoc = createFakeDom();
@@ -695,7 +715,7 @@ test("backend: upstream 429 prioritizes matched static answer with preserveInput
     assert.ok(!dataOut.reply.includes("](https://x.com/"));
 
     globalThis.fetch = async () => new Response("error", { status: 500 });
-    const res502 = await chatMod.onRequest({
+    const res503 = await chatMod.onRequest({
       request: makeRequest(
         "https://christmas52077.com/api/chat",
         "POST",
@@ -704,12 +724,12 @@ test("backend: upstream 429 prioritizes matched static answer with preserveInput
       ),
       env: geminiEnv(),
     });
-    assert.equal(res502.status, 502);
-    const data502 = await res502.json();
-    assert.equal(data502.degraded, true);
-    assert.equal(data502.code, "UPSTREAM_ERROR");
-    assert.equal(data502.links.length, 2);
-    assert.ok(!/^\s*[-*•]\s+/m.test(data502.reply));
+    assert.equal(res503.status, 503);
+    const data503 = await res503.json();
+    assert.equal(data503.degraded, true);
+    assert.equal(data503.code, "UPSTREAM_ERROR");
+    assert.equal(data503.links.length, 2);
+    assert.ok(!/^\s*[-*•]\s+/m.test(data503.reply));
   } finally {
     globalThis.fetch = realFetch;
   }

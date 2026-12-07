@@ -75,6 +75,22 @@
     return null;
   }
 
+  var GREETING_REPLY = [
+    "你好！我是《破局西语》站内助手「破局助手」，可以直接点上方常见快捷问题，或直接问我：",
+    "1. [打开免费听打](https://es.christmas52077.com/) 的使用、口音、重音与导入步骤。",
+    "2. [查看完整词包](https://christmas52077.gumroad.com/l/wvvxw) / [国内购买（微信 / 支付宝 · 爱发电）](https://afdian.com/item/92d76816ed2c11f1afff52540025c377) 的版本区别与发货说明。",
+    "3. 如需订单售后，请直接去 X 私信站长 (@christmas52077)。"
+  ].join("\n");
+
+  function getLocalGreetingAnswer(rawText) {
+    var text = String(rawText || "").trim();
+    if (!text) return null;
+    if (/^(?:你好|您好|在吗|在不在|在么|有人吗|哈喽|哈罗|嗨|hi|hello|hey|hola)(?:[呀啊呢吗嘛啦哦噢\s!！?？。.,，~～]*)$/i.test(text)) {
+      return GREETING_REPLY;
+    }
+    return null;
+  }
+
   function countCodePoints(str) {
     return Array.from(String(str || "")).length;
   }
@@ -248,9 +264,11 @@
       formatCounterState: formatCounterState,
       needsContactFallback: needsContactFallback,
       getLocalQuickAnswer: getLocalQuickAnswer,
+      getLocalGreetingAnswer: getLocalGreetingAnswer,
       PRIVACY_NOTICE: PRIVACY_NOTICE,
       QUICK_QA: QUICK_QA,
       QUICK_QUESTIONS: QUICK_QUESTIONS,
+      GREETING_REPLY: GREETING_REPLY,
       WELCOME_TEXT: WELCOME_TEXT
     };
   }
@@ -519,6 +537,27 @@
     var chars = Array.from(text);
     if (chars.length > MAX_CHARS) {
       appendMessage("assistant", "单条提问请控制在 " + MAX_CHARS + " 字以内，精简后再试试。");
+      return;
+    }
+
+    var localGreeting = getLocalGreetingAnswer(text);
+    if (localGreeting) {
+      appendMessage("user", text);
+      clearInputAndCounter();
+      appendMessage("assistant", localGreeting);
+      return;
+    }
+
+    var localQuick = getLocalQuickAnswer(text);
+    if (localQuick) {
+      appendMessage("user", text);
+      clearInputAndCounter();
+      appendMessage("assistant", localQuick);
+      history.push({ role: "user", text: text });
+      history.push({ role: "assistant", text: localQuick });
+      if (history.length > MAX_HISTORY_ITEMS) {
+        history = history.slice(-MAX_HISTORY_ITEMS);
+      }
       return;
     }
 
