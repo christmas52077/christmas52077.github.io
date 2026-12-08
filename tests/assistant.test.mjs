@@ -223,7 +223,7 @@ test("frontend: QUICK_QA presets match local answers with zero red-line leaks", 
   assert.ok(q1.includes("https://afdian.com/item/92d76816ed2c11f1afff52540025c377"));
 
   const q4 = getLocalQuickAnswer("墨西哥口音和西班牙口音怎么选？");
-  assert.ok(q4.includes("5 国 6 种离线真人神经音色"));
+  assert.ok(q4.includes("5 国 6 种 AI 合成音色"));
   assert.ok(!q4.includes("手机系统设置") && !q4.includes("增强语音"));
 
   const q5 = getLocalQuickAnswer("怎么联系站长或反馈问题？");
@@ -301,7 +301,7 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
     "免翻墙直连",
     "零基础 3 步上手",
     "不含真人录音",
-    "5 国 6 种离线真人神经音色",
+    "5 国 6 种 AI 合成音色",
     "视频学外语辅助工具",
     "严格校验重音",
     "软件设置",
@@ -859,3 +859,50 @@ test("backend: falls back from retired GEMINI_MODEL 404 to gemini-3.5-flash-lite
     globalThis.fetch = realFetch;
   }
 });
+
+
+for (const [scenario, budget, secondStatus, expectedStatus] of [
+  ["fallback succeeds", 2, 200, 200],
+  ["budget exhausted after 404", 1, 200, 429],
+  ["both models return 404", 2, 404, 503],
+]) {
+  test("backend: 404 quota accounting - " + scenario, async (t) => {
+    const events = [];
+    let remaining = budget;
+    const env = geminiEnv({ fetch: async () => {
+      events.push("reserve");
+      if (!remaining) {
+        return Response.json({ code: "DAILY_BUDGET_EXHAUSTED", retryAfter: 60 });
+      }
+      remaining--;
+      return Response.json({ allowed: true });
+    } });
+    let calls = 0;
+    t.mock.method(globalThis, "fetch", async () => {
+      events.push("fetch");
+      const status = ++calls === 1 ? 404 : secondStatus;
+      return Response.json({ candidates: [{ content: { parts: [{ text: "模拟回复" }] } }] }, { status });
+    });
+    const res = await chatMod.onRequest({
+      request: makeRequest("https://christmas52077.com/api/chat", "POST",
+        { Origin: "https://christmas52077.com", "Content-Type": "application/json" },
+        JSON.stringify({ message: "词包有 PDF 吗？" })),
+      env,
+    });
+    assert.deepEqual(events, budget === 1
+      ? ["reserve", "fetch", "reserve"]
+      : ["reserve", "fetch", "reserve", "fetch"]);
+    assert.equal(remaining, 0);
+    assert.equal(res.status, expectedStatus);
+    const data = await res.json();
+    if (expectedStatus === 200) {
+      assert.equal(data.reply, "模拟回复");
+    } else if (expectedStatus === 429) {
+      assert.equal(data.code, "DAILY_BUDGET_EXHAUSTED");
+      assert.equal(res.headers.get("Retry-After"), "60");
+    } else {
+      assert.equal(data.code, "UPSTREAM_ERROR");
+      assert.equal(data.upstreamStatus, 404);
+    }
+  });
+}

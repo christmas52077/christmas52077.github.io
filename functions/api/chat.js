@@ -79,9 +79,9 @@ export const STATIC_SHORT_ANSWERS = {
     topic: "voice_settings",
     title: "语音、口音与重音设置",
     reply: [
-      `词包不含真人录音文件，但 [打开免费听打](${DICTATION_URL}) 已内置 5 国 6 种离线真人神经音色，手机和电脑点开即听，无需额外下载系统语音包。`,
+      `词包不含真人录音文件，但 [打开免费听打](${DICTATION_URL}) 已内置 5 国 6 种 AI 合成音色，听打默认西班牙口音（es-ES）。`,
       "1. 口音与切换：墨西哥或拉美沟通选墨西哥口音，偏欧洲选西班牙口音，直接在软件设置一键切换。",
-      "2. 语速调节：软件设置内支持调节朗读语速（默认 0.80×）与默写答后朗读防泄题。",
+      "2. 语速调节：软件设置内支持调节朗读语速（听打默认 0.80×）与默写答后朗读防泄题。",
       "3. 西语重音：练习时可直接点内置虚拟重音键盘，或按需在软件设置切换重音校验开关。",
     ].join("\n"),
     links: [{ label: "打开免费听打", url: DICTATION_URL }],
@@ -581,33 +581,6 @@ export async function onRequest(context) {
     );
   }
 
-  try {
-    const clientIp = request.headers.get("CF-Connecting-IP");
-    const reservation = await reserveGeminiRequest(env.CHAT_LIMITER, clientIp);
-    if (reservation?.code === "RATE_LIMITED" || reservation?.code === "DAILY_BUDGET_EXHAUSTED") {
-      if (!Number.isSafeInteger(reservation.retryAfter) || reservation.retryAfter < 1) {
-        throw new Error("Invalid retry time");
-      }
-      const headline = reservation.code === "RATE_LIMITED"
-        ? "提问有点频繁，请稍等片刻再试"
-        : "今天的云端问答请求已达上限，请在每日额度重置后再试";
-      return jsonResponse(buildDegradedPayload(reservation.code, headline, message), 429, {
-        "Retry-After": String(reservation.retryAfter),
-      });
-    }
-    if (reservation?.allowed !== true) throw new Error("Reservation not granted");
-  } catch (err) {
-    console.error("[chat] limiter error:", err?.message || String(err));
-    return jsonResponse(
-      buildDegradedPayload(
-        "LIMITER_UNAVAILABLE",
-        "云端问答暂时繁忙，请稍后再试。你可以先使用下方常用入口：",
-        message
-      ),
-      503
-    );
-  }
-
   const contents = buildContents(body.history, message);
   const systemPrompt = buildSystemPrompt();
   const candidateModels = model !== DEFAULT_MODEL ? [model, DEFAULT_MODEL] : [DEFAULT_MODEL, FALLBACK_MODEL];
@@ -628,6 +601,33 @@ export async function onRequest(context) {
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
       activeModel
     )}:generateContent`;
+    try {
+      const clientIp = request.headers.get("CF-Connecting-IP");
+      const reservation = await reserveGeminiRequest(env.CHAT_LIMITER, clientIp);
+      if (reservation?.code === "RATE_LIMITED" || reservation?.code === "DAILY_BUDGET_EXHAUSTED") {
+        if (!Number.isSafeInteger(reservation.retryAfter) || reservation.retryAfter < 1) {
+          throw new Error("Invalid retry time");
+        }
+        const headline = reservation.code === "RATE_LIMITED"
+          ? "提问有点频繁，请稍等片刻再试"
+          : "今天的云端问答请求已达上限，请在每日额度重置后再试";
+        return jsonResponse(buildDegradedPayload(reservation.code, headline, message), 429, {
+          "Retry-After": String(reservation.retryAfter),
+        });
+      }
+      if (reservation?.allowed !== true) throw new Error("Reservation not granted");
+    } catch (err) {
+      console.error("[chat] limiter error:", err?.message || String(err));
+      return jsonResponse(
+        buildDegradedPayload(
+          "LIMITER_UNAVAILABLE",
+          "云端问答暂时繁忙，请稍后再试。你可以先使用下方常用入口：",
+          message
+        ),
+        503
+      );
+    }
+
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
 

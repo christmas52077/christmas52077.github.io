@@ -24,7 +24,7 @@
 ## 核心口径与入口（V1.8.5）
 
 - **主域名**：https://christmas52077.com/
-- **免费配套听打软件**：https://es.christmas52077.com （基于开源 TypeWords 改造的免费西语听打工具，内置 5 国 6 种离线真人神经音色，纯本地离线运行，无广告、无追踪）
+- **免费配套听打软件**：https://es.christmas52077.com （基于开源 TypeWords 改造的免费西语听打工具，内置 5 国 6 种 AI 合成音色，已缓存的内容可离线使用）
 - **词包参数（修订封版）**：
   - 全阶核心 5,113 词（103 组 · 可导入 CSV + 302 页 A4 PDF）
   - 拉美实战（含一线实景 120 条）：经商与生活实战 358 条（CSV + 27 页 PDF）+ 一线实景 120 条（CSV + 10 页 PDF，合计 478 条）
@@ -38,7 +38,7 @@
   - YouTube (@christmas52077)：https://www.youtube.com/@christmas52077
   - Bluesky：https://bsky.app/profile/christmas52077.bsky.social
   - 商务赞助 / 推广合作：https://transformer.gg/c/christmas52077
-- **JSON-LD**：首页含 WebSite、SoftwareApplication（听打软件 V2.1.1）、Product 与 FAQPage；指南页含 BreadcrumbList、Article / CollectionPage 与 FAQPage。
+- **JSON-LD**：首页含 WebSite、SoftwareApplication（听打软件 V2.4.2）、Product 与 FAQPage；指南页含 BreadcrumbList、Article / CollectionPage 与 FAQPage。
 
 ## 本站不放的内容
 
