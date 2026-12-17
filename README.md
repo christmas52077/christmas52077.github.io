@@ -32,13 +32,13 @@
   - 《破局西语》词包海外购买（Gumroad，$9.9 / $9.9 / $14.9）：https://christmas52077.gumroad.com/l/wvvxw
   - 《破局西语》词包国内购买（爱发电微信/支付宝，¥68 / ¥68 / ¥98，拍下自动发百度网盘链接，免翻墙直连）：https://afdian.com/item/92d76816ed2c11f1afff52540025c377
   - 《35+ 精力稳态与家庭零内耗自检手册（免费试读版）》（$0+）：https://christmas52077.gumroad.com/l/lfxncu
-- **常用工具（2×2 对称网格，第三方推广，`rel="sponsored noopener"`）**：AI 沉浸式翻译 (Immersive Translate)、italki、ZeroSTUDY、Typefully（页面已注明可能获得分佣、不增加访客费用）
+- **常用工具（2×2 对称网格，第三方推广，`rel="sponsored noopener"`）**：AI 沉浸式翻译 (Immersive Translate)、italki、ZeroSTUDY、Buffer（前 3 项推广链接可能获得分佣、不增加访客费用）
 - **关注与品牌合作**：
   - X：https://x.com/christmas52077
   - YouTube (@christmas52077)：https://www.youtube.com/@christmas52077
   - Bluesky：https://bsky.app/profile/christmas52077.bsky.social
   - 商务赞助 / 推广合作：https://transformer.gg/c/christmas52077
-- **JSON-LD**：首页含 Person、WebSite、SoftwareApplication（听打软件 V2.4.3）、Product 与 FAQPage；指南页含 BreadcrumbList、Article / CollectionPage 与 FAQPage。
+- **JSON-LD**：首页含 Person、WebSite、SoftwareApplication（听打软件 V2.4.4）、Product 与 FAQPage；指南页含 BreadcrumbList、Article / CollectionPage 与 FAQPage。
 
 ## 本站不放的内容
 

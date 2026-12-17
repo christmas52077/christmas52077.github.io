@@ -87,7 +87,7 @@ export const KNOWLEDGE_BASE = `# 《破局西语》官方云端知识库
   - AI 沉浸式翻译 (Immersive Translate)：网页、文档与视频的双语对照翻译插件。
   - italki：1 对 1 母语外教平台，按次预约练口语与纠音。
   - ZeroSTUDY：**视频学外语辅助工具**。
-  - Typefully：面向 X 与 Bluesky 的长文和帖串定时排期工具。
+  - Buffer：轻量多平台社交内容排期与发布工具。
 - **作者与关注合作**：日常更新在 X（ https://x.com/christmas52077 ），演示视频在 YouTube (@christmas52077)（ https://www.youtube.com/@christmas52077 ），并同步到 Bluesky（ https://bsky.app/profile/christmas52077.bsky.social ）；官方联系与售后邮箱为 hello@christmas52077.com，商务赞助 / 推广合作通过合作表单（ https://transformer.gg/c/christmas52077 ）或官方邮箱联系（买家售后请附订单号发邮件或私信 X @christmas52077）。
 - **站长近况（/now/ 页面实况，最近更新：2026 年 12 月）**：当前坐标为在墨西哥韦拉克鲁斯经营实体零售店；2026 年 12 月正在做的三件事是守店、每日西语与店内哑铃训练、每周 1 条实战工具演示视频；严禁编造任何未公开的经历、收入或销量数据。
 
