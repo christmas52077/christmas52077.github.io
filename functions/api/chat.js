@@ -312,7 +312,7 @@ export function sanitizeReply(rawText) {
   // 3. 同一回复内链接去重，并将意外露出的已知裸域名/裸 URL 收口为简短中文标签
   const seenUrls = new Set();
   const linkOrUrlRe =
-    /\[([^\]\n]+)\]\((https?:\/\/[A-Za-z0-9._~:/?#[\]@!$&'*+,;=%-]+)\)|(https?:\/\/[A-Za-z0-9._~:/?#[\]@!$&'()*+,;=%-]+)|(?<![A-Za-z0-9./-])(christmas52077\.com|es\.christmas52077\.com)(?:\/[^\s，。；：、)）]*)?/g;
+    /\[([^\]\n]+)\]\((https?:\/\/[A-Za-z0-9._~:/?#[\]@!$&'*+,;=%-]+)\)|(https?:\/\/[A-Za-z0-9._~:/?#[\]@!$&'()*+,;=%-]+)|(?<![A-Za-z0-9./@-])(christmas52077\.com|es\.christmas52077\.com)(?:\/[^\s，。；：、)）]*)?/g;
 
   text = text.replace(linkOrUrlRe, (full, mdLabel, mdUrl, bareUrl, bareHost) => {
     if (mdUrl) {

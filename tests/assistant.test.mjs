@@ -325,6 +325,8 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
     "哑铃",
     "拉美实战（含一线实景 120 条）",
     "/now/",
+    "32 词墨西哥圣诞实战内置词包",
+    "hello@christmas52077.com",
   ]) {
     assert.ok(mdText.includes(token), `Missing KB token: ${token}`);
   }
@@ -394,6 +396,28 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
   assert.ok(indexHtml.includes("海外购买 · 卡 / PayPal · US$9.90–$14.90 — Gumroad"), "index.html missing Gumroad button label");
   assert.ok(indexHtml.includes("拉美实战（含一线实景 120 条）"), "index.html missing updated LatAm pack wording");
   assert.ok(indexHtml.includes("https://www.youtube.com/@christmas52077"), "index.html missing YouTube URL");
+  assert.ok(
+    indexHtml.includes("<meta name='impact-site-verification' value='556230d1-45d2-4b00-a0df-faed659e20f2'>"),
+    "index.html missing Impact site verification meta tag"
+  );
+  assert.ok(indexHtml.includes("界面预览 / Screenshot"), "index.html missing screenshot badge");
+  assert.ok(indexHtml.includes('id="preview-lightbox"'), "index.html missing preview lightbox");
+  assert.ok(indexHtml.includes('id="app-demo-launch-btn"'), "index.html missing demo launch button");
+  assert.ok(indexHtml.includes('id="preview-lightbox-launch"'), "index.html missing lightbox launch button");
+  assert.ok(indexHtml.includes('id="product-faq"'), "index.html missing product FAQ block");
+  assert.ok(indexHtml.includes("mailto:hello@christmas52077.com"), "index.html missing hello@christmas52077.com");
+  const ldMatch = indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, "index.html missing JSON-LD");
+  const ldJson = JSON.parse(ldMatch[1]);
+  assert.ok(Array.isArray(ldJson["@graph"]), "index.html JSON-LD missing @graph");
+  assert.ok(
+    ldJson["@graph"].some((n) => n["@type"] === "Person" && n.name === "Chris" && n.email === "mailto:hello@christmas52077.com"),
+    "index.html JSON-LD missing Person schema"
+  );
+  assert.ok(
+    ldJson["@graph"].some((n) => n["@type"] === "WebSite" && n.description && n.publisher),
+    "index.html JSON-LD missing enriched WebSite schema"
+  );
   assert.ok(
     indexHtml.includes('href="https://youtu.be/X1VJ5nz1Ffs" rel="noopener noreferrer" target="_blank">视频演示 ↗</a>'),
     "index.html missing YouTube demo video entry"
@@ -641,6 +665,10 @@ test("backend: sanitizeReply unifies 软件设置, deduplicates URLs, and cleans
 
   const urlMatches = Array.from(cleaned.matchAll(/https?:\/\/[^\s)]+/g), (m) => m[0].replace(/\/+$/, ""));
   assert.equal(new Set(urlMatches).size, urlMatches.length, `Duplicate URLs survived sanitizeReply: ${cleaned}`);
+
+  const emailCleaned = chatMod.sanitizeReply("售后请发邮件至 hello@christmas52077.com 或访问 christmas52077.com");
+  assert.ok(emailCleaned.includes("hello@christmas52077.com"), `Email corrupted by sanitizeReply: ${emailCleaned}`);
+  assert.ok(emailCleaned.includes("[《破局西语》主站](https://christmas52077.com)"), `Bare host not linked: ${emailCleaned}`);
 });
 
 test("backend: upstream 429 prioritizes matched static answer with preserveInput, or clean numbered fallback", async () => {

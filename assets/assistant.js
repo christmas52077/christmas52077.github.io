@@ -16,10 +16,10 @@
     {
       question: "免费听打和付费词包有什么区别？",
       answer: [
-        "[打开免费听打](https://es.christmas52077.com/) 是基于开源 TypeWords 改造的免费西语听打工具，[查看完整词包](https://christmas52077.gumroad.com/l/wvvxw) / [国内爱发电](https://afdian.com/item/92d76816ed2c11f1afff52540025c377) 为付费词库：",
-        "1. 免费练：3 套词书 + 50 条试读。",
+        "[打开免费听打](https://es.christmas52077.com/) 基于开源 TypeWords 改造，[查看完整词包](https://christmas52077.gumroad.com/l/wvvxw) / [国内爱发电](https://afdian.com/item/92d76816ed2c11f1afff52540025c377) 为付费词库：",
+        "1. 免费练：3 套词书、32 词墨西哥圣诞实战内置词包 + 50 试读。",
         "2. 基础版（$9.9 / ¥68）：5,113 核心词 + 302 页 PDF。",
-        "3. 拉美实战（含一线实景 120 条，$9.9 / ¥68；合购 $14.9 / ¥98）：共 478 条。"
+        "3. 拉美实战（含一线实景 120 条，$9.9 / ¥68；合购 $14.9 / ¥98）：478 条。"
       ].join("\n")
     },
     {
