@@ -921,7 +921,7 @@ for (const [scenario, budget, secondStatus, expectedStatus] of [
       ? ["reserve", "fetch", "reserve"]
       : ["reserve", "fetch", "reserve", "fetch"]);
     assert.equal(remaining, 0);
-    assert.equal(res.status, expectedStatus);
+  assert.equal(res.status, expectedStatus);
     const data = await res.json();
     if (expectedStatus === 200) {
       assert.equal(data.reply, "模拟回复");
@@ -934,3 +934,111 @@ for (const [scenario, budget, secondStatus, expectedStatus] of [
     }
   });
 }
+
+test("regression: official softwareVersion, unified free-content copy, and zero stale 3-book double counting", () => {
+  const siteCfg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, "scripts", "site-config.json"), "utf8"));
+  const indexHtml = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
+  const readmeMd = fs.readFileSync(path.join(ROOT_DIR, "README.md"), "utf8");
+  const learnHtml = fs.readFileSync(path.join(ROOT_DIR, "learn", "index.html"), "utf8");
+  const guide1Html = fs.readFileSync(
+    path.join(ROOT_DIR, "learn", "spanish-10-5-5-2-dictation-guide", "index.html"),
+    "utf8"
+  );
+  const kbMd = fs.readFileSync(path.join(ROOT_DIR, "kb", "knowledge.md"), "utf8").replace(/\r\n/g, "\n");
+  const { QUICK_QA, getLocalQuickAnswer } = loadFrontendRenderer();
+
+  // 1. Official software version parity (JSON-LD, README, sibling app if present)
+  const ldMatch = indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, "Missing JSON-LD in index.html");
+  const ld = JSON.parse(ldMatch[1]);
+  const appNode = ld["@graph"].find((n) => n["@type"] === "SoftwareApplication");
+  assert.ok(appNode, "Missing SoftwareApplication node");
+  assert.equal(appNode.softwareVersion, siteCfg.softwareVersion);
+  assert.ok(readmeMd.includes(`SoftwareApplication（听打软件 V${siteCfg.softwareVersion}）`), "README version out of date");
+  assert.equal(readmeMd.includes("V2.4.2"), false, "Stale V2.4.2 left in README.md");
+
+  const siblingDistSwPath = path.resolve(ROOT_DIR, "..", "poju-spanish-app", "dist", "sw.js");
+  if (fs.existsSync(siblingDistSwPath)) {
+    const swTxt = fs.readFileSync(siblingDistSwPath, "utf8");
+    assert.ok(swTxt.includes(`v${siteCfg.softwareVersion}`), `Sibling dist/sw.js missing v${siteCfg.softwareVersion}`);
+  }
+
+  // 2. Unified free-content statement across all user-facing touchpoints
+  const freeSummary = siteCfg.freeContentSummary;
+  assert.ok(indexHtml.includes(freeSummary), "index.html missing unified freeContentSummary");
+  assert.ok(learnHtml.includes(freeSummary), "learn/index.html missing unified freeContentSummary");
+  assert.ok(guide1Html.includes(freeSummary), "dictation guide missing unified freeContentSummary");
+  assert.ok(kbMd.includes(freeSummary), "kb/knowledge.md missing unified freeContentSummary");
+  assert.ok(kbMod.KNOWLEDGE_BASE.includes(freeSummary), "functions/_kb.js missing unified freeContentSummary");
+  assert.ok(
+    chatMod.STATIC_SHORT_ANSWERS.cn_payment.reply.includes(freeSummary),
+    "STATIC_SHORT_ANSWERS.cn_payment missing unified freeContentSummary"
+  );
+
+  const qFree = getLocalQuickAnswer("免费听打和付费词包有什么区别？");
+  for (const token of ["核心 100 词", "拉美实战 50 句", "50 条精选试读", "墨西哥圣诞实战 32 词", "10 课 60 句情景点读"]) {
+    assert.ok(qFree.includes(token), `QUICK_QA[0] missing token: ${token}`);
+  }
+  assert.ok(!/3\s*套(?:免费|内置免费|免费体验)?词书/.test(qFree), "Stale 3-deck phrasing in QUICK_QA[0]");
+
+  const staleThreeBooksRe = /3\s*套(?:免费|内置免费|免费体验)?词书/;
+  for (const [label, txt] of [
+    ["index.html", indexHtml],
+    ["learn/index.html", learnHtml],
+    ["dictation-guide", guide1Html],
+    ["kb/knowledge.md", kbMd],
+    ["functions/_kb.js", kbMod.KNOWLEDGE_BASE],
+    ["functions/api/chat.js", fs.readFileSync(path.join(ROOT_DIR, "functions", "api", "chat.js"), "utf8")],
+    ["assets/assistant.js", JSON.stringify(QUICK_QA)],
+    ["README.md", readmeMd],
+  ]) {
+    assert.equal(staleThreeBooksRe.test(txt), false, `Stale 3-deck phrasing found in ${label}`);
+  }
+
+  // 3. Cross-FAQ & JSON-LD semantic consistency + zero fabricated reviews/sales
+  const productFaqBlock = indexHtml.match(/<div class="sub-block" id="product-faq">([\s\S]*?)<\/section>/)?.[1] || "";
+  const tailFaqBlock = indexHtml.match(/<div class="sub-block" id="faq">([\s\S]*?)<div class="legal-box"/)?.[1] || "";
+  const faqPageNode = ld["@graph"].find((n) => n["@type"] === "FAQPage");
+  assert.ok(productFaqBlock && tailFaqBlock && faqPageNode, "Missing FAQ blocks or FAQPage JSON-LD");
+
+  for (const faqToken of ["墨西哥圣诞实战", "32 词", "10 课", "60 句", siteCfg.officialEmail, "@christmas52077", "AI 合成语音", "系统语音"]) {
+    assert.ok(productFaqBlock.includes(faqToken), `#product-faq missing token: ${faqToken}`);
+    assert.ok(tailFaqBlock.includes(faqToken), `#faq missing token: ${faqToken}`);
+    assert.ok(JSON.stringify(faqPageNode).includes(faqToken), `FAQPage JSON-LD missing token: ${faqToken}`);
+  }
+
+  assert.equal(/AggregateRating|"Review"|ratingValue|reviewCount/i.test(ldMatch[1]), false, "Fabricated rating/review schema found");
+
+  // 4. AI synthesis, system fallback, and offline cache conditions stated clearly
+  const chatCode = fs.readFileSync(path.join(ROOT_DIR, "functions", "api", "chat.js"), "utf8");
+  for (const [label, txt] of [
+    ["index.html", indexHtml],
+    ["kb/knowledge.md", kbMd],
+    ["functions/api/chat.js", chatCode],
+  ]) {
+    assert.ok(txt.includes("系统语音"), `${label} missing system voice fallback clarity`);
+    assert.ok(txt.includes("已缓存"), `${label} missing cached offline condition`);
+  }
+});
+
+test("regression: modal focus-trap, background isolation, scroll restore, and chat mutual exclusion wiring", () => {
+  const indexHtml = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
+  const assistantJs = fs.readFileSync(path.join(ROOT_DIR, "assets", "assistant.js"), "utf8");
+
+  for (const token of [
+    "window.__POJU_OVERLAY__",
+    "e.shiftKey",
+    "child.inert = true",
+    'setAttribute("aria-hidden", "true")',
+    "preventScroll: true",
+    "window.scrollTo(0, targetY)",
+    "registerChat",
+    "closeActiveModal",
+  ]) {
+    assert.ok(indexHtml.includes(token), `index.html overlay controller missing: ${token}`);
+  }
+
+  assert.ok(assistantJs.includes("closeActiveModal"), "assistant.js missing modal close hook");
+  assert.ok(assistantJs.includes("registerChat"), "assistant.js missing overlay registration");
+  assert.ok(assistantJs.includes("restoreFocus === false"), "assistant.js missing non-stealing closeDrawer option");
+});

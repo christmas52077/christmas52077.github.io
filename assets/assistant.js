@@ -16,10 +16,9 @@
     {
       question: "免费听打和付费词包有什么区别？",
       answer: [
-        "[打开免费听打](https://es.christmas52077.com/) 基于开源 TypeWords 改造，[查看完整词包](https://christmas52077.gumroad.com/l/wvvxw) / [国内爱发电](https://afdian.com/item/92d76816ed2c11f1afff52540025c377) 为付费词库：",
-        "1. 免费练：3 套词书、32 词墨西哥圣诞实战内置词包 + 50 试读。",
-        "2. 基础版（$9.9 / ¥68）：5,113 核心词 + 302 页 PDF。",
-        "3. 拉美实战（含一线实景 120 条，$9.9 / ¥68；合购 $14.9 / ¥98）：478 条。"
+        "[打开免费听打](https://es.christmas52077.com/) 基于开源 TypeWords 改造，免费免注册；[查看完整词包](https://christmas52077.gumroad.com/l/wvvxw) / [国内爱发电](https://afdian.com/item/92d76816ed2c11f1afff52540025c377) 为付费词库：",
+        "1. 免费：核心 100 词、拉美实战 50 句、50 条精选试读、墨西哥圣诞实战 32 词及 10 课 60 句情景点读。",
+        "2. 付费：核心 5,113 词或拉美实战 478 条（$9.9/¥68，合购 $14.9/¥98）。"
       ].join("\n")
     },
     {
@@ -46,15 +45,15 @@
         "词包不含真人录音文件，[打开免费听打](https://es.christmas52077.com/) 已内置 5 国 6 种 AI 合成音色，听打默认西班牙口音（es-ES）：",
         "1. 墨西哥或拉美日常/做生意：优先选墨西哥口音，贴近当地听感。",
         "2. 偏重欧洲西语或通用考试：可选西班牙口音。",
-        "3. 切换方式：打开软件设置即可一键切换听打音色，墨西哥口音可选男声或女声。"
+        "3. 软件设置一键切音色；无预录音频时自动回退系统语音，已缓存内容可离线练。"
       ].join("\n")
     },
     {
       question: "怎么联系站长或反馈问题？",
       answer: [
-        "本站不公开私人邮箱、电话和住址，售后补发与问题反馈统一联系 [去 X 私信站长 (@christmas52077)](https://x.com/christmas52077)：",
-        "1. 词包售后：文件损坏、打不开或导入异常，凭 Gumroad 订单号在 X 私信免费补发。",
-        "2. 其他渠道：也可直接回复 Gumroad 订单回执邮件，合作见 [商务赞助 / 推广合作](https://transformer.gg/c/christmas52077)。"
+        "本站不公开私人邮箱、电话和住址，官方邮箱 hello@christmas52077.com 或 [去 X 私信站长 (@christmas52077)](https://x.com/christmas52077)：",
+        "1. 词包售后：文件损坏或导入异常，凭订单号发邮件或 X 私信免费补发。",
+        "2. 合作与回执：也可回复订单邮件，合作见 [商务赞助 / 推广合作](https://transformer.gg/c/christmas52077)。"
       ].join("\n")
     }
   ];
@@ -503,6 +502,10 @@
   }
 
   function openDrawer() {
+    var overlay = typeof window !== "undefined" ? window.__POJU_OVERLAY__ : null;
+    if (overlay && typeof overlay.closeActiveModal === "function") {
+      overlay.closeActiveModal({ restoreFocus: false });
+    }
     isOpen = true;
     drawer.hidden = false;
     backdrop.hidden = false;
@@ -518,15 +521,25 @@
     }
   }
 
-  function closeDrawer() {
+  function closeDrawer(opts) {
+    var shouldRestoreFocus = !(opts && opts.restoreFocus === false);
     isOpen = false;
     drawer.hidden = true;
     backdrop.hidden = true;
     fab.hidden = false;
     fab.setAttribute("aria-expanded", "false");
-    try {
-      fab.focus();
-    } catch (e) {}
+    if (shouldRestoreFocus) {
+      try {
+        fab.focus();
+      } catch (e) {}
+    }
+  }
+
+  if (typeof window !== "undefined" && window.__POJU_OVERLAY__ && typeof window.__POJU_OVERLAY__.registerChat === "function") {
+    window.__POJU_OVERLAY__.registerChat({
+      isOpen: function () { return isOpen; },
+      close: closeDrawer
+    });
   }
 
   function submitQuestion(rawText) {
