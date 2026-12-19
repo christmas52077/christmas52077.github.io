@@ -644,9 +644,9 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
-      align-items: start;
+      align-items: stretch;
     }
-    .bento-grid-2-start { align-items: start; }
+    .bento-grid-2-start { align-items: stretch; }
     .bento-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -1564,10 +1564,136 @@
     }
     .contact-mailto-fallback a:hover { color: var(--ink); }
 
+    /* Lower-Section Subtle Tint Echo + Equal-Height 2-Column Alignment */
+    #dictation { background: #EBF2F9; border-color: #D5E1EE; }
+    #video { background: #FAF4E4; border-color: #EAE0C8; }
+    #read22 { background: #F7EED4; border-color: #E7DBB6; }
+    #free { background: #F8ECE8; border-color: #EBD8D2; }
+    #packs { background: #F8EBE7; border-color: #E9D6D0; }
+    #story { background: #F8F1DE; border-color: #E9DFC4; }
+    #about > .bento-grid-2 > .bento-card:nth-child(2) { background: #EDF3F9; border-color: #D7E3EF; }
+
+    #dictation > .pill,
+    #video > .pill,
+    #read22 > .pill,
+    #free > .pill,
+    #packs > .pill,
+    #story > .pill,
+    #tools > .pill {
+      background: rgba(255, 253, 249, 0.84);
+      color: #1C1917;
+      border: 1px solid rgba(28, 25, 23, 0.08);
+    }
+
+    #dictation .demo-static,
+    #dictation .fold-panel,
+    #video .video-steps,
+    #video .story-teaser,
+    #read22 .endorse-mini,
+    #read22 .fold-panel,
+    #free .pv-card,
+    #packs .fold-panel,
+    #packs .pack-det-body,
+    #story .lab-item,
+    #story .guide-chip,
+    #story .handbook-strip,
+    #tools .tool-tile,
+    #tools .buffer-row {
+      background: rgba(255, 253, 249, 0.86);
+      border-color: rgba(28, 25, 23, 0.09);
+    }
+
+    #packs .table-wrap {
+      background: var(--card);
+      border-color: rgba(28, 25, 23, 0.09);
+    }
+    #packs .compare-table caption {
+      background: rgba(246, 242, 233, 0.72);
+    }
+
+    #about > .fold-pair .fold-panel {
+      background: #FCFBF7;
+      border: 1px solid #E6DFD1;
+      box-shadow: var(--shadow);
+      border-radius: 16px;
+      padding: 4px 18px;
+    }
+    #about > .fold-pair .fold-panel[open] { padding-bottom: 16px; }
+
+    :root[data-theme="dark"] #dictation,
+    :root[data-theme="dark"] #about > .bento-grid-2 > .bento-card:nth-child(2) {
+      background: #20252A; border-color: rgba(196, 214, 232, 0.13);
+    }
+    :root[data-theme="dark"] #video,
+    :root[data-theme="dark"] #story {
+      background: #27241D; border-color: rgba(244, 230, 184, 0.13);
+    }
+    :root[data-theme="dark"] #read22 {
+      background: #2A251C; border-color: rgba(244, 230, 184, 0.15);
+    }
+    :root[data-theme="dark"] #free,
+    :root[data-theme="dark"] #packs {
+      background: #2A2220; border-color: rgba(242, 216, 210, 0.14);
+    }
+    :root[data-theme="dark"] #dictation > .pill,
+    :root[data-theme="dark"] #video > .pill,
+    :root[data-theme="dark"] #read22 > .pill,
+    :root[data-theme="dark"] #free > .pill,
+    :root[data-theme="dark"] #packs > .pill,
+    :root[data-theme="dark"] #story > .pill,
+    :root[data-theme="dark"] #tools > .pill {
+      background: rgba(26, 24, 21, 0.48);
+      color: #F5EFE6;
+      border-color: rgba(245, 239, 230, 0.14);
+    }
+    :root[data-theme="dark"] #dictation .demo-static,
+    :root[data-theme="dark"] #dictation .fold-panel,
+    :root[data-theme="dark"] #video .video-steps,
+    :root[data-theme="dark"] #video .story-teaser,
+    :root[data-theme="dark"] #read22 .endorse-mini,
+    :root[data-theme="dark"] #read22 .fold-panel,
+    :root[data-theme="dark"] #free .pv-card,
+    :root[data-theme="dark"] #packs .fold-panel,
+    :root[data-theme="dark"] #packs .pack-det-body,
+    :root[data-theme="dark"] #story .lab-item,
+    :root[data-theme="dark"] #story .guide-chip,
+    :root[data-theme="dark"] #story .handbook-strip,
+    :root[data-theme="dark"] #tools .tool-tile,
+    :root[data-theme="dark"] #tools .buffer-row {
+      background: rgba(26, 24, 21, 0.44);
+      border-color: rgba(245, 239, 230, 0.11);
+    }
+    :root[data-theme="dark"] #packs .compare-table caption {
+      background: rgba(26, 24, 21, 0.55);
+    }
+    :root[data-theme="dark"] #about > .fold-pair .fold-panel {
+      background: var(--card);
+      border-color: var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 961px) {
+      .bento-grid-2 > .bento-card { height: 100%; }
+      #lessons { margin-top: auto; }
+      #video .video-foot-row { margin-top: auto; padding-top: 4px; }
+      #read22 .endorse-grid { flex: 1; align-items: stretch; margin-block: 4px; gap: 12px; }
+      #read22 .endorse-mini { padding: 18px; justify-content: center; gap: 10px; }
+      #read22 .endorse-mini ul { line-height: 1.72; }
+      #read22 .endorse-mini li + li { margin-top: 10px; }
+      #read22 > .fold-panel.card-foot { margin-top: 0; }
+      #tools { flex: 1; display: flex; flex-direction: column; }
+      #tools .tools-grid { flex: 1; grid-auto-rows: 1fr; gap: 14px; margin-top: 4px; }
+      #tools .tool-tile { padding: 18px; gap: 8px; height: 100%; }
+      #tools .buffer-row { margin-top: 14px; padding: 13px 16px; }
+      #links.card-foot { margin-top: 14px; padding-top: 14px; }
+    }
+
     /* Responsive */
     @media (max-width: 960px) {
       .bento-grid-3 { grid-template-columns: 1fr; }
       .bento-grid-2, .fold-pair { grid-template-columns: 1fr; }
+      .bento-grid-2 > .bento-card { height: auto; }
+      .bento-grid-2 .card-foot, #lessons, #video .video-foot-row { margin-top: 0; }
     }
     @media (max-width: 760px) {
       .wrap { width: min(1120px, calc(100% - 28px)); }
@@ -1832,7 +1958,7 @@
 
           <p class="video-steps">1. 看一遍操作 → 2. 打开工具选一句听写 → 3. 遮住答案自己说一遍</p>
           <p class="story-teaser"><strong>A1 故事试读 · <span lang="es">La tapa azul</span>（蓝色杯盖）</strong>：<span lang="es">Antes de ir a trabajar, entro en una cafetería.</span>（上班前，我走进一家咖啡馆。）<a href="https://es.christmas52077.com/?tab=stories&amp;story=story-02" rel="noopener noreferrer" target="_blank">→ 读这篇故事（共 20 篇免费） ↗</a></p>
-          <div class="btn-row" style="margin-top: 2px;">
+          <div class="btn-row video-foot-row">
             <a class="btn btn-soft-mint" href="https://youtu.be/X1Vj5nz1Ffs" target="_blank" rel="noopener noreferrer">在 YouTube 打开演示 ↗</a>
             <a class="btn btn-soft-blue" href="https://es.christmas52077.com/" target="_blank" rel="noopener noreferrer">打开免费听打 ↗</a>
           </div>
