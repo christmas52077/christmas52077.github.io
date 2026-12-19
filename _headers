@@ -21,3 +21,6 @@
 
 /*.json
   Cache-Control: no-cache
+
+/downloads/*.csv
+  Cache-Control: no-cache
