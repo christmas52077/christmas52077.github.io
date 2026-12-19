@@ -375,7 +375,7 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
       .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
       .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
       .replace(/<[^>]+>/g, " ");
-    assert.equal(/\bCSV\b/i.test(visibleText), false, `Visible CSV term in ${rel}`);
+    assert.equal(/\bCSV\b/i.test(visibleText), rel === "index.html", `Unexpected CSV term rule in ${rel}`);
     assert.equal(/\bv\d+\.\d+(?:\.\d+)?\b/i.test(visibleText), false, `Visible version number in ${rel}`);
     assert.equal(/\b\d+\s*KB\b/i.test(visibleText), false, `Visible KB file size in ${rel}`);
   }
@@ -388,19 +388,19 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
   assert.ok(sitemap.includes("https://christmas52077.com/now/"), "sitemap.xml missing /now/");
   const indexHtml = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
   assert.ok(indexHtml.includes('id="path"'), "index.html missing #path 3-step ladder");
-  assert.ok(indexHtml.includes("新手怎么开始"), "index.html missing newcomer 3-step router");
+  assert.ok(indexHtml.includes('id="guides"'), "index.html missing #guides section");
   assert.ok(indexHtml.includes("TypeWords"), "index.html missing TypeWords attribution");
   assert.ok(indexHtml.includes('id="buy-afdian-btn"'), "index.html missing #buy-afdian-btn");
   assert.ok(indexHtml.includes("https://afdian.com/item/92d76816ed2c11f1afff52540025c377"), "index.html missing Afdian URL");
-  assert.ok(indexHtml.includes("国内购买 · 微信/支付宝 · ¥68–¥98 — 爱发电"), "index.html missing Afdian button label");
-  assert.ok(indexHtml.includes("海外购买 · 卡 / PayPal · US$9.90–$14.90 — Gumroad"), "index.html missing Gumroad button label");
+  assert.ok(indexHtml.includes("国内购买 · 爱发电（微信 / 支付宝 · ¥68–¥98）"), "index.html missing Afdian button label");
+  assert.ok(indexHtml.includes("海外购买 · Gumroad（US$9.90–$14.90）"), "index.html missing Gumroad button label");
   assert.ok(indexHtml.includes("拉美实战（含一线实景 120 条）"), "index.html missing updated LatAm pack wording");
   assert.ok(indexHtml.includes("https://www.youtube.com/@christmas52077"), "index.html missing YouTube URL");
   assert.ok(
     indexHtml.includes("<meta name='impact-site-verification' value='556230d1-45d2-4b00-a0df-faed659e20f2'>"),
     "index.html missing Impact site verification meta tag"
   );
-  assert.ok(indexHtml.includes("界面预览 / Screenshot"), "index.html missing screenshot badge");
+  assert.ok(indexHtml.includes("听打界面示例 · 这里只能查看"), "index.html missing static demo caption");
   assert.ok(indexHtml.includes('id="preview-lightbox"'), "index.html missing preview lightbox");
   assert.ok(indexHtml.includes('id="app-demo-launch-btn"'), "index.html missing demo launch button");
   assert.ok(indexHtml.includes('id="preview-lightbox-launch"'), "index.html missing lightbox launch button");
@@ -419,14 +419,21 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
     "index.html JSON-LD missing enriched WebSite schema"
   );
   assert.ok(
-    indexHtml.includes('href="https://youtu.be/X1VJ5nz1Ffs" rel="noopener noreferrer" target="_blank">视频演示 ↗</a>'),
-    "index.html missing YouTube demo video entry"
+    ldJson["@graph"].some((n) => n["@type"] === "SoftwareApplication" && n["@id"] === "https://es.christmas52077.com/#app"),
+    "index.html JSON-LD missing canonical SoftwareApplication @id"
   );
-  assert.ok(indexHtml.includes('data-pack="core"') && indexHtml.includes('data-pack="latam"') && indexHtml.includes('data-pack="bundle"'), "index.html missing interactive data-pack cards");
-  assert.ok(indexHtml.includes("查看详情与购买 →"), "index.html missing card CTA prompt");
-  assert.ok(indexHtml.includes('id="pack-modal"'), "index.html missing #pack-modal");
-  assert.ok(indexHtml.includes("买家导入与使用指南"), "index.html missing buyer import guide in modal data");
-  assert.ok(indexHtml.includes('id="pack-modal-afdian"') && indexHtml.includes('id="pack-modal-gumroad"'), "index.html missing dual modal buy buttons");
+  assert.ok(
+    indexHtml.includes('href="https://youtu.be/X1Vj5nz1Ffs" target="_blank" rel="noopener noreferrer">在 YouTube 打开演示 ↗</a>'),
+    "index.html missing corrected lowercase-j YouTube demo link"
+  );
+  const badYtId = ["X1VJ", "5nz1Ffs"].join("");
+  assert.equal(indexHtml.includes(badYtId), false, "Uppercase J YouTube ID leaked into index.html");
+  assert.ok(indexHtml.includes('id="pack-core"') && indexHtml.includes('id="pack-latam"') && indexHtml.includes('id="pack-bundle"'), "index.html missing #compare pack row anchors");
+  assert.ok(indexHtml.includes('id="read22"') && indexHtml.includes('id="lab"') && indexHtml.includes('id="video"') && indexHtml.includes('id="proof"'), "index.html missing redesigned sections");
+  assert.ok(indexHtml.includes('id="author"') && indexHtml.includes('id="privacy"') && indexHtml.includes('id="contact"') && indexHtml.includes('id="disclosure"'), "index.html missing legal sub-anchors");
+  assert.ok(indexHtml.includes("https://typefully.com/?via=christmas52077") && indexHtml.includes("https://immersivetranslate.com/zh-Hans/?via=christmas52077") && indexHtml.includes("https://www.italki.com/affshare?ref=af26039816") && indexHtml.includes("https://tolt.link/burro"), "index.html missing required affiliate links");
+  assert.ok(indexHtml.includes("买家导入与使用指南"), "index.html missing buyer import guide in pack details");
+  assert.equal(indexHtml.includes("assistant.js"), false, "Live index.html should not load cloud assistant.js");
   assert.ok(indexHtml.includes("https://christmas52077.gumroad.com/l/wvvxw?utm_source=christmas52077.com&utm_medium=pack_summary"), "index.html missing summary Gumroad UTM");
   assert.ok(indexHtml.includes("https://afdian.com/item/92d76816ed2c11f1afff52540025c377?utm_source=christmas52077.com&utm_medium=pack_summary"), "index.html missing summary Afdian UTM");
   assert.ok(indexHtml.includes("https://afdian.com/item/92d76816ed2c11f1afff52540025c377?utm_source=christmas52077.com&utm_medium=pack_modal"), "index.html missing modal Afdian UTM");
@@ -435,9 +442,9 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
   assert.ok(indexHtml.includes("海内外为同一份词包、内容完全相同，仅按支付方式选择渠道。"), "index.html missing same-content statement");
   assert.ok(indexHtml.includes("切勿重复付款"), "index.html missing anti-duplicate-payment notice");
   assert.ok(indexHtml.includes("（需登录 X 查看）"), "index.html missing X login hint");
-  assert.ok(indexHtml.includes("商务赞助 / 推广合作"), "index.html missing sponsorship label");
-  assert.ok(indexHtml.includes("订单邮件与 Gumroad 下载页自动交付"), "index.html missing Gumroad delivery detail");
-  assert.ok(indexHtml.includes("百度网盘永久链接与提取码"), "index.html missing Afdian permanent link + extract code");
+  assert.ok(indexHtml.includes("商务赞助与推广合作") && indexHtml.includes("商务赞助 / 推广合作"), "index.html missing sponsorship label");
+  assert.ok(indexHtml.includes("Gumroad 邮件和下载页") || indexHtml.includes("订单邮件与 Gumroad 下载页自动交付"), "index.html missing Gumroad delivery detail");
+  assert.ok(indexHtml.includes("百度网盘永久链接和提取码"), "index.html missing Afdian permanent link + extract code");
   assert.ok(indexHtml.includes("不支持因个人主观原因的无理由退换"), "index.html missing refined refund wording");
 
   const kbCode = fs.readFileSync(path.join(ROOT_DIR, "functions", "_kb.js"), "utf8");
@@ -450,6 +457,7 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
     ["functions/api/chat.js", chatCode],
   ]) {
     assert.equal(content.includes(oldRefundPhrase), false, `Outdated refund wording left in ${label}`);
+    assert.equal(content.includes(badYtId), false, `Uppercase J YouTube ID left in ${label}`);
   }
 
   const headersTxt = fs.readFileSync(path.join(ROOT_DIR, "_headers"), "utf8");
@@ -996,8 +1004,8 @@ test("regression: official softwareVersion, unified free-content copy, and zero 
   }
 
   // 3. Cross-FAQ & JSON-LD semantic consistency + zero fabricated reviews/sales
-  const productFaqBlock = indexHtml.match(/<div class="sub-block" id="product-faq">([\s\S]*?)<\/section>/)?.[1] || "";
-  const tailFaqBlock = indexHtml.match(/<div class="sub-block" id="faq">([\s\S]*?)<div class="legal-box"/)?.[1] || "";
+  const productFaqBlock = indexHtml.match(/<div class="sub-block" id="product-faq"[^>]*>([\s\S]*?)<\/section>/)?.[1] || "";
+  const tailFaqBlock = indexHtml.match(/<div class="res-block" id="faq">([\s\S]*?)<div class="legal-block"/)?.[1] || "";
   const faqPageNode = ld["@graph"].find((n) => n["@type"] === "FAQPage");
   assert.ok(productFaqBlock && tailFaqBlock && faqPageNode, "Missing FAQ blocks or FAQPage JSON-LD");
 
@@ -1021,21 +1029,19 @@ test("regression: official softwareVersion, unified free-content copy, and zero 
   }
 });
 
-test("regression: modal focus-trap, background isolation, scroll restore, and chat mutual exclusion wiring", () => {
+test("regression: modal focus-trap, background isolation, scroll restore, and static legacy assistant preservation", () => {
   const indexHtml = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
   const assistantJs = fs.readFileSync(path.join(ROOT_DIR, "assets", "assistant.js"), "utf8");
 
   for (const token of [
-    "window.__POJU_OVERLAY__",
     "e.shiftKey",
-    "child.inert = true",
+    "k.inert = true",
     'setAttribute("aria-hidden", "true")',
     "preventScroll: true",
-    "window.scrollTo(0, targetY)",
-    "registerChat",
-    "closeActiveModal",
+    "preview-lightbox",
+    "preview-lightbox-close",
   ]) {
-    assert.ok(indexHtml.includes(token), `index.html overlay controller missing: ${token}`);
+    assert.ok(indexHtml.includes(token), `index.html lightbox controller missing: ${token}`);
   }
 
   assert.ok(assistantJs.includes("closeActiveModal"), "assistant.js missing modal close hook");
