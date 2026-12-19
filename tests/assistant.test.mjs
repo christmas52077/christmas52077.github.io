@@ -1048,3 +1048,103 @@ test("regression: modal focus-trap, background isolation, scroll restore, and st
   assert.ok(assistantJs.includes("registerChat"), "assistant.js missing overlay registration");
   assert.ok(assistantJs.includes("restoreFocus === false"), "assistant.js missing non-stealing closeDrawer option");
 });
+
+test("regression: V2.5.2 pastel semantic palette, zero text-link, unified contact modal, deep links, and forbidden copy", () => {
+  const indexHtml = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
+
+  // 1. Hard invariants
+  assert.ok(
+    indexHtml.includes("<title>《破局西语》｜西语不用记废词，练熟这些就够用</title>"),
+    "index.html <title> changed unexpectedly"
+  );
+  assert.ok(
+    indexHtml.includes("<h1>西语不用记废词，<br>练熟这些就够用。</h1>"),
+    "index.html <h1> changed unexpectedly"
+  );
+  for (const [href, label] of [
+    ["https://typefully.com/?via=christmas52077", "Typefully"],
+    ["https://immersivetranslate.com/zh-Hans/?via=christmas52077", "沉浸式翻译"],
+    ["https://www.italki.com/affshare?ref=af26039816", "italki"],
+    ["https://tolt.link/burro", "ZeroSTUDY"],
+  ]) {
+    assert.ok(
+      indexHtml.includes(`href="${href}" rel="sponsored noopener"`),
+      `Missing sponsored affiliate link for ${label}`
+    );
+  }
+  assert.ok(indexHtml.includes('href="https://youtu.be/X1Vj5nz1Ffs"'), "Missing YouTube demo link");
+  assert.ok(indexHtml.includes("https://christmas52077.gumroad.com/l/wvvxw"), "Missing Gumroad pack link");
+  assert.ok(indexHtml.includes("https://afdian.com/item/92d76816ed2c11f1afff52540025c377"), "Missing Afdian pack link");
+
+  // 2. Zero forbidden "正统" wording anywhere in repo
+  const walkForbidden = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === ".git" || entry.name === "node_modules" || entry.name === ".wrangler") continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walkForbidden(full);
+      else if (/\.(html|js|mjs|css|md|json)$/i.test(entry.name)) {
+        const txt = fs.readFileSync(full, "utf8");
+        if (!full.endsWith("assistant.test.mjs")) {
+          assert.equal(txt.includes("正统"), false, `Forbidden wording found in ${full}`);
+        }
+      }
+    }
+  };
+  walkForbidden(ROOT_DIR);
+
+  // 3. Pastel semantic palette + dark-mode tokens
+  for (const token of [
+    "#DBEAFE", "#1E40AF",
+    "#FEF3C7", "#92400E",
+    "#FCE7F3", "#9D174D",
+    "#DCFCE7", "#166534",
+    "--btn-blue-bg", "--btn-amber-bg", "--btn-rose-bg", "--btn-mint-bg",
+    "--soft-blue-bg", "--soft-amber-bg", "--soft-rose-bg", "--soft-mint-bg",
+    "--nav-active-bg", "--nav-active-border",
+  ]) {
+    assert.ok(indexHtml.includes(token), `index.html missing V2.5.2 design token: ${token}`);
+  }
+
+  // 4. Zero bare text-link buttons & updated CTA copy
+  assert.equal(indexHtml.includes('class="text-link"'), false, "Found remaining bare class=\"text-link\"");
+  const experimentBtnCount = (indexHtml.match(/>我也要免费参加实验<\/button>/g) || []).length;
+  assert.equal(experimentBtnCount, 2, `Expected 2 '我也要免费参加实验' buttons, found ${experimentBtnCount}`);
+  assert.equal(indexHtml.includes("发邮件了解共读"), false, "Old '发邮件了解共读' copy still present");
+
+  // 5. Bare mailto: links eliminated outside JSON-LD and #contact-mailto-fallback
+  const withoutLd = indexHtml.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
+  const mailtoMatches = [...withoutLd.matchAll(/<a\b[^>]*href="mailto:[^"]*"[^>]*>/g)].map((m) => m[0]);
+  assert.equal(mailtoMatches.length, 1, `Expected only #contact-mailto-fallback mailto link, found: ${mailtoMatches.join(", ")}`);
+  assert.ok(mailtoMatches[0].includes('id="contact-mailto-fallback"'), "Only remaining mailto link must be #contact-mailto-fallback");
+
+  // 6. Unified contact modal & Web3Forms integration
+  for (const token of [
+    'id="contact-modal"',
+    'id="contact-modal-close"',
+    'id="contact-form"',
+    'id="contact-reply-input"',
+    'id="contact-note-input"',
+    'id="contact-submit-btn"',
+    'id="contact-form-status"',
+    'id="copy-email-btn"',
+    'id="copy-template-btn"',
+    'id="open-gmail-web-btn"',
+    'href="https://mail.google.com/mail/?view=cm&amp;to=hello@christmas52077.com"',
+    'id="contact-x-btn"',
+    'id="contact-mailto-fallback"',
+    "18359325-583f-4186-8bdb-eb6f71ed6b7f",
+    "payload.replyto = contact",
+  ]) {
+    assert.ok(indexHtml.includes(token), `index.html contact modal missing: ${token}`);
+  }
+
+  // 7. Deep links
+  assert.ok(
+    indexHtml.includes('href="https://es.christmas52077.com/?book=trial50&amp;item=6"'),
+    "Missing hero factura deep link ?book=trial50&item=6"
+  );
+  assert.ok(
+    indexHtml.includes('href="https://es.christmas52077.com/?book=trial50"'),
+    "Missing 50-item trial deep link ?book=trial50"
+  );
+});

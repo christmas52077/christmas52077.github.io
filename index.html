@@ -92,7 +92,7 @@
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Web",
         "inLanguage": "zh-Hans",
-        "softwareVersion": "2.5.1",
+        "softwareVersion": "2.5.2",
         "isAccessibleForFree": true,
         "description": "给中文学习者使用的免费西语听打和情景点读工具，免登录。首次联网完成缓存后，内置文本和已成功缓存的音频可离线使用。完整词包另购。",
         "offers": {
@@ -260,15 +260,24 @@
       --border-strong: rgba(28, 25, 23, 0.16);
       --header-bg: rgba(250, 248, 243, 0.92);
       --header-border: rgba(28, 25, 23, 0.06);
-      --shadow: 0 4px 20px rgba(28, 25, 23, 0.04);
-      --shadow-hover: 0 8px 28px rgba(28, 25, 23, 0.08);
+      --shadow: 0 4px 22px rgba(28, 25, 23, 0.045);
+      --shadow-hover: 0 10px 30px rgba(28, 25, 23, 0.09);
       --radius: 18px;
       --radius-sm: 12px;
       --radius-pill: 999px;
-      --pill-blue-bg: #E0F2FE; --pill-blue-fg: #0369A1;
+      --pill-blue-bg: #DBEAFE; --pill-blue-fg: #1E40AF;
       --pill-yellow-bg: #FEF3C7; --pill-yellow-fg: #92400E;
       --pill-pink-bg: #FCE7F3; --pill-pink-fg: #9D174D;
       --pill-green-bg: #DCFCE7; --pill-green-fg: #166534;
+      --btn-blue-bg: #2553A0; --btn-blue-hover: #1D4282; --btn-blue-fg: #FFFFFF; --btn-blue-shadow: rgba(37, 83, 160, 0.22);
+      --btn-amber-bg: #A64D08; --btn-amber-hover: #8A3E05; --btn-amber-fg: #FFFDF7; --btn-amber-shadow: rgba(166, 77, 8, 0.22);
+      --btn-rose-bg: #9D2F5D; --btn-rose-hover: #82244B; --btn-rose-fg: #FFF7FA; --btn-rose-shadow: rgba(157, 47, 93, 0.22);
+      --btn-mint-bg: #1F6E4A; --btn-mint-hover: #18573A; --btn-mint-fg: #FFFFFF; --btn-mint-shadow: rgba(31, 110, 74, 0.22);
+      --soft-blue-bg: #EFF6FF; --soft-blue-hover: #DBEAFE; --soft-blue-fg: #1E40AF; --soft-blue-border: rgba(30, 64, 175, 0.24);
+      --soft-amber-bg: #FFFBEB; --soft-amber-hover: #FEF3C7; --soft-amber-fg: #92400E; --soft-amber-border: rgba(146, 64, 14, 0.26);
+      --soft-rose-bg: #FDF2F8; --soft-rose-hover: #FCE7F3; --soft-rose-fg: #9D174D; --soft-rose-border: rgba(157, 23, 77, 0.24);
+      --soft-mint-bg: #ECFDF5; --soft-mint-hover: #DCFCE7; --soft-mint-fg: #166534; --soft-mint-border: rgba(22, 101, 52, 0.24);
+      --nav-active-bg: #DCFCE7; --nav-active-fg: #166534; --nav-active-border: rgba(22, 101, 52, 0.22);
       --serif: Georgia, "Noto Serif SC", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
       --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
       --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -291,10 +300,19 @@
       --header-border: rgba(250, 248, 243, 0.08);
       --shadow: 0 4px 20px rgba(0, 0, 0, 0.26);
       --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.36);
-      --pill-blue-bg: rgba(56, 189, 248, 0.16); --pill-blue-fg: #7DD3FC;
-      --pill-yellow-bg: rgba(251, 191, 36, 0.16); --pill-yellow-fg: #FCD34D;
-      --pill-pink-bg: rgba(244, 114, 182, 0.16); --pill-pink-fg: #F9A8D4;
-      --pill-green-bg: rgba(74, 222, 128, 0.16); --pill-green-fg: #86EFAC;
+      --pill-blue-bg: rgba(96, 165, 250, 0.18); --pill-blue-fg: #BFDBFE;
+      --pill-yellow-bg: rgba(251, 191, 36, 0.18); --pill-yellow-fg: #FDE68A;
+      --pill-pink-bg: rgba(244, 114, 182, 0.18); --pill-pink-fg: #FBCFE8;
+      --pill-green-bg: rgba(74, 222, 128, 0.18); --pill-green-fg: #BBF7D0;
+      --btn-blue-bg: #8EC0FA; --btn-blue-hover: #A8D0FC; --btn-blue-fg: #0F1D36; --btn-blue-shadow: rgba(142, 192, 250, 0.22);
+      --btn-amber-bg: #F6C86E; --btn-amber-hover: #F9D58B; --btn-amber-fg: #261605; --btn-amber-shadow: rgba(246, 200, 110, 0.22);
+      --btn-rose-bg: #F2A3C7; --btn-rose-hover: #F7BAD6; --btn-rose-fg: #2E0D1C; --btn-rose-shadow: rgba(242, 163, 199, 0.22);
+      --btn-mint-bg: #86D9AD; --btn-mint-hover: #A1E4C0; --btn-mint-fg: #0E2218; --btn-mint-shadow: rgba(134, 217, 173, 0.22);
+      --soft-blue-bg: rgba(96, 165, 250, 0.14); --soft-blue-hover: rgba(96, 165, 250, 0.24); --soft-blue-fg: #BFDBFE; --soft-blue-border: rgba(147, 197, 253, 0.34);
+      --soft-amber-bg: rgba(251, 191, 36, 0.14); --soft-amber-hover: rgba(251, 191, 36, 0.24); --soft-amber-fg: #FDE68A; --soft-amber-border: rgba(252, 211, 77, 0.34);
+      --soft-rose-bg: rgba(244, 114, 182, 0.14); --soft-rose-hover: rgba(244, 114, 182, 0.24); --soft-rose-fg: #FBCFE8; --soft-rose-border: rgba(249, 168, 212, 0.34);
+      --soft-mint-bg: rgba(74, 222, 128, 0.14); --soft-mint-hover: rgba(74, 222, 128, 0.24); --soft-mint-fg: #BBF7D0; --soft-mint-border: rgba(134, 239, 172, 0.34);
+      --nav-active-bg: rgba(74, 222, 128, 0.18); --nav-active-fg: #BBF7D0; --nav-active-border: rgba(134, 239, 172, 0.34);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -402,14 +420,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      border: 1px solid transparent;
       border-radius: var(--radius-pill);
       white-space: nowrap;
-      transition: background-color 0.16s ease, color 0.16s ease;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
     .site-nav a:hover { color: var(--ink); background: var(--card-subtle); }
     .site-nav a[aria-current="location"] {
-      background: var(--accent);
-      color: var(--accent-ink);
+      background: var(--nav-active-bg);
+      color: var(--nav-active-fg);
+      border-color: var(--nav-active-border);
       font-weight: 600;
     }
 
@@ -484,23 +504,125 @@
       color: var(--accent);
       background: var(--accent-soft);
     }
-    .text-link {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding-block: 4px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-decoration: none;
+    .btn-theme-blue {
+      background: var(--btn-blue-bg);
+      color: var(--btn-blue-fg);
+      border-color: transparent;
     }
-    .text-link:hover { text-decoration: underline; }
+    .btn-theme-blue:hover {
+      background: var(--btn-blue-hover);
+      color: var(--btn-blue-fg);
+      box-shadow: 0 6px 16px var(--btn-blue-shadow);
+    }
+    .btn-theme-amber {
+      background: var(--btn-amber-bg);
+      color: var(--btn-amber-fg);
+      border-color: transparent;
+    }
+    .btn-theme-amber:hover {
+      background: var(--btn-amber-hover);
+      color: var(--btn-amber-fg);
+      box-shadow: 0 6px 16px var(--btn-amber-shadow);
+    }
+    .btn-theme-rose {
+      background: var(--btn-rose-bg);
+      color: var(--btn-rose-fg);
+      border-color: transparent;
+    }
+    .btn-theme-rose:hover {
+      background: var(--btn-rose-hover);
+      color: var(--btn-rose-fg);
+      box-shadow: 0 6px 16px var(--btn-rose-shadow);
+    }
+    .btn-theme-mint {
+      background: var(--btn-mint-bg);
+      color: var(--btn-mint-fg);
+      border-color: transparent;
+    }
+    .btn-theme-mint:hover {
+      background: var(--btn-mint-hover);
+      color: var(--btn-mint-fg);
+      box-shadow: 0 6px 16px var(--btn-mint-shadow);
+    }
+    .btn-soft-blue {
+      background: var(--soft-blue-bg);
+      color: var(--soft-blue-fg);
+      border-color: var(--soft-blue-border);
+    }
+    .btn-soft-blue:hover {
+      background: var(--soft-blue-hover);
+      color: var(--soft-blue-fg);
+      border-color: var(--soft-blue-border);
+    }
+    .btn-soft-amber {
+      background: var(--soft-amber-bg);
+      color: var(--soft-amber-fg);
+      border-color: var(--soft-amber-border);
+    }
+    .btn-soft-amber:hover {
+      background: var(--soft-amber-hover);
+      color: var(--soft-amber-fg);
+      border-color: var(--soft-amber-border);
+    }
+    .btn-soft-rose {
+      background: var(--soft-rose-bg);
+      color: var(--soft-rose-fg);
+      border-color: var(--soft-rose-border);
+    }
+    .btn-soft-rose:hover {
+      background: var(--soft-rose-hover);
+      color: var(--soft-rose-fg);
+      border-color: var(--soft-rose-border);
+    }
+    .btn-soft-mint {
+      background: var(--soft-mint-bg);
+      color: var(--soft-mint-fg);
+      border-color: var(--soft-mint-border);
+    }
+    .btn-soft-mint:hover {
+      background: var(--soft-mint-hover);
+      color: var(--soft-mint-fg);
+      border-color: var(--soft-mint-border);
+    }
+    .btn-soft-neutral {
+      background: var(--card-subtle);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-soft-neutral:hover {
+      background: var(--card);
+      color: var(--ink);
+      border-color: var(--accent);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .btn:hover:not(:disabled) { transform: translateY(-1px); }
+      .btn:active:not(:disabled) { transform: translateY(0); }
+    }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px 14px;
+      gap: 10px;
       margin-top: 14px;
     }
+    .inline-contact-link {
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+      text-decoration-thickness: 1px;
+      cursor: pointer;
+    }
+    .inline-contact-link:hover { color: var(--accent-hover); }
 
     /* Bento Surfaces & Tight Rhythm */
     .bento-sec { margin-top: clamp(28px, 3.6vw, 44px); }
@@ -699,9 +821,31 @@
       border-color: var(--accent);
     }
     .mini-audio-btn[aria-pressed="true"] {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
+      background: var(--btn-blue-bg);
+      border-color: transparent;
+      color: var(--btn-blue-fg);
+    }
+    .mini-practice-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--soft-blue-border);
+      background: var(--soft-blue-bg);
+      color: var(--soft-blue-fg);
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+    }
+    .mini-practice-btn:hover {
+      background: var(--soft-blue-hover);
+      border-color: var(--soft-blue-border);
+      color: var(--soft-blue-fg);
+      transform: translateY(-1px);
     }
     .mini-audio-status {
       font-size: 0.74rem;
@@ -1104,7 +1248,8 @@
       gap: 8px;
       margin-top: 4px;
     }
-    .links-pills a {
+    .links-pills a,
+    .links-pills .link-pill-btn {
       display: inline-flex;
       align-items: center;
       min-height: 44px;
@@ -1114,11 +1259,26 @@
       background: var(--card);
       color: var(--ink);
       text-decoration: none;
+      font: inherit;
       font-size: 0.82rem;
       font-weight: 500;
       overflow-wrap: anywhere;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
     }
-    .links-pills a:hover { border-color: var(--accent); color: var(--accent); }
+    .links-pills a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .links-pills .link-pill-btn {
+      background: var(--soft-amber-bg);
+      color: var(--soft-amber-fg);
+      border-color: var(--soft-amber-border);
+      font-weight: 600;
+    }
+    .links-pills .link-pill-btn:hover {
+      background: var(--soft-amber-hover);
+      color: var(--soft-amber-fg);
+      border-color: var(--soft-amber-border);
+      transform: translateY(-1px);
+    }
 
     /* Compact folded FAQ & Legal row */
     .fold-pair {
@@ -1188,6 +1348,156 @@
     .modal-body { margin-top: 16px; }
     .modal-body .demo-static { margin-bottom: 16px; }
 
+    /* Unified Contact & Free Experiment Modal */
+    .contact-lead {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .contact-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .contact-section-card {
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .contact-section-card.is-primary {
+      background: color-mix(in srgb, var(--soft-amber-bg) 72%, var(--card));
+      border-color: var(--soft-amber-border);
+    }
+    :root[data-theme="dark"] .contact-section-card.is-primary {
+      background: rgba(251, 191, 36, 0.08);
+      border-color: var(--soft-amber-border);
+    }
+    .contact-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+    }
+    .contact-section-head h4 {
+      font-family: var(--serif);
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .contact-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .contact-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .contact-req {
+      color: var(--pill-pink-fg);
+      font-weight: 700;
+    }
+    .contact-opt {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.78rem;
+    }
+    .contact-input,
+    .contact-textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      padding: 10px 12px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .contact-input { min-height: 44px; }
+    .contact-textarea { min-height: 82px; resize: vertical; }
+    .contact-input:focus,
+    .contact-textarea:focus {
+      outline: none;
+      border-color: var(--btn-amber-bg);
+      box-shadow: 0 0 0 3px var(--soft-amber-border);
+    }
+    .contact-status {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+    }
+    .contact-status.is-ok {
+      background: var(--pill-green-bg);
+      color: var(--pill-green-fg);
+      border-color: var(--soft-mint-border);
+    }
+    .contact-status.is-err {
+      background: var(--pill-pink-bg);
+      color: var(--pill-pink-fg);
+      border-color: var(--soft-rose-border);
+    }
+    .contact-email-row,
+    .contact-x-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+    .contact-email-code {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      overflow-wrap: anywhere;
+    }
+    .contact-x-handle {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .contact-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .contact-mailto-fallback {
+      margin: 14px 0 0;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .contact-mailto-fallback a {
+      color: var(--muted);
+      text-decoration: underline;
+    }
+    .contact-mailto-fallback a:hover { color: var(--ink); }
+
     /* Responsive */
     @media (max-width: 960px) {
       .bento-grid-3 { grid-template-columns: 1fr; }
@@ -1234,7 +1544,11 @@
       .compare-price { white-space: normal; }
       .pack-det-body { min-width: 0; }
       .pack-det > summary { white-space: normal; }
-      .links-pills a { max-width: 100%; }
+      .links-pills a, .links-pills .link-pill-btn { max-width: 100%; }
+      .modal-panel { padding: 18px; }
+      .btn-row { gap: 8px; }
+      .btn { padding: 9px 15px; font-size: 0.87rem; }
+      .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
     }
   </style>
 </head>
@@ -1297,9 +1611,9 @@
             <h2>免费西语听打 &amp; 点读</h2>
             <p class="card-desc">跟打、听写、默写、10 课原创情景点读与 20 篇 A1–A2 每日故事，打开浏览器就能练。</p>
             <div class="btn-row hero-btn-row">
-              <a class="btn btn-solid" href="https://es.christmas52077.com/" rel="noopener noreferrer" target="_blank">打开免费听打 ↗</a>
-              <a class="text-link" href="https://es.christmas52077.com/?tab=reading" rel="noopener noreferrer" target="_blank">情景点读 ↗</a>
-              <a class="text-link" href="https://es.christmas52077.com/?tab=stories" rel="noopener noreferrer" target="_blank">20 篇故事 ↗</a>
+              <a class="btn btn-theme-blue" href="https://es.christmas52077.com/" rel="noopener noreferrer" target="_blank">打开免费听打 ↗</a>
+              <a class="btn btn-soft-blue" href="https://es.christmas52077.com/?tab=reading" rel="noopener noreferrer" target="_blank">情景点读 ↗</a>
+              <a class="btn btn-soft-mint" href="https://es.christmas52077.com/?tab=stories" rel="noopener noreferrer" target="_blank">20 篇故事 ↗</a>
             </div>
             <div class="hero-mini-box" id="hero-card" aria-label="首屏西语例句试看">
               <div class="factura-top">
@@ -1309,6 +1623,7 @@
               <p class="factura-es" lang="es">¿Me puede enviar la factura por correo?</p>
               <div class="factura-audio-row">
                 <button class="mini-audio-btn" id="hero-audio-btn" type="button" data-audio-url="https://es.christmas52077.com/audio/es-ES-ElviraNeural/421451e345f9.mp3" data-fallback-text="¿Me puede enviar la factura por correo?" aria-pressed="false" aria-label="播放标准西班牙语例句发音" hidden>▶ 听标准西语发音</button>
+                <a class="mini-practice-btn" id="hero-factura-practice-btn" href="https://es.christmas52077.com/?book=trial50&amp;item=6" rel="noopener noreferrer" target="_blank">去工具里练这句 ↗</a>
                 <span class="mini-audio-status" id="hero-audio-status" aria-live="polite"></span>
               </div>
               <details>
@@ -1331,8 +1646,8 @@
             <h2>22 遍西语滚雪球共读</h2>
             <p class="card-desc">8 个人一起听西班牙本土标准原声，关掉麦克风各自出声跟读，从 0.6x 练到 1.0x。</p>
             <div class="btn-row hero-btn-row">
-              <a class="btn btn-outline" href="#read22">查看共读规则 ↓</a>
-              <a class="text-link" href="mailto:hello@christmas52077.com?subject=%E4%BA%86%E8%A7%A3%2022%20%E9%81%8D%E8%A5%BF%E8%AF%AD%E5%85%B1%E8%AF%BB">发邮件了解共读</a>
+              <button class="btn btn-theme-amber" type="button" data-open-contact="read22">我也要免费参加实验</button>
+              <a class="btn btn-soft-amber" href="#read22">查看共读规则 ↓</a>
             </div>
             <div class="hero-mini-box">
               <div class="factura-top">
@@ -1352,8 +1667,8 @@
             <h2>完整西语词包 &amp; 试读</h2>
             <p class="card-desc">先免留邮箱试读并下载 50 条西语词卡；想系统补词或守店实战，再比较三套完整词包。</p>
             <div class="btn-row hero-btn-row">
-              <a class="btn btn-outline" href="#compare">比较完整词包 ↓</a>
-              <a class="text-link" href="#free">试读 50 条西语 →</a>
+              <a class="btn btn-theme-rose" href="#compare">比较完整词包 ↓</a>
+              <a class="btn btn-soft-rose" href="#free">试读 50 条西语 →</a>
             </div>
             <div class="hero-mini-box">
               <div class="factura-top">
@@ -1397,9 +1712,9 @@
               </div>
             </div>
             <div class="btn-row">
-              <button class="btn btn-outline" id="app-demo-zoom-btn" type="button" hidden>放大示例</button>
-              <a class="btn btn-solid" id="app-demo-launch-btn" href="https://es.christmas52077.com/" rel="noopener noreferrer" target="_blank">去工具里练习 ↗</a>
-              <a class="text-link" href="https://es.christmas52077.com/?tab=reading" rel="noopener noreferrer" target="_blank">直达情景点读 ↗</a>
+              <a class="btn btn-theme-blue" id="app-demo-launch-btn" href="https://es.christmas52077.com/" rel="noopener noreferrer" target="_blank">去工具里练习 ↗</a>
+              <a class="btn btn-soft-blue" href="https://es.christmas52077.com/?tab=reading" rel="noopener noreferrer" target="_blank">直达情景点读 ↗</a>
+              <button class="btn btn-soft-neutral" id="app-demo-zoom-btn" type="button" hidden>放大示例</button>
             </div>
           </figure>
 
@@ -1411,7 +1726,7 @@
                 <p lang="es">Hola, Elena. Mucho gusto, yo soy Mateo.</p>
                 <p>你好，埃莱娜。很高兴认识你，我是马特奥。</p>
               </blockquote>
-              <a class="text-link" href="https://es.christmas52077.com/?tab=reading" rel="noopener noreferrer" target="_blank">直达「情景点读」开始练习 ↗</a>
+              <a class="btn btn-soft-blue btn-sm" style="margin-top: 8px;" href="https://es.christmas52077.com/?tab=reading" rel="noopener noreferrer" target="_blank">直达「情景点读」开始练习 ↗</a>
             </div>
           </details>
 
@@ -1422,8 +1737,8 @@
               <p>听打清单里有 408 个文本条目，每条配 6 种 AI 合成音色，共 2,448 条 MP3。同一句话可以换个音色再听。10 课原创情景点读的音频另计。</p>
               <p>出门前，先联网打开工具，等页面显示「缓存就绪」，再播放想练的内容。没缓存的音频通常需要联网，设备有西语语音时可以尝试系统朗读。学习进度保存在当前浏览器，换设备或清理数据前请先导出 JSON 备份。</p>
               <div class="btn-row" style="margin-top: 8px;">
-                <a class="text-link" href="https://es.christmas52077.com/" rel="noopener noreferrer" target="_blank">开始听打 ↗</a>
-                <a class="text-link" href="#video">看操作演示 →</a>
+                <a class="btn btn-soft-blue btn-sm" href="https://es.christmas52077.com/" rel="noopener noreferrer" target="_blank">开始听打 ↗</a>
+                <a class="btn btn-soft-mint btn-sm" href="#video">看操作演示 →</a>
               </div>
             </div>
           </details>
@@ -1450,8 +1765,8 @@
           <p class="video-steps">1. 看一遍操作 → 2. 打开工具选一句听写 → 3. 遮住答案自己说一遍</p>
           <p class="story-teaser"><strong>A1 故事试读 · <span lang="es">La tapa azul</span>（蓝色杯盖）</strong>：<span lang="es">Antes de ir a trabajar, entro en una cafetería.</span>（上班前，我走进一家咖啡馆。）<a href="https://es.christmas52077.com/?tab=stories&amp;story=story-02" rel="noopener noreferrer" target="_blank">→ 读这篇故事（共 20 篇免费） ↗</a></p>
           <div class="btn-row" style="margin-top: 2px;">
-            <a class="btn btn-outline" href="https://youtu.be/X1Vj5nz1Ffs" target="_blank" rel="noopener noreferrer">在 YouTube 打开演示 ↗</a>
-            <a class="text-link" href="https://es.christmas52077.com/" target="_blank" rel="noopener noreferrer">打开免费听打 ↗</a>
+            <a class="btn btn-soft-mint" href="https://youtu.be/X1Vj5nz1Ffs" target="_blank" rel="noopener noreferrer">在 YouTube 打开演示 ↗</a>
+            <a class="btn btn-soft-blue" href="https://es.christmas52077.com/" target="_blank" rel="noopener noreferrer">打开免费听打 ↗</a>
           </div>
           <p class="note">如果播放器没有显示或无法播放，请在 YouTube 打开演示。你也可以直接试试听打工具。</p>
         </article>
@@ -1487,8 +1802,8 @@
             </div>
           </div>
           <div class="btn-row">
-            <a class="btn btn-solid" href="mailto:hello@christmas52077.com?subject=%E4%BA%86%E8%A7%A3%2022%20%E9%81%8D%E8%A5%BF%E8%AF%AD%E5%85%B1%E8%AF%BB">发邮件了解共读</a>
-            <a class="text-link" href="#lessons">先自己练一句 →</a>
+            <button class="btn btn-theme-amber" type="button" data-open-contact="read22">我也要免费参加实验</button>
+            <a class="btn btn-soft-blue" href="#lessons">先自己练一句 →</a>
           </div>
           <details class="fold-panel card-foot">
             <summary>展开查看 22 遍共读完整细则与减压练法</summary>
@@ -1511,7 +1826,7 @@
               </ol>
               <p>比如，听到「<span lang="es">¿Cómo estás hoy?</span>」，先跟着说。再停掉音频，想象朋友就站在面前。只看“你今天怎么样？”，你还说得出来吗？</p>
               <p>想一起读，可以发邮件告诉我你所在的时区、方便共读的时段，以及你最想练的一句话。也欢迎你先一个人试试，再决定要不要联系。</p>
-              <p>这会打开你的邮件应用。没有自动打开？可以直接写信到 <a href="mailto:hello@christmas52077.com">hello@christmas52077.com</a>。发信是咨询，具体安排以双方确认为准。</p>
+              <p>想一起读，可以点上方「我也要免费参加实验」站内直接留言，告诉 Chris 你的西语基础和方便跟读的时间；也可以写信到 <button class="inline-contact-link" type="button" data-open-contact="read22">hello@christmas52077.com</button>（点击打开联系弹窗）。具体安排以双方确认为准。</p>
               <p><strong>共读版 · 每课 10＋5＋5＋2 遍</strong>：共读版的 10-5-5-2 按每课跟读遍数计算。站内日常听打指南按学习任务分配时间，两种练法可以分开用。 <a href="learn/spanish-10-5-5-2-dictation-guide/">阅读日常听打指南 →</a></p>
               <p><strong>音源说明</strong>：0.6x → 0.8x → 1.0x 是共读原声的跟读节奏。网页「情景点读」使用 AI 合成音，当前可选 0.75x、1.0x、1.25x。</p>
             </div>
@@ -1524,8 +1839,8 @@
           <p class="card-desc" id="preview">这份试读包有 50 条西语。先看一句，想想它在什么场景下会用到，再展开中文。整份可以直接下载，不用留邮箱。</p>
           <div id="trial-pack-card">
             <div class="btn-row" style="margin-top: 2px;">
-              <a class="btn btn-solid" id="trial-pack-btn" href="downloads/free-trial-50-mexico-spanish-v1.0.csv" download="免费试读体验包（50 条精选）_V1.0.csv" type="text/csv">下载 50 条免费试读词包（CSV） ↓</a>
-              <a class="btn btn-outline" id="trial-pack-online-btn" href="https://es.christmas52077.com/?book=trial50" rel="noopener noreferrer" target="_blank">免下载直接练这 50 条 ↗</a>
+              <a class="btn btn-theme-mint" id="trial-pack-btn" href="downloads/free-trial-50-mexico-spanish-v1.0.csv" download="免费试读体验包（50 条精选）_V1.0.csv" type="text/csv">下载 50 条免费试读词包（CSV） ↓</a>
+              <a class="btn btn-soft-blue" id="trial-pack-online-btn" href="https://es.christmas52077.com/?book=trial50" rel="noopener noreferrer" target="_blank">免下载直接练这 50 条 ↗</a>
             </div>
             <p class="note" style="margin-top: 8px;">精选核心词 30 条、经商与生活实战 12 条、一线实景 8 条。打开听打工具，点「词库」，选择「导入词包」，再选刚才下载的文件。</p>
           </div>
@@ -1592,7 +1907,7 @@
             </li>
           </ol>
           <div class="pv-more-wrap" id="pv-more-wrap" hidden>
-            <button class="btn btn-outline" id="pv-more-btn" type="button" aria-expanded="false" aria-controls="pv-list">再看其余 3 题</button>
+            <button class="btn btn-soft-mint" id="pv-more-btn" type="button" aria-expanded="false" aria-controls="pv-list">再看其余 3 题</button>
           </div>
         </article>
       </section>
@@ -1687,8 +2002,8 @@
         </div>
 
         <div class="btn-row" style="margin-top: 6px;">
-          <a class="btn btn-solid" id="buy-afdian-btn" href="https://afdian.com/item/92d76816ed2c11f1afff52540025c377?utm_source=christmas52077.com&utm_medium=pack_summary" rel="noopener noreferrer" target="_blank">国内购买 · 爱发电（微信 / 支付宝 · ¥68–¥98） ↗</a>
-          <a class="btn btn-outline" id="buy-gumroad-btn" href="https://christmas52077.gumroad.com/l/wvvxw?utm_source=christmas52077.com&utm_medium=pack_summary" rel="noopener noreferrer" target="_blank">海外购买 · Gumroad（US$9.90–$14.90） ↗</a>
+          <a class="btn btn-theme-rose" id="buy-afdian-btn" href="https://afdian.com/item/92d76816ed2c11f1afff52540025c377?utm_source=christmas52077.com&utm_medium=pack_summary" rel="noopener noreferrer" target="_blank">国内购买 · 爱发电（微信 / 支付宝 · ¥68–¥98） ↗</a>
+          <a class="btn btn-soft-rose" id="buy-gumroad-btn" href="https://christmas52077.gumroad.com/l/wvvxw?utm_source=christmas52077.com&utm_medium=pack_summary" rel="noopener noreferrer" target="_blank">海外购买 · Gumroad（US$9.90–$14.90） ↗</a>
           <span class="note">各版本共用对应平台的商品页，请在结账前核对版本、币种和实际金额。词包不含真人录音。</span>
         </div>
 
@@ -1698,7 +2013,7 @@
             <div class="fold-body">
               <p><strong>海外交付</strong>：海外订单请查看 Gumroad 邮件和下载页（结算页按所在地区自动换算当地币种与最终金额，以付款页为准；如首次打开较慢请刷新）。</p>
               <p><strong>国内交付</strong>：国内订单请查看爱发电自动回复中的百度网盘永久链接和提取码（支持微信支付 / 支付宝，首次打开需快捷登录/验证，国内免翻墙直连）。</p>
-              <p><strong>退换与防重</strong>：数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，请凭订单号发邮件至 <a href="mailto:hello@christmas52077.com">hello@christmas52077.com</a> 或在 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X 联系 @christmas52077</a> 免费补发或按平台规则处理（具体以 Gumroad / 爱发电各自政策为准）。遇到扣款异常，先查订单，切勿重复付款。</p>
+              <p><strong>退换与防重</strong>：数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，请凭订单号发邮件至 <button class="inline-contact-link" type="button" data-open-contact="support">hello@christmas52077.com</button> 或在 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X 联系 @christmas52077</a> 免费补发或按平台规则处理（具体以 Gumroad / 爱发电各自政策为准）。遇到扣款异常，先查订单，切勿重复付款。</p>
             </div>
           </details>
 
@@ -1712,7 +2027,7 @@
                 </article>
                 <article class="faq-item">
                   <h4>买完没有收到文件怎么办？</h4>
-                  <p>先查订单、邮件和平台消息，暂时不要重复付款。还没找到，请把订单号和问题描述发到 <a href="mailto:hello@christmas52077.com">hello@christmas52077.com</a>。不要发送密码或完整支付信息。数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，也可在 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X 联系 @christmas52077</a> 凭订单号免费补发或按 Gumroad / 爱发电各自政策处理。</p>
+                  <p>先查订单、邮件和平台消息，暂时不要重复付款。还没找到，请把订单号和问题描述发到 <button class="inline-contact-link" type="button" data-open-contact="support">hello@christmas52077.com</button>。不要发送密码或完整支付信息。数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，也可在 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X 联系 @christmas52077</a> 凭订单号免费补发或按 Gumroad / 爱发电各自政策处理。</p>
                 </article>
                 <article class="faq-item">
                   <h4>三个词包版本有什么区别？有没有真人录音？</h4>
@@ -1774,7 +2089,7 @@
 
             <div class="handbook-strip card-foot" id="free-handbook">
               <p><strong>免费精力自检清单</strong>：《35+ 精力稳态与家庭零内耗自检手册》可打印，Gumroad 填 0 免费领取（不能替代医疗或营养建议）。</p>
-              <a class="btn btn-outline" id="free-handbook-btn" href="https://christmas52077.gumroad.com/l/lfxncu" rel="noopener noreferrer" target="_blank">去 Gumroad 领取精力手册 ↗</a>
+              <a class="btn btn-soft-amber" id="free-handbook-btn" href="https://christmas52077.gumroad.com/l/lfxncu" rel="noopener noreferrer" target="_blank">去 Gumroad 领取精力手册 ↗</a>
             </div>
           </article>
 
@@ -1834,7 +2149,7 @@
                 <a href="https://www.youtube.com/@christmas52077" rel="noopener noreferrer" target="_blank">YouTube 演示 ↗</a>
                 <a href="https://bsky.app/profile/christmas52077.bsky.social" rel="noopener noreferrer" target="_blank">Bluesky 更新 ↗</a>
                 <a href="https://transformer.gg/c/christmas52077" rel="noopener noreferrer" target="_blank">商务赞助与推广合作 ↗</a>
-                <a href="mailto:hello@christmas52077.com">hello@christmas52077.com</a>
+                <button class="link-pill-btn" type="button" data-open-contact="support">联系我 / 售后支持</button>
               </div>
             </div>
           </article>
@@ -1856,7 +2171,7 @@
                 </article>
                 <article class="faq-item">
                   <h4>手机断网以后还能用吗？</h4>
-                  <p>先联网等缓存完成。页面和内置文本可离线使用。成功缓存的 MP3 可以重听。没播过的音频需要联网获取，设备支持时可以尝试系统语音。听打工具优先播放内置 AI 合成语音，无预录音频或断网未缓存时自动回退浏览器或系统语音。已缓存内容可离线使用，联系售后可发邮件至 <a href="mailto:hello@christmas52077.com">hello@christmas52077.com</a> 或在 X 联系 @christmas52077。</p>
+                  <p>先联网等缓存完成。页面和内置文本可离线使用。成功缓存的 MP3 可以重听。没播过的音频需要联网获取，设备支持时可以尝试系统语音。听打工具优先播放内置 AI 合成语音，无预录音频或断网未缓存时自动回退浏览器或系统语音。已缓存内容可离线使用，联系售后可发邮件至 <button class="inline-contact-link" type="button" data-open-contact="support">hello@christmas52077.com</button> 或在 X 联系 @christmas52077。</p>
                 </article>
                 <article class="faq-item">
                   <h4>共读原声和网页点读一样吗？</h4>
@@ -1880,11 +2195,11 @@
                 </section>
                 <section id="privacy">
                   <h4>隐私与本机数据</h4>
-                  <p>主站会在当前浏览器记住你选的明暗模式。听打进度、错词和导入的词书保存在工具站所在的浏览器里。加载视频后，你的浏览器会连接 YouTube。打开外部链接后，适用相应平台的隐私规则。基础访问日志按托管平台政策处理。如果你在听打工具内主动提交反馈，问题说明和页面显示的练习上下文会经 Web3Forms 发送。你也可以只复制内容，暂不提交。本页提供常见问题和邮件联系方式，不会将问题发送到云端助手。本站不公开私人邮箱、电话和住址。</p>
+                  <p>主站会在当前浏览器记住你选的明暗模式。听打进度、错词和导入的词书保存在工具站所在的浏览器里。加载视频后，你的浏览器会连接 YouTube。打开外部链接后，适用相应平台的隐私规则。基础访问日志按托管平台政策处理。如果你主动在本页联系弹窗或听打工具内提交表单/反馈，你填写的联系方式、留言说明及必要上下文会经第三方表单服务 Web3Forms 发送给 Chris，仅用于回复共读邀请或售后支持；你也可以只复制邮箱主动发信，或通过 X 私信联系。本站不公开私人邮箱、电话和住址。</p>
                 </section>
                 <section id="contact">
                   <h4>联系与售后</h4>
-                  <p>共读咨询、使用问题和订单售后可以写信到 <a href="mailto:hello@christmas52077.com">hello@christmas52077.com</a>（或在 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X 联系 @christmas52077</a>）。订单问题请附订单号。退款与补发：海外价格以 Gumroad 结算页为准，国内价格以爱发电结算页为准；数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，凭订单号免费补发或按平台规则处理（具体以 Gumroad / 爱发电各自政策为准），切勿重复付款。</p>
+                  <p>共读咨询、使用问题和订单售后可以写信到 <button class="inline-contact-link" type="button" data-open-contact="support">hello@christmas52077.com</button>（或在 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X 联系 @christmas52077</a>）。订单问题请附订单号。退款与补发：海外价格以 Gumroad 结算页为准，国内价格以爱发电结算页为准；数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，凭订单号免费补发或按平台规则处理（具体以 Gumroad / 爱发电各自政策为准），切勿重复付款。</p>
                 </section>
                 <section id="disclosure">
                   <h4>推广披露</h4>
@@ -1912,7 +2227,7 @@
         <li><a href="learn/">指南目录</a></li>
         <li><a href="#tools">常用工具</a></li>
         <li><a href="#faq">常见问题</a></li>
-        <li><a href="#contact">联系 Chris</a></li>
+        <li><a href="#contact">联系我 / 售后支持</a></li>
         <li><a href="#privacy">隐私</a></li>
         <li><a href="#disclosure">推广披露</a></li>
         <li><a href="https://transformer.gg/c/christmas52077" rel="noopener noreferrer" target="_blank">商务赞助 / 推广合作</a></li>
@@ -1950,9 +2265,77 @@
           </div>
         </div>
         <div class="btn-row">
-          <a class="btn btn-solid" id="preview-lightbox-launch" href="https://es.christmas52077.com/" rel="noopener noreferrer" target="_blank">去工具里练习 ↗</a>
-          <a class="btn btn-outline" href="https://youtu.be/X1Vj5nz1Ffs" rel="noopener noreferrer" target="_blank">在 YouTube 打开演示 ↗</a>
+          <a class="btn btn-theme-blue" id="preview-lightbox-launch" href="https://es.christmas52077.com/" rel="noopener noreferrer" target="_blank">去工具里练习 ↗</a>
+          <a class="btn btn-soft-mint" href="https://youtu.be/X1Vj5nz1Ffs" rel="noopener noreferrer" target="_blank">在 YouTube 打开演示 ↗</a>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unified Contact / Free 22-Pass Co-Reading Modal -->
+  <div class="modal-backdrop" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span class="pill pill-yellow" style="margin-bottom: 6px;">免费参加 · 关麦跟读 · 零社恐</span>
+          <h3 id="contact-modal-title">免费参加 22 遍共读 / 联系 Chris</h3>
+        </div>
+        <button class="modal-close" id="contact-modal-close" type="button" aria-label="关闭联系弹窗">关闭</button>
+      </div>
+      <div class="modal-body">
+        <p class="contact-lead">免费参加 22 遍西语滚雪球共读（关麦跟读、零社恐），留下联系方式后由 Chris 联系你拉群 / 发指引；如有词包售后或使用问题，也可以直接留言。</p>
+
+        <div class="contact-stack">
+          <section class="contact-section-card is-primary" aria-labelledby="contact-way-1">
+            <div class="contact-section-head">
+              <h4 id="contact-way-1">方式 1 · 站内直接报名 / 留言</h4>
+              <span class="pill pill-yellow">最推荐 · 免装邮箱软件</span>
+            </div>
+            <form class="contact-form" id="contact-form" novalidate>
+              <input id="contact-botcheck" name="botcheck" type="text" value="" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+              <div class="contact-field">
+                <label class="contact-label" for="contact-reply-input">你的邮箱或微信号 <span class="contact-req">（必填，用来给你发共读邀请）</span></label>
+                <input class="contact-input" id="contact-reply-input" name="contact" type="text" placeholder="例如：name@example.com 或微信号" autocomplete="email" required>
+              </div>
+              <div class="contact-field">
+                <label class="contact-label" for="contact-note-input">你的西语基础 + 每天大概方便跟读的时间 <span class="contact-opt">（选填）</span></label>
+                <textarea class="contact-textarea" id="contact-note-input" name="note" rows="3" placeholder="例如：零基础 / 看得懂难开口，每天晚上 8 点左右（或写下售后订单号与问题）"></textarea>
+              </div>
+              <div class="contact-actions-row">
+                <button class="btn btn-theme-amber" id="contact-submit-btn" type="submit">提交报名 / 发送留言</button>
+              </div>
+              <p class="contact-status" id="contact-form-status" role="status" aria-live="polite" hidden></p>
+            </form>
+          </section>
+
+          <section class="contact-section-card" aria-labelledby="contact-way-2">
+            <div class="contact-section-head">
+              <h4 id="contact-way-2">方式 2 · 主动发邮件</h4>
+              <span class="pill pill-blue">海内外通用</span>
+            </div>
+            <div class="contact-email-row">
+              <span class="contact-email-code" id="contact-email-text">hello@christmas52077.com</span>
+              <button class="btn btn-soft-blue btn-sm" id="copy-email-btn" type="button">一键复制邮箱</button>
+            </div>
+            <div class="contact-actions-row">
+              <button class="btn btn-soft-amber btn-sm" id="copy-template-btn" type="button">一键复制报名模板</button>
+              <a class="btn btn-soft-mint btn-sm" id="open-gmail-web-btn" href="https://mail.google.com/mail/?view=cm&amp;to=hello@christmas52077.com" target="_blank" rel="noopener noreferrer">网页版 Gmail 直达 ↗</a>
+            </div>
+          </section>
+
+          <section class="contact-section-card" aria-labelledby="contact-way-3">
+            <div class="contact-section-head">
+              <h4 id="contact-way-3">方式 3 · X (Twitter) 私信</h4>
+              <span class="pill pill-pink">适合海外用户</span>
+            </div>
+            <div class="contact-x-row">
+              <span class="contact-x-handle">@christmas52077</span>
+              <a class="btn btn-soft-rose btn-sm" id="contact-x-btn" href="https://x.com/christmas52077" target="_blank" rel="noopener noreferrer">前往 X 私信联系 ↗</a>
+            </div>
+          </section>
+        </div>
+
+        <p class="contact-mailto-fallback">如本机已配置邮件客户端，也可 <a id="contact-mailto-fallback" href="mailto:hello@christmas52077.com">唤起本机邮件应用</a></p>
       </div>
     </div>
   </div>
@@ -2318,6 +2701,289 @@
       });
 
       btn.hidden = false;
+    })();
+  </script>
+
+  <!-- Unified Contact & Free Experiment Modal controller (Web3Forms + Copy + Gmail Web + X) -->
+  <script>
+    (function () {
+      var modal = document.getElementById("contact-modal");
+      var closeBtn = document.getElementById("contact-modal-close");
+      var form = document.getElementById("contact-form");
+      var replyInput = document.getElementById("contact-reply-input");
+      var noteInput = document.getElementById("contact-note-input");
+      var botcheckInput = document.getElementById("contact-botcheck");
+      var submitBtn = document.getElementById("contact-submit-btn");
+      var statusEl = document.getElementById("contact-form-status");
+      var copyEmailBtn = document.getElementById("copy-email-btn");
+      var copyTemplateBtn = document.getElementById("copy-template-btn");
+      if (!modal || !closeBtn) return;
+
+      var WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+      var WEB3FORMS_ACCESS_KEY = "18359325-583f-4186-8bdb-eb6f71ed6b7f";
+      var CONTACT_EMAIL = "hello@christmas52077.com";
+      var SIGNUP_TEMPLATE =
+        "你好 Chris，我想免费参加 22 遍西语滚雪球共读实验：\n" +
+        "1. 我的西语基础：（零基础 / 能看懂但难开口）\n" +
+        "2. 我所在时区与每天方便跟读的时间：\n" +
+        "3. 方便联系我的方式（邮箱或微信号）：";
+      var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+      var triggerEl = null;
+      var isolated = [];
+      var savedOverflow = "";
+      var activeTopic = "read22";
+      var submitting = false;
+      var emailCopyTimer = null;
+      var templateCopyTimer = null;
+
+      function isEmailAddress(val) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(val || "").trim());
+      }
+
+      function setStatus(msg, kind) {
+        if (!statusEl) return;
+        statusEl.className = "contact-status";
+        if (!msg) {
+          statusEl.textContent = "";
+          statusEl.hidden = true;
+          return;
+        }
+        if (kind === "ok") statusEl.classList.add("is-ok");
+        else if (kind === "err") statusEl.classList.add("is-err");
+        statusEl.textContent = msg;
+        statusEl.hidden = false;
+      }
+
+      function getFocusables(container) {
+        var all = container.querySelectorAll(FOCUSABLE);
+        var out = [];
+        for (var i = 0; i < all.length; i++) {
+          var el = all[i];
+          if (!el.hidden && (el.offsetParent !== null || el.getClientRects().length > 0)) {
+            out.push(el);
+          }
+        }
+        return out;
+      }
+
+      function restoreBg() {
+        for (var i = 0; i < isolated.length; i++) {
+          var item = isolated[i];
+          item.el.inert = item.prevInert;
+          if (item.prevAria === null) item.el.removeAttribute("aria-hidden");
+          else item.el.setAttribute("aria-hidden", item.prevAria);
+        }
+        isolated = [];
+      }
+
+      function closeModal() {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        restoreBg();
+        document.body.style.overflow = savedOverflow;
+        if (triggerEl && typeof triggerEl.focus === "function") {
+          try { triggerEl.focus({ preventScroll: true }); } catch (e) { triggerEl.focus(); }
+        }
+        triggerEl = null;
+      }
+
+      function openModal(trigger, topic) {
+        activeTopic = topic === "support" ? "support" : "read22";
+        triggerEl = trigger || document.activeElement;
+        if (!modal.hidden) return;
+        savedOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        setStatus("", "");
+        modal.hidden = false;
+        restoreBg();
+        var kids = document.body.children;
+        for (var i = 0; i < kids.length; i++) {
+          var k = kids[i];
+          if (k === modal || k.tagName === "SCRIPT" || k.tagName === "STYLE") continue;
+          isolated.push({ el: k, prevInert: Boolean(k.inert), prevAria: k.getAttribute("aria-hidden") });
+          k.inert = true;
+          k.setAttribute("aria-hidden", "true");
+        }
+        try {
+          (replyInput || closeBtn).focus({ preventScroll: true });
+        } catch (e) {
+          (replyInput || closeBtn).focus();
+        }
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () {
+            return fallbackCopy(text);
+          });
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      function fallbackCopy(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand && document.execCommand("copy");
+          document.body.removeChild(ta);
+          return Boolean(ok);
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function flashCopied(btn, idleText, timerRef) {
+        if (timerRef === "email" && emailCopyTimer) clearTimeout(emailCopyTimer);
+        if (timerRef === "template" && templateCopyTimer) clearTimeout(templateCopyTimer);
+        btn.textContent = "已复制 ✓";
+        var tid = setTimeout(function () {
+          btn.textContent = idleText;
+        }, 2200);
+        if (timerRef === "email") emailCopyTimer = tid;
+        else templateCopyTimer = tid;
+      }
+
+      document.addEventListener("click", function (e) {
+        var trigger = e.target && e.target.closest ? e.target.closest("[data-open-contact]") : null;
+        if (trigger) {
+          e.preventDefault();
+          openModal(trigger, trigger.getAttribute("data-open-contact"));
+          return;
+        }
+        var mailLink = e.target && e.target.closest ? e.target.closest('a[href^="mailto:hello@christmas52077.com"]') : null;
+        if (mailLink && mailLink.id !== "contact-mailto-fallback") {
+          e.preventDefault();
+          openModal(mailLink, "support");
+        }
+      });
+
+      closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (modal.hidden) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeModal();
+          return;
+        }
+        if (e.key === "Tab") {
+          var list = getFocusables(modal);
+          if (!list.length) return;
+          var first = list[0];
+          var last = list[list.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }, true);
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener("click", function () {
+          copyText(CONTACT_EMAIL).then(function (ok) {
+            if (ok) flashCopied(copyEmailBtn, "一键复制邮箱", "email");
+            else setStatus("请手动复制邮箱：" + CONTACT_EMAIL, "err");
+          });
+        });
+      }
+
+      if (copyTemplateBtn) {
+        copyTemplateBtn.addEventListener("click", function () {
+          copyText(SIGNUP_TEMPLATE).then(function (ok) {
+            if (ok) flashCopied(copyTemplateBtn, "一键复制报名模板", "template");
+            else setStatus("复制失败，请手动向 " + CONTACT_EMAIL + " 发送你的西语基础与方便时间。", "err");
+          });
+        });
+      }
+
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (submitting) return;
+          var contact = replyInput ? String(replyInput.value || "").trim() : "";
+          var note = noteInput ? String(noteInput.value || "").trim() : "";
+          if (!contact) {
+            setStatus("请填写你的邮箱或微信号，方便 Chris 联系你。", "err");
+            if (replyInput) replyInput.focus();
+            return;
+          }
+          var subject = activeTopic === "support"
+            ? "【破局西语官网】售后支持 / 联系 Chris"
+            : "【破局西语官网】22 遍共读报名 / 联系 Chris";
+          var payload = {
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: subject,
+            from_name: "破局西语官网访客",
+            botcheck: botcheckInput ? String(botcheckInput.value || "") : "",
+            contact: contact,
+            message:
+              "来源：christmas52077.com 官网弹窗（" + (activeTopic === "support" ? "联系 / 售后" : "22 遍共读报名") + "）\n" +
+              "软件版本口径：2.5.2\n" +
+              "联系方式：" + contact + "\n" +
+              "基础与时间 / 补充说明：" + (note || "（未填写）")
+          };
+          if (isEmailAddress(contact)) {
+            payload.replyto = contact;
+            payload.email = contact;
+          }
+
+          submitting = true;
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.setAttribute("aria-busy", "true");
+            submitBtn.textContent = "提交中…";
+          }
+          setStatus("", "");
+
+          var controller = typeof AbortController === "function" ? new AbortController() : null;
+          var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+
+          fetch(WEB3FORMS_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify(payload),
+            signal: controller ? controller.signal : undefined
+          })
+            .then(function (res) {
+              return res.json().catch(function () { return null; }).then(function (data) {
+                if (res.ok && data && data.success) {
+                  if (replyInput) replyInput.value = "";
+                  if (noteInput) noteInput.value = "";
+                  setStatus("已收到！Chris 会尽快通过你留下的邮箱或微信号联系你。", "ok");
+                } else {
+                  throw new Error((data && data.message) || "submit_failed");
+                }
+              });
+            })
+            .catch(function () {
+              setStatus("提交未成功（可能是网络波动或离线），请点击下方「一键复制邮箱」或使用「网页版 Gmail 直达」/ X 私信联系 Chris。", "err");
+            })
+            .then(function () {
+              if (timeoutId) clearTimeout(timeoutId);
+              submitting = false;
+              if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.removeAttribute("aria-busy");
+                submitBtn.textContent = "提交报名 / 发送留言";
+              }
+            });
+        });
+      }
     })();
   </script>
 </body>
