@@ -7,7 +7,7 @@
   <meta name="description" content="《破局西语》站长近况：在墨西哥韦拉克鲁斯经营实体零售店，记录 2026 年 12 月正在专注的三件事。">
   <link rel="canonical" href="https://christmas52077.com/now/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#f4efe7">
+  <meta name="theme-color" content="#FAF8F3">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="《破局西语》">
   <meta property="og:locale" content="zh_CN">
@@ -29,7 +29,7 @@
         if (t === "dark") {
           document.documentElement.setAttribute("data-theme", "dark");
           var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute("content", "#16141c");
+          if (m) m.setAttribute("content", "#171614");
         }
       } catch (e) {}
     })();
@@ -50,22 +50,26 @@
   </script>
   <style>
     :root {
-      --bg: #f4efe7; --paper: #fffdf9; --ink: #1a1714; --muted: #5a534b; --line: #d6cdc2;
-      --blue: #d3e2f2; --yellow: #f1e2a8; --red: #f2cfc7;
-      --on-blue: #1a3048; --on-yellow: #2c2408; --on-red: #3d1c18;
-      --accent: #2c5580; --accent-hover: #1d3d5e;
-      --tri-a: #8eabc8; --tri-b: #d4bc6a; --tri-c: #d49a90;
-      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
-      --sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      --bg: #FAF8F3; --paper: #FFFFFF; --card-subtle: #F4F1EA; --ink: #1C1917; --muted: #57534E;
+      --line: rgba(28, 25, 23, 0.08); --line-strong: rgba(28, 25, 23, 0.16);
+      --blue: #FFFFFF; --yellow: #FFFFFF; --red: #FFFFFF;
+      --on-blue: #1C1917; --on-yellow: #1C1917; --on-red: #1C1917;
+      --accent: #1F5143; --accent-hover: #163C31; --accent-soft: rgba(31, 81, 67, 0.08);
+      --header-bg: rgba(250, 248, 243, 0.92);
+      --shadow-sm: 0 4px 20px rgba(28, 25, 23, 0.04);
+      --serif: Georgia, "Noto Serif SC", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
       --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
       color-scheme: light;
     }
     html[data-theme="dark"] {
-      --bg: #16141c; --paper: #1e1c26; --ink: #f3eee6; --muted: #b0a79c; --line: #3a3642;
-      --blue: #2a3d55; --yellow: #4a4124; --red: #4a322e;
-      --on-blue: #e8f0fa; --on-yellow: #f7efd0; --on-red: #fae8e4;
-      --accent: #8eb4dc; --accent-hover: #b9d2ee;
-      --tri-a: #5d738c; --tri-b: #8a7840; --tri-c: #8a625c;
+      --bg: #171614; --paper: #21201D; --card-subtle: #2A2825; --ink: #F5F2EB; --muted: #B0AAA2;
+      --line: rgba(250, 248, 243, 0.09); --line-strong: rgba(250, 248, 243, 0.20);
+      --blue: #21201D; --yellow: #21201D; --red: #21201D;
+      --on-blue: #F5F2EB; --on-yellow: #F5F2EB; --on-red: #F5F2EB;
+      --accent: #8BD0B5; --accent-hover: #A4DFC8; --accent-soft: rgba(139, 208, 181, 0.14);
+      --header-bg: rgba(23, 22, 20, 0.92);
+      --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.26);
       color-scheme: dark;
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -73,55 +77,52 @@
     [hidden] { display: none !important; }
     html:not([data-theme="dark"]) #icon-sun { display: none; }
     html[data-theme="dark"] #icon-moon { display: none; }
-    [id] { scroll-margin-top: 76px; }
-    body { font-family: var(--sans); font-size: 17px; line-height: 1.75; background: var(--bg); color: var(--ink); overflow-x: clip; }
-    a { color: var(--accent); text-underline-offset: 3px; }
+    [id] { scroll-margin-top: 84px; }
+    body {
+      font-family: var(--sans); font-size: 1.02rem; line-height: 1.85; letter-spacing: 0.01em;
+      background: var(--bg); color: var(--ink); overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: 0.24em; text-decoration-thickness: 1px; }
     a:hover { color: var(--accent-hover); }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    .tri { height: 2px; background: linear-gradient(90deg, var(--tri-a), var(--tri-b), var(--tri-c)); }
-    .wrap { width: min(820px, calc(100% - 32px)); margin: 0 auto; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .tri { display: none; }
+    .wrap { width: min(840px, calc(100% - 36px)); margin: 0 auto; }
     .site-header {
-      position: sticky; top: 0; z-index: 20;
-      background: color-mix(in srgb, var(--bg) 90%, transparent);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px) saturate(135%); -webkit-backdrop-filter: blur(16px) saturate(135%);
       border-bottom: 1px solid var(--line);
     }
-    .header-row { display: flex; align-items: center; gap: 12px; min-height: 60px; flex-wrap: wrap; padding: 6px 0; }
-    .brand { color: var(--ink); text-decoration: none; font-family: var(--serif); font-weight: 600; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 17px; }
-    .head-nav { display: flex; align-items: center; gap: 16px; margin-left: auto; flex-wrap: wrap; }
-    .head-nav a { color: var(--muted); text-decoration: none; font-size: 14px; padding: 6px 0; white-space: nowrap; }
-    .head-nav a:hover { color: var(--ink); }
+    .header-row { display: flex; align-items: center; gap: 12px; min-height: 64px; flex-wrap: wrap; padding: 8px 0; }
+    .brand { color: var(--ink); text-decoration: none; font-family: var(--serif); font-weight: 600; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 1.08rem; }
+    .head-nav { display: flex; align-items: center; gap: 18px; margin-left: auto; flex-wrap: wrap; }
+    .head-nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; padding: 6px 0; white-space: nowrap; }
+    .head-nav a:hover { color: var(--accent); }
     .icon-btn {
-      width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line);
-      background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; flex: 0 0 auto;
+      width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line-strong);
+      background: var(--paper); color: var(--ink); cursor: pointer; display: grid; place-items: center; flex: 0 0 auto;
     }
-    .icon-btn:hover { background: var(--paper); }
-    html[data-theme="dark"] .icon-btn {
-      background: rgba(243, 238, 230, 0.1);
-      border-color: rgba(243, 238, 230, 0.42);
-      color: #fffdf9;
-    }
-    html[data-theme="dark"] .icon-btn:hover {
-      background: rgba(243, 238, 230, 0.18);
-      border-color: rgba(243, 238, 230, 0.6);
-    }
-    nav.crumb { font-size: 13px; color: var(--muted); margin: 24px 0 8px; }
-    h1 { font-family: var(--serif); font-size: clamp(30px, 7vw, 44px); line-height: 1.2; margin: 10px 0 10px; letter-spacing: -0.02em; }
-    .lead { color: var(--muted); margin: 0 0 24px; font-size: 16px; }
-    .now-stack { display: flex; flex-direction: column; gap: 16px; }
+    .icon-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    nav.crumb { font-size: 0.82rem; color: var(--muted); margin: 32px 0 10px; }
+    h1 { font-family: var(--serif); font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.24; margin: 10px 0 12px; letter-spacing: -0.015em; }
+    .lead { color: var(--muted); margin: 0 0 28px; font-size: 1.02rem; }
+    .now-stack { display: flex; flex-direction: column; gap: 20px; }
     .now-card {
-      border-radius: 20px; padding: 22px; border: 1px solid var(--line);
-      background: var(--paper); color: var(--ink);
+      border-radius: 16px; padding: 28px; border: 1px solid var(--line);
+      background: var(--paper); color: var(--ink); box-shadow: var(--shadow-sm);
     }
-    .now-blue { background: var(--blue); color: var(--on-blue); border-color: transparent; }
-    .now-yellow { background: var(--yellow); color: var(--on-yellow); border-color: transparent; }
-    .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.82; margin: 0 0 8px; }
-    .now-card h2 { font-family: var(--serif); font-size: 22px; line-height: 1.35; margin: 0 0 10px; }
-    .now-card p { margin: 0; font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; }
-    .now-card ul { margin: 8px 0 0; padding-left: 1.2em; }
-    .now-card li { margin: 6px 0; font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; }
-    .now-stamp { margin: 24px 0 0; font-size: 14px; color: var(--muted); }
-    footer { margin: 36px 0 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+    .now-blue, .now-yellow { background: var(--paper); color: var(--ink); border-color: var(--line); }
+    .kicker {
+      display: inline-flex; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+      font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 12px; font-weight: 600;
+    }
+    .now-card h2 { font-family: var(--serif); font-size: 1.4rem; line-height: 1.35; margin: 0 0 12px; }
+    .now-card p { margin: 0; font-size: 1rem; line-height: 1.78; overflow-wrap: anywhere; }
+    .now-card ul { margin: 10px 0 0; padding-left: 1.25em; }
+    .now-card li { margin: 8px 0; font-size: 1rem; line-height: 1.75; overflow-wrap: anywhere; }
+    .now-stamp { margin: 28px 0 0; font-size: 0.875rem; color: var(--muted); }
+    footer { margin: 48px 0 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -196,7 +197,7 @@
         else root.removeAttribute("data-theme");
         if (sun && moon) { sun.hidden = theme !== "dark"; moon.hidden = theme === "dark"; }
         var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute("content", theme === "dark" ? "#16141c" : "#f4efe7");
+        if (m) m.setAttribute("content", theme === "dark" ? "#171614" : "#FAF8F3");
         try { localStorage.setItem("poju-theme", theme); } catch (e) {}
       }
       var cur = root.getAttribute("data-theme") === "dark" ? "dark" : "light";

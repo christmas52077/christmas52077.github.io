@@ -3,3 +3,21 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/
+  Cache-Control: no-cache
+
+/*.html
+  Cache-Control: no-cache
+
+/now/
+  Cache-Control: no-cache
+
+/learn/
+  Cache-Control: no-cache
+
+/learn/*
+  Cache-Control: no-cache
+
+/*.json
+  Cache-Control: no-cache
