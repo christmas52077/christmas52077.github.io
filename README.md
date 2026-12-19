@@ -38,7 +38,7 @@
   - YouTube (@christmas52077)：https://www.youtube.com/@christmas52077
   - Bluesky：https://bsky.app/profile/christmas52077.bsky.social
   - 商务赞助 / 推广合作：https://transformer.gg/c/christmas52077
-- **JSON-LD**：首页含 Person、WebSite、SoftwareApplication（听打软件 V2.5.0）、Product 与 FAQPage；指南页含 BreadcrumbList、Article / CollectionPage 与 FAQPage。
+- **JSON-LD**：首页含 Person、WebSite、SoftwareApplication（听打软件 V2.5.1）、Product 与 FAQPage；指南页含 BreadcrumbList、Article / CollectionPage 与 FAQPage。
 
 ## 本站不放的内容
 

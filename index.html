@@ -7,8 +7,8 @@
   <title>《破局西语》｜西语不用记废词，练熟这些就够用</title>
   <meta name="description" content="Chris（@christmas52077）在墨西哥一线整理：免费、免登录西语听打与情景点读工具（内置核心 100 词、拉美实战 50 句、50 条精选试读和墨西哥圣诞实战 32 词，另有 10 课、60 句原创情景点读）、5,113 核心词与 478 条拉美实战词包，以及 22 遍西语共读实验。">
   <link rel="canonical" href="https://christmas52077.com/">
-  <link rel="icon" href="favicon.svg?v=20261219b" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="favicon.svg?v=20261219b">
+  <link rel="icon" href="favicon.svg?v=20261219c" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="favicon.svg?v=20261219c">
   <meta name="theme-color" content="#FAF8F3">
   <script>
     (function () {
@@ -92,7 +92,7 @@
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Web",
         "inLanguage": "zh-Hans",
-        "softwareVersion": "2.5.0",
+        "softwareVersion": "2.5.1",
         "isAccessibleForFree": true,
         "description": "给中文学习者使用的免费西语听打和情景点读工具，免登录。首次联网完成缓存后，内置文本和已成功缓存的音频可离线使用。完整词包另购。",
         "offers": {
@@ -669,6 +669,43 @@
       color: var(--ink);
       line-height: 1.4;
       overflow-wrap: anywhere;
+    }
+    .factura-audio-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      margin-top: 2px;
+    }
+    .mini-audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--accent);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .mini-audio-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .mini-audio-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .mini-audio-status {
+      font-size: 0.74rem;
+      color: var(--muted);
     }
     .mini-highlights {
       list-style: none;
@@ -1261,7 +1298,8 @@
             <p class="card-desc">跟打、听写、默写、10 课原创情景点读与 20 篇 A1–A2 每日故事，打开浏览器就能练。</p>
             <div class="btn-row hero-btn-row">
               <a class="btn btn-solid" href="https://es.christmas52077.com/" rel="noopener noreferrer" target="_blank">打开免费听打 ↗</a>
-              <a class="text-link" href="https://es.christmas52077.com/?tab=stories" rel="noopener noreferrer" target="_blank">读 20 篇故事 ↗</a>
+              <a class="text-link" href="https://es.christmas52077.com/?tab=reading" rel="noopener noreferrer" target="_blank">情景点读 ↗</a>
+              <a class="text-link" href="https://es.christmas52077.com/?tab=stories" rel="noopener noreferrer" target="_blank">20 篇故事 ↗</a>
             </div>
             <div class="hero-mini-box" id="hero-card" aria-label="首屏西语例句试看">
               <div class="factura-top">
@@ -1269,6 +1307,10 @@
                 <span>试读第 6 题 · f.</span>
               </div>
               <p class="factura-es" lang="es">¿Me puede enviar la factura por correo?</p>
+              <div class="factura-audio-row">
+                <button class="mini-audio-btn" id="hero-audio-btn" type="button" data-audio-url="https://es.christmas52077.com/audio/es-ES-ElviraNeural/421451e345f9.mp3" data-fallback-text="¿Me puede enviar la factura por correo?" aria-pressed="false" aria-label="播放标准西班牙语例句发音" hidden>▶ 听标准西语发音</button>
+                <span class="mini-audio-status" id="hero-audio-status" aria-live="polite"></span>
+              </div>
               <details>
                 <summary><span class="lbl-closed">看中文</span><span class="lbl-open">收起中文</span></summary>
                 <div class="factura-ans">
@@ -1357,6 +1399,7 @@
             <div class="btn-row">
               <button class="btn btn-outline" id="app-demo-zoom-btn" type="button" hidden>放大示例</button>
               <a class="btn btn-solid" id="app-demo-launch-btn" href="https://es.christmas52077.com/" rel="noopener noreferrer" target="_blank">去工具里练习 ↗</a>
+              <a class="text-link" href="https://es.christmas52077.com/?tab=reading" rel="noopener noreferrer" target="_blank">直达情景点读 ↗</a>
             </div>
           </figure>
 
@@ -1368,7 +1411,7 @@
                 <p lang="es">Hola, Elena. Mucho gusto, yo soy Mateo.</p>
                 <p>你好，埃莱娜。很高兴认识你，我是马特奥。</p>
               </blockquote>
-              <a class="text-link" href="https://es.christmas52077.com/" rel="noopener noreferrer" target="_blank">打开工具，选择「情景点读」 ↗</a>
+              <a class="text-link" href="https://es.christmas52077.com/?tab=reading" rel="noopener noreferrer" target="_blank">直达「情景点读」开始练习 ↗</a>
             </div>
           </details>
 
@@ -1405,7 +1448,7 @@
           </div>
 
           <p class="video-steps">1. 看一遍操作 → 2. 打开工具选一句听写 → 3. 遮住答案自己说一遍</p>
-          <p class="story-teaser"><strong>A1 故事试读 · <span lang="es">La tapa azul</span>（蓝色杯盖）</strong>：<span lang="es">Antes de ir a trabajar, entro en una cafetería.</span>（上班前，我走进一家咖啡馆。）<a href="https://es.christmas52077.com/?tab=stories" rel="noopener noreferrer" target="_blank">→ 读全部 20 篇免费故事 ↗</a></p>
+          <p class="story-teaser"><strong>A1 故事试读 · <span lang="es">La tapa azul</span>（蓝色杯盖）</strong>：<span lang="es">Antes de ir a trabajar, entro en una cafetería.</span>（上班前，我走进一家咖啡馆。）<a href="https://es.christmas52077.com/?tab=stories&amp;story=story-02" rel="noopener noreferrer" target="_blank">→ 读这篇故事（共 20 篇免费） ↗</a></p>
           <div class="btn-row" style="margin-top: 2px;">
             <a class="btn btn-outline" href="https://youtu.be/X1Vj5nz1Ffs" target="_blank" rel="noopener noreferrer">在 YouTube 打开演示 ↗</a>
             <a class="text-link" href="https://es.christmas52077.com/" target="_blank" rel="noopener noreferrer">打开免费听打 ↗</a>
@@ -1482,6 +1525,7 @@
           <div id="trial-pack-card">
             <div class="btn-row" style="margin-top: 2px;">
               <a class="btn btn-solid" id="trial-pack-btn" href="downloads/free-trial-50-mexico-spanish-v1.0.csv" download="免费试读体验包（50 条精选）_V1.0.csv" type="text/csv">下载 50 条免费试读词包（CSV） ↓</a>
+              <a class="btn btn-outline" id="trial-pack-online-btn" href="https://es.christmas52077.com/?book=trial50" rel="noopener noreferrer" target="_blank">免下载直接练这 50 条 ↗</a>
             </div>
             <p class="note" style="margin-top: 8px;">精选核心词 30 条、经商与生活实战 12 条、一线实景 8 条。打开听打工具，点「词库」，选择「导入词包」，再选刚才下载的文件。</p>
           </div>
@@ -2150,6 +2194,130 @@
         }
       }, true);
       zoomBtn.hidden = false;
+    })();
+  </script>
+
+  <!-- Click-to-play hero Spanish audio with graceful speechSynthesis fallback -->
+  <script>
+    (function () {
+      var btn = document.getElementById("hero-audio-btn");
+      var statusEl = document.getElementById("hero-audio-status");
+      if (!btn) return;
+      var audioUrl = btn.getAttribute("data-audio-url") || "";
+      var fallbackText = btn.getAttribute("data-fallback-text") || "";
+      var idleLabel = "▶ 听标准西语发音";
+      var audio = null;
+      var isActive = false;
+      var fallbackActive = false;
+      var runId = 0;
+
+      function setIdle(msg) {
+        isActive = false;
+        fallbackActive = false;
+        btn.setAttribute("aria-pressed", "false");
+        btn.textContent = idleLabel;
+        if (statusEl) statusEl.textContent = msg || "";
+      }
+
+      function stopAll() {
+        runId += 1;
+        if (audio) {
+          try {
+            audio.pause();
+            audio.currentTime = 0;
+          } catch (e) {}
+        }
+        if (fallbackActive && window.speechSynthesis) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        setIdle("");
+      }
+
+      function speakFallback(currentRun) {
+        if (runId !== currentRun) return;
+        if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== "function" || !fallbackText) {
+          setIdle("音频暂不可用，可点击上方工具站收听");
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          var utter = new SpeechSynthesisUtterance(fallbackText);
+          utter.lang = "es-ES";
+          utter.rate = 0.92;
+          var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          for (var i = 0; i < voices.length; i++) {
+            var lang = String(voices[i].lang || "").replace("_", "-").toLowerCase();
+            if (lang === "es-es") {
+              utter.voice = voices[i];
+              break;
+            }
+          }
+          fallbackActive = true;
+          isActive = true;
+          btn.setAttribute("aria-pressed", "true");
+          btn.textContent = "■ 停止发音";
+          if (statusEl) statusEl.textContent = "使用设备西语语音播报";
+          utter.onend = function () {
+            if (runId === currentRun) setIdle("");
+          };
+          utter.onerror = function () {
+            if (runId === currentRun) setIdle("音频暂不可用，可点击上方工具站收听");
+          };
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          setIdle("音频暂不可用，可点击上方工具站收听");
+        }
+      }
+
+      btn.addEventListener("click", function () {
+        if (isActive) {
+          stopAll();
+          return;
+        }
+        stopAll();
+        var currentRun = runId;
+        isActive = true;
+        btn.setAttribute("aria-pressed", "true");
+        btn.textContent = "加载发音…";
+        if (statusEl) statusEl.textContent = "";
+
+        if (!audioUrl || typeof Audio !== "function") {
+          speakFallback(currentRun);
+          return;
+        }
+        if (!audio) {
+          audio = new Audio();
+          audio.preload = "none";
+          audio.src = audioUrl;
+          audio.addEventListener("playing", function () {
+            if (!isActive || fallbackActive) return;
+            btn.textContent = "■ 停止发音";
+            if (statusEl) statusEl.textContent = "";
+          });
+          audio.addEventListener("ended", function () {
+            if (fallbackActive) return;
+            setIdle("");
+          });
+          audio.addEventListener("error", function () {
+            if (!isActive || fallbackActive) return;
+            speakFallback(runId);
+          });
+        }
+        try {
+          var p = audio.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(function () {
+              if (runId === currentRun && isActive && !fallbackActive) {
+                speakFallback(currentRun);
+              }
+            });
+          }
+        } catch (e) {
+          speakFallback(currentRun);
+        }
+      });
+
+      btn.hidden = false;
     })();
   </script>
 </body>
