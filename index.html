@@ -740,41 +740,147 @@
       gap: 10px;
     }
     .proof-pills a {
+      --proof-bg: var(--card);
+      --proof-bg-hover: var(--card-subtle);
+      --proof-border: var(--border);
+      --proof-border-hover: var(--border-strong);
+      --proof-dot: var(--accent);
+      --proof-halo: rgba(31, 81, 67, 0.14);
+      --proof-num: var(--ink);
+      --proof-shadow-hover: 0 5px 14px rgba(28, 25, 23, 0.08);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       min-height: 44px;
       padding: 6px 15px;
       border-radius: var(--radius-pill);
-      background: var(--card);
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(28, 25, 23, 0.03);
+      background: var(--proof-bg);
+      border: 1px solid var(--proof-border);
+      box-shadow: 0 2px 10px rgba(28, 25, 23, 0.035);
       color: var(--ink);
       text-decoration: none;
       font-size: 0.85rem;
-      transition: border-color 0.18s ease, transform 0.18s ease;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     }
-    .proof-pills a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .proof-pills a::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--proof-dot);
+      box-shadow: 0 0 0 3px var(--proof-halo);
+      flex: 0 0 auto;
+    }
+    .proof-pills a:hover {
+      background: var(--proof-bg-hover);
+      border-color: var(--proof-border-hover);
+      color: var(--proof-num);
+      box-shadow: var(--proof-shadow-hover);
+      transform: translateY(-1.5px);
+    }
     .proof-pills strong {
       font-family: var(--serif);
       font-size: 0.98rem;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      color: var(--proof-num);
+    }
+    .proof-pills a.proof-rose {
+      --proof-bg: linear-gradient(180deg, #FFFFFF 0%, #FDF2F8 100%);
+      --proof-bg-hover: #FCE7F3;
+      --proof-border: rgba(157, 23, 77, 0.20);
+      --proof-border-hover: rgba(157, 23, 77, 0.40);
+      --proof-dot: #DB2777;
+      --proof-halo: rgba(219, 39, 119, 0.16);
+      --proof-num: #9D174D;
+    }
+    .proof-pills a.proof-blue {
+      --proof-bg: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
+      --proof-bg-hover: #DBEAFE;
+      --proof-border: rgba(30, 64, 175, 0.20);
+      --proof-border-hover: rgba(30, 64, 175, 0.40);
+      --proof-dot: #2563EB;
+      --proof-halo: rgba(37, 99, 235, 0.16);
+      --proof-num: #1E40AF;
+    }
+    .proof-pills a.proof-mint {
+      --proof-bg: linear-gradient(180deg, #FFFFFF 0%, #ECFDF5 100%);
+      --proof-bg-hover: #DCFCE7;
+      --proof-border: rgba(22, 101, 52, 0.20);
+      --proof-border-hover: rgba(22, 101, 52, 0.40);
+      --proof-dot: #16A34A;
+      --proof-halo: rgba(22, 163, 74, 0.16);
+      --proof-num: #166534;
+    }
+    .proof-pills a.proof-amber {
+      --proof-bg: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
+      --proof-bg-hover: #FEF3C7;
+      --proof-border: rgba(146, 64, 14, 0.22);
+      --proof-border-hover: rgba(146, 64, 14, 0.42);
+      --proof-dot: #D97706;
+      --proof-halo: rgba(217, 119, 6, 0.16);
+      --proof-num: #92400E;
+    }
+    :root[data-theme="dark"] .proof-pills a {
+      --proof-shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.34);
+    }
+    :root[data-theme="dark"] .proof-pills a.proof-rose {
+      --proof-bg: var(--soft-rose-bg);
+      --proof-bg-hover: var(--soft-rose-hover);
+      --proof-border: var(--soft-rose-border);
+      --proof-border-hover: rgba(249, 168, 212, 0.56);
+      --proof-dot: #F472B6;
+      --proof-halo: rgba(244, 114, 182, 0.22);
+      --proof-num: var(--soft-rose-fg);
+    }
+    :root[data-theme="dark"] .proof-pills a.proof-blue {
+      --proof-bg: var(--soft-blue-bg);
+      --proof-bg-hover: var(--soft-blue-hover);
+      --proof-border: var(--soft-blue-border);
+      --proof-border-hover: rgba(147, 197, 253, 0.56);
+      --proof-dot: #60A5FA;
+      --proof-halo: rgba(96, 165, 250, 0.22);
+      --proof-num: var(--soft-blue-fg);
+    }
+    :root[data-theme="dark"] .proof-pills a.proof-mint {
+      --proof-bg: var(--soft-mint-bg);
+      --proof-bg-hover: var(--soft-mint-hover);
+      --proof-border: var(--soft-mint-border);
+      --proof-border-hover: rgba(134, 239, 172, 0.56);
+      --proof-dot: #4ADE80;
+      --proof-halo: rgba(74, 222, 128, 0.22);
+      --proof-num: var(--soft-mint-fg);
+    }
+    :root[data-theme="dark"] .proof-pills a.proof-amber {
+      --proof-bg: var(--soft-amber-bg);
+      --proof-bg-hover: var(--soft-amber-hover);
+      --proof-border: var(--soft-amber-border);
+      --proof-border-hover: rgba(252, 211, 77, 0.56);
+      --proof-dot: #FBBF24;
+      --proof-halo: rgba(251, 191, 36, 0.22);
+      --proof-num: var(--soft-amber-fg);
     }
 
     /* Compact matching #F6F4EE mini boxes inside Hero 3-way cards */
-    .hero-btn-row { margin-top: auto; padding-top: 6px; }
+    @media (min-width: 961px) {
+      #path .card-desc { min-height: 4.95em; }
+    }
+    .hero-btn-row { margin-top: 2px; gap: 8px; }
+    .hero-btn-row .btn { padding: 8px 14px; font-size: 0.86rem; }
     .hero-mini-box {
+      margin-top: auto;
       padding: 13px 15px;
       border-radius: 12px;
       background: #F6F4EE;
       border: 1px solid var(--border);
-      min-height: 118px;
+      min-height: 150px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 6px;
     }
+    #path .bento-card:nth-child(2) .mini-highlights li::before { color: var(--pill-yellow-fg); }
+    #path .bento-card:nth-child(3) .mini-highlights li::before { color: var(--pill-pink-fg); }
     :root[data-theme="dark"] .hero-mini-box { background: var(--card-subtle); }
     .factura-top {
       display: flex;
@@ -1598,10 +1704,10 @@
         </div>
 
         <ul class="proof-pills" id="proof" aria-label="公开数据与进展">
-          <li><a href="https://x.com/christmas52077" target="_blank" rel="noopener noreferrer"><strong>1万+</strong> <span>X 关注 ↗</span></a></li>
-          <li><a href="#audio-notes"><strong>2,448</strong> <span>条免费 MP3</span></a></li>
-          <li><a href="https://es.christmas52077.com/?tab=stories" target="_blank" rel="noopener noreferrer"><strong>10 课点读 · 20 篇</strong> <span>A1–A2 故事 ↗</span></a></li>
-          <li><a href="#read22"><strong>22 遍</strong> <span>共读实验</span></a></li>
+          <li><a class="proof-rose" href="https://x.com/christmas52077" target="_blank" rel="noopener noreferrer"><strong>1万+</strong> <span>X 关注 ↗</span></a></li>
+          <li><a class="proof-blue" href="#audio-notes"><strong>2,448</strong> <span>条免费 MP3</span></a></li>
+          <li><a class="proof-mint" href="https://es.christmas52077.com/?tab=stories" target="_blank" rel="noopener noreferrer"><strong>10 课点读 · 20 篇</strong> <span>A1–A2 故事 ↗</span></a></li>
+          <li><a class="proof-amber" href="#read22"><strong>22 遍</strong> <span>共读实验</span></a></li>
         </ul>
 
         <div class="bento-grid-3" id="path" aria-label="三入口分流">
@@ -1657,6 +1763,7 @@
               <ul class="mini-highlights">
                 <li>第 1 轮 19 天 · 10-5-5-2 高频铺底</li>
                 <li>第 2 轮回炉提取 · 练成口腔条件反射</li>
+                <li>适合人群：零基础或「学了不敢开口」，全程免费、关麦跟读零社恐</li>
               </ul>
             </div>
           </article>
@@ -1678,6 +1785,7 @@
               <ul class="mini-highlights">
                 <li>全阶核心 5,113 词 · 拉美实战 478 条</li>
                 <li>单套 US$9.90（¥68）· 两套合购 ¥98</li>
+                <li>交付形式：可打印 A4 PDF + CSV 词包，导入听打工具永久离线练</li>
               </ul>
             </div>
           </article>
