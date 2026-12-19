@@ -1092,14 +1092,13 @@ test("regression: V2.5.2 pastel semantic palette, zero text-link, unified contac
   };
   walkForbidden(ROOT_DIR);
 
-  // 3. Pastel semantic palette + dark-mode tokens
+  // 3. Sea-salt teal 60-30-10 palette + restrained Morandi top pills + dark-mode tokens
   for (const token of [
-    "#DBEAFE", "#1E40AF",
-    "#FEF3C7", "#92400E",
-    "#FCE7F3", "#9D174D",
-    "#DCFCE7", "#166534",
-    "--btn-blue-bg", "--btn-amber-bg", "--btn-rose-bg", "--btn-mint-bg",
-    "--soft-blue-bg", "--soft-amber-bg", "--soft-rose-bg", "--soft-mint-bg",
+    "#1F6F5B", "#185949",
+    "#EEF6F3", "#CBE3DA",
+    "#E6F4EE", "#E7E2D8",
+    "#EDF4FA", "#FBF4E4", "#E8F5EE",
+    "--btn-primary-bg", "--btn-secondary-bg",
     "--nav-active-bg", "--nav-active-border",
   ]) {
     assert.ok(indexHtml.includes(token), `index.html missing V2.5.2 design token: ${token}`);
