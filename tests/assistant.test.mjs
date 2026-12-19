@@ -1092,12 +1092,13 @@ test("regression: V2.5.2 pastel semantic palette, zero text-link, unified contac
   };
   walkForbidden(ROOT_DIR);
 
-  // 3. Sea-salt teal 60-30-10 palette + restrained Morandi top pills + dark-mode tokens
+  // 3. Warm oatmeal paper + warm charcoal buttons + Morandi 3-card palette + dark-mode tokens
   for (const token of [
-    "#1F6F5B", "#185949",
-    "#EEF6F3", "#CBE3DA",
-    "#E6F4EE", "#E7E2D8",
-    "#EDF4FA", "#FBF4E4", "#E8F5EE",
+    "#F6F2E9", "#FCFBF7", "#E6DFD1",
+    "#1C1917", "#2E2A26",
+    "#FFFDF9", "#D9D0C1",
+    "#DCE8F4", "#F4E6B8", "#F2D8D2",
+    "#E5DDD0",
     "--btn-primary-bg", "--btn-secondary-bg",
     "--nav-active-bg", "--nav-active-border",
   ]) {
