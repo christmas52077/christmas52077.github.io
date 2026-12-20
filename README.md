@@ -24,10 +24,10 @@
 ## 核心口径与入口（V1.8.5）
 
 - **主域名**：https://christmas52077.com/
-- **免费配套听打软件**：https://es.christmas52077.com （基于开源 TypeWords 改造的免费西语听打工具，免费，免注册。内置核心 100 词、拉美实战 50 句、50 条精选试读和墨西哥圣诞实战 32 词，另有 10 课、60 句原创情景点读；优先播放内置 5 国 6 种 AI 合成音色，无预录音频时自动回退系统语音，首次联网打开并缓存后，已缓存的内容可离线使用）
+- **免费配套听打软件**：https://es.christmas52077.com （基于开源 TypeWords 改造的免费西语听打工具，免费，免注册。内置核心 100 词、拉美实战 50 句、50 条精选试读和墨西哥圣诞实战 32 词，另有 10 课、60 句原创情景点读；优先播放内置 5 国 6 种 AI 合成音色，即 408 条词句 × 6 音色（2,448 条免费 AI 语音 MP3），无预录音频时自动回退系统语音，首次联网打开并缓存后，已缓存的内容可离线使用）
 - **词包参数（修订封版）**：
   - 全阶核心 5,113 词（103 组 · 可导入 CSV + 302 页 A4 PDF）
-  - 拉美实战（含一线实景 120 条）：经商与生活实战 358 条（CSV + 27 页 PDF）+ 一线实景 120 条（CSV + 10 页 PDF，合计 478 条）
+  - 拉美实战（含一线实景 120 条）：478 条（含 358 条实战 + 120 条一线实景增补），电子词包（CSV）+ 27 页与 10 页 PDF
 - **海外与国内购买及免费领取**：
   - 《破局西语》词包海外购买（Gumroad，$9.9 / $9.9 / $14.9）：https://christmas52077.gumroad.com/l/wvvxw
   - 《破局西语》词包国内购买（爱发电微信/支付宝，¥68 / ¥68 / ¥98，拍下自动发百度网盘链接，免翻墙直连）：https://afdian.com/item/92d76816ed2c11f1afff52540025c377
@@ -38,7 +38,7 @@
   - YouTube (@christmas52077)：https://www.youtube.com/@christmas52077
   - Bluesky：https://bsky.app/profile/christmas52077.bsky.social
   - 商务赞助 / 推广合作：https://transformer.gg/c/christmas52077
-- **JSON-LD**：首页含 Person、WebSite、SoftwareApplication（听打软件 V2.5.5）、Product 与 FAQPage；指南页含 BreadcrumbList、Article / CollectionPage 与 FAQPage。
+- **JSON-LD**：首页含 Person、WebSite、SoftwareApplication（听打软件 V2.5.6）、Product 与 FAQPage；指南页含 BreadcrumbList、Article / CollectionPage 与 FAQPage。
 
 ## 本站不放的内容
 
@@ -73,7 +73,7 @@
 - V1.8.8（2026-11-30）：转化文案与链接细节收口：词包弹窗购买按钮动态渲染支付方式、币种与准确金额（`¥68`/`¥98` 与 `US$9.90`/`US$14.90`），补充「海内外为同一份词包、内容完全相同，仅按支付方式选择渠道」及防重复付款提示；为 X 长文链接补充「需登录 X 查看」提示并并列站内 `/learn/` 免费指南入口；统一全站购买入口 `utm_source=christmas52077.com`；将 `transformer.gg` 入口明确标注为「商务赞助 / 推广合作」。
 - V1.8.7（2026-11-30）：按审计建议收口文案与安全细节：拆清海内外双渠道（Gumroad 按地区换算当地币种与最终金额，通过订单邮件与下载页交付；爱发电支持微信支付/支付宝与快捷登录，自动回复发放百度网盘永久链接与提取码）；优化数字商品退款与售后表述并同步至 `kb/knowledge.md` 与 `functions/api/chat.js`；为词包区底部汇总与弹窗购买按钮补充轻量 `utm_source` / `utm_medium` 来源标识；在 `_headers` 补充 `Permissions-Policy: camera=(), microphone=(), geolocation=()`。
 - V1.8.6（2026-11-30）：「按场景选词包」交互升级：将 3 张词包卡片改造为可点击交互卡片（悬停微浮起与右下角「查看详情与购买 →」提示）；点击任意卡片弹出适配深浅色模式与移动端 `390×844` 的详情弹窗（支持点击遮罩、右上角 `×` 与 `Esc` 关闭），完整展示交付明细、随包附赠 1 页《买家导入与使用指南》、后续勘误权益、海内外双价及爱发电/Gumroad 并列主按钮；同步保留原折叠明细与汇总双按钮。
-- V1.8.5（2026-11-30）：正式域名切换与国内爱发电支付通道封版：全站由 Pages 默认域名切换至正式自定义域名 `https://christmas52077.com/` 与 `https://es.christmas52077.com/`（含 canonical、OG、JSON-LD、`sitemap.xml`、`robots.txt`、`functions/api/chat.js`、`kb/knowledge.md`）；补充 YouTube (@christmas52077) 入口；「按场景选词包」并列接入爱发电国内支付通道（微信/支付宝，¥68 / ¥68 / ¥98，自动发百度网盘链接免翻墙直连），词包文案统一调整为「拉美实战（含一线实景 120 条）」；更新 AI 客服与口音胶囊为「内置 5 国 6 种离线真人神经音色，手机和电脑点开即听，无需额外下载系统语音包」。
+- V1.8.5（2026-11-30）：正式域名切换与国内爱发电支付通道封版：全站由 Pages 默认域名切换至正式自定义域名 `https://christmas52077.com/` 与 `https://es.christmas52077.com/`（含 canonical、OG、JSON-LD、`sitemap.xml`、`robots.txt`、`functions/api/chat.js`、`kb/knowledge.md`）；补充 YouTube (@christmas52077) 入口；「按场景选词包」并列接入爱发电国内支付通道（微信/支付宝，¥68 / ¥68 / ¥98，自动发百度网盘链接免翻墙直连），词包文案统一调整为「拉美实战（含一线实景 120 条）」；更新 AI 客服与口音胶囊为「内置 5 国 6 种离线 AI 合成音色，手机和电脑点开即听，无需额外下载系统语音包」。
 - V1.8.4（2026-11-30）：收口封版升级：新增轻量 `/now/` 页面并接入全站导航与 `sitemap.xml`；首页增加「3 步阶梯」路径卡与「新手怎么开始（3 步必看）」目标分流卡，统一工具出处说明为「基于开源 TypeWords 改造的免费西语听打工具」；破局助手升级为欢迎语下方 5 个高频 FAQ 快捷胶囊（本地直出、零 API 消耗与零延迟），收紧 System Prompt（120–180 字、严格依据 KB、统一引导 `去 X 私信站长 (@christmas52077)`）；全站红线复查与自动化回归全部通过。
 - V1.8.3（2026-11-30）：P0 全站替换旧 Gumroad 账号为 `christmas52077.gumroad.com`（`wvvxw` / `lfxncu`）；购买区补充美元计价与当地货币自动换算提示；破局助手新增越界/无法回答时自动附带「去 X 私信站长」与抽屉底部常驻人工入口，修复输入框发送后字数计数器偶发不清零问题；提高全部 4 个页面深色模式顶栏主题切换图标对比度并修复 `/learn/` 子页面 `#icon-sun` 静态 `hidden` 隐患；统一「听打软件」品牌与「自动档」写法。
 - V1.8.2（2026-11-29）：更新首页 Hero 主副标题及 Meta 描述文案。

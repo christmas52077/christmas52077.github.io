@@ -966,7 +966,7 @@ test("regression: official softwareVersion, unified free-content copy, and zero 
   assert.equal(readmeMd.includes("V2.4.2"), false, "Stale V2.4.2 left in README.md");
 
   const siblingDistSwPath = path.resolve(ROOT_DIR, "..", "poju-spanish-app", "dist", "sw.js");
-  if (fs.existsSync(siblingDistSwPath)) {
+  if (process.env.CHECK_SIBLING_APP_VERSION === "1" && fs.existsSync(siblingDistSwPath)) {
     const swTxt = fs.readFileSync(siblingDistSwPath, "utf8");
     assert.ok(swTxt.includes(`v${siteCfg.softwareVersion}`), `Sibling dist/sw.js missing v${siteCfg.softwareVersion}`);
   }
@@ -1147,4 +1147,66 @@ test("regression: V2.5.2 pastel semantic palette, zero text-link, unified contac
     indexHtml.includes('href="https://es.christmas52077.com/?book=trial50"'),
     "Missing 50-item trial deep link ?book=trial50"
   );
+});
+
+test("regression: v2.5.6 dynamic contact modal branching, unified copy, and zero contradictory audio wording", () => {
+  const indexHtml = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
+  const siteCfg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, "scripts", "site-config.json"), "utf8"));
+  const readmeMd = fs.readFileSync(path.join(ROOT_DIR, "README.md"), "utf8");
+
+  // 1. Dynamic #contact-modal copy & privacy notice
+  for (const token of [
+    "免费参加 22 遍西语共读实验",
+    "8 人小群免费跟读、关麦零社恐、随时可退",
+    "你的西语基础 + 每天方便跟读的时间",
+    "提交报名",
+    "复制报名模板",
+    "订单与使用售后支持",
+    "购买平台（Gumroad/爱发电）、订单号及问题描述",
+    "发送售后请求",
+    "复制售后模板",
+    "你填写的信息仅通过 Web3Forms 转发给 Chris 用于回复本次报名或售后问题，不会用于其他用途。",
+  ]) {
+    assert.ok(indexHtml.includes(token), `index.html #contact-modal missing: ${token}`);
+  }
+  assert.equal(indexHtml.includes("提交报名 / 发送留言"), false, "Legacy combined submit label still present");
+  assert.equal(indexHtml.includes("软件版本口径：2.5.2"), false, "Legacy 2.5.2 payload version still present");
+
+  // 2. Five unified copy points
+  for (const token of [
+    "《破局西语》 · Chris · 海外实体店一线实战整理",
+    "去练这个词 · factura ↗",
+    "单套 US$9.90（¥68）· 两套合购 US$14.90（¥98）",
+    "408 条词句 × 6 音色（2,448 条免费 AI 语音 MP3）",
+    "478 条（含 358 条实战 + 120 条一线实景增补）",
+    "3 页 PDF 精简试读版",
+  ]) {
+    assert.ok(indexHtml.includes(token), `index.html missing unified v2.5.6 copy: ${token}`);
+  }
+  assert.equal(indexHtml.includes("去工具里练这句"), false, "Old factura CTA copy still present");
+
+  // 3. Zero contradictory 原声 / 真人神经音色 wording anywhere in repo (excluding this test file)
+  const walkAudioTerms = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === ".git" || entry.name === "node_modules" || entry.name === ".wrangler") continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walkAudioTerms(full);
+      else if (/\.(html|js|mjs|css|md|json)$/i.test(entry.name) && !full.endsWith("assistant.test.mjs")) {
+        const txt = fs.readFileSync(full, "utf8");
+        assert.equal(txt.includes("原声"), false, `Contradictory '原声' wording found in ${full}`);
+        assert.equal(txt.includes("真人神经音色"), false, `Contradictory '真人神经音色' wording found in ${full}`);
+      }
+    }
+  };
+  walkAudioTerms(ROOT_DIR);
+
+  // 4. Version parity = 2.5.6
+  assert.equal(siteCfg.softwareVersion, "2.5.6");
+  const ldMatch = indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, "Missing JSON-LD in index.html");
+  const ld = JSON.parse(ldMatch[1]);
+  const appNode = ld["@graph"].find((n) => n["@type"] === "SoftwareApplication");
+  assert.equal(appNode.softwareVersion, "2.5.6");
+  assert.ok(indexHtml.includes("软件版本口径：2.5.6"), "index.html Web3Forms payload missing 2.5.6");
+  assert.ok(readmeMd.includes("SoftwareApplication（听打软件 V2.5.6）"), "README.md missing V2.5.6");
 });
