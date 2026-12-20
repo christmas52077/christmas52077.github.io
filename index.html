@@ -204,7 +204,7 @@
             "name": "共读音频和网页点读一样吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "共读统一跟着西班牙本土标准西班牙语（es-ES）教材示范音频，从 0.6x 慢慢练到 1.0x；网页「情景点读」使用的是西班牙口音的 AI 合成语音，提供 0.75x、1.0x 和 1.25x 三档，两者音源和倍速档位不同。"
+              "text": "共读以标准西语（es-ES）示范音频为主，从 0.6x 慢慢练到 1.0x；听打工具同样以标准西语（es-ES）为主，内置 5 国 AI 口音（含墨西哥/拉美）可选，网页「情景点读」提供 0.75x、1.0x 和 1.25x 三档，两者音源和倍速档位不同。"
             }
           },
           {
@@ -646,7 +646,7 @@
       gap: 18px;
       align-items: stretch;
     }
-    .bento-grid-2-start { align-items: stretch; }
+    .bento-grid-2-start { align-items: start; }
     .bento-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -824,6 +824,75 @@
     }
     .hero-btn-row { margin-top: 2px; gap: 8px; }
     .hero-btn-row .btn { padding: 8px 14px; font-size: 0.86rem; }
+    .hero-promise {
+      margin-top: 2px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .hero-pack-bar {
+      margin-top: 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.6;
+      text-align: center;
+    }
+    .hero-pack-bar a {
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .cohort-strip,
+    .contact-cohort-note {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255, 253, 249, 0.72);
+      border: 1px solid rgba(28, 25, 23, 0.10);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .contact-cohort-note {
+      margin: 0 0 12px;
+    }
+    :root[data-theme="dark"] .cohort-strip,
+    :root[data-theme="dark"] .contact-cohort-note {
+      background: rgba(26, 24, 21, 0.46);
+      border-color: rgba(245, 239, 230, 0.14);
+    }
+    .contact-expect-note {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .read22-formula {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .pack-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(255, 253, 249, 0.84);
+      border: 1px solid rgba(28, 25, 23, 0.09);
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .pack-jump-bar a {
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: underline;
+    }
+    :root[data-theme="dark"] .pack-jump-bar {
+      background: rgba(26, 24, 21, 0.44);
+      border-color: rgba(245, 239, 230, 0.11);
+    }
     .hero-mini-box {
       margin-top: auto;
       padding: 13px 15px;
@@ -1062,6 +1131,32 @@
     .video-play-disc svg { transform: translateX(2px); }
     .video-play-btn:hover .video-play-disc { transform: scale(1.07); background: rgba(250, 248, 243, 0.3); }
     .video-play-label { font-family: var(--serif); font-size: 1rem; font-weight: 600; color: #FAF8F3; }
+    .video-cover-link {
+      text-decoration: none;
+      color: #FAF8F3;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .video-cover-link:hover { color: #FAF8F3; }
+    .video-cover-link:hover .video-play-disc { transform: scale(1.07); background: rgba(250, 248, 243, 0.3); }
+    .video-cover-preview {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .video-cover-kicker {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: rgba(250, 248, 243, 0.72);
+    }
+    .video-cover-title {
+      font-family: var(--serif);
+      font-size: clamp(0.95rem, 1.9vw, 1.15rem);
+      font-weight: 600;
+      color: #FAF8F3;
+      letter-spacing: 0.01em;
+    }
     .video-stage iframe { width: 100%; height: 100%; border: 0; display: block; }
     .video-steps {
       padding: 10px 14px;
@@ -1693,10 +1788,11 @@
 
     @media (min-width: 961px) {
       .bento-grid-2 > .bento-card { height: 100%; }
+      .bento-grid-2-start > .bento-card { height: auto; }
       #lessons { margin-top: auto; }
       #video .video-foot-row { margin-top: auto; padding-top: 4px; }
-      #read22 .endorse-grid { flex: 1; align-items: stretch; margin-block: 4px; gap: 12px; }
-      #read22 .endorse-mini { padding: 18px; justify-content: center; gap: 10px; }
+      #read22 .endorse-grid { flex: 0 0 auto; align-items: stretch; margin-block: 4px; gap: 12px; }
+      #read22 .endorse-mini { padding: 14px 16px; justify-content: flex-start; gap: 8px; }
       #read22 .endorse-mini ul { line-height: 1.72; }
       #read22 .endorse-mini li + li { margin-top: 10px; }
       #read22 > .fold-panel.card-foot { margin-top: 0; }
@@ -1729,11 +1825,11 @@
         grid-row: 2;
         justify-self: stretch;
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 2px;
         width: 100%;
       }
-      .site-nav a { padding: 7px 4px; font-size: clamp(0.8rem, 3.6vw, 0.875rem); }
+      .site-nav a { padding: 7px 2px; font-size: clamp(0.75rem, 3.2vw, 0.86rem); }
     }
     @media (max-width: 720px) {
       .pv-list, .tools-grid, .endorse-grid { grid-template-columns: 1fr; }
@@ -1783,6 +1879,7 @@
         <a href="#home">首页</a>
         <a href="#dictation">西语工具</a>
         <a href="#video">视频</a>
+        <a href="#read22">共读</a>
         <a href="#about">关于/工具</a>
       </nav>
 
@@ -1804,7 +1901,7 @@
         <div class="hero-head">
           <p class="eyebrow">《破局西语》· Chris · 在墨西哥开实体零售店，柜台西语现学现卖</p>
           <h1>西语不用记废词，<br>练熟这些就够用。</h1>
-          <p class="hero-sub">破局西语是给中文学习者用的西语听打和情景点读工具。免费，免登录，打开浏览器就能练。完整词包按需另购。</p>
+          <p class="hero-sub">面向全球华人的免费西语听打与情景点读工具：以标准西语（es-ES）为主，内置 5 国 AI 口音（含墨西哥/拉美）可选。免费、免登录，打开浏览器就能练，完整词包按需另购。</p>
           <p class="hero-offline">首次联网缓存后，内置文本可以离线读，已成功缓存的 MP3 可以离线重听。</p>
         </div>
 
@@ -1815,17 +1912,19 @@
           <li><a href="#read22"><strong>22 遍</strong> <span>共读实验</span></a></li>
         </ul>
 
-        <div class="bento-grid-3" id="path" aria-label="三入口分流">
+        <div class="bento-grid-2" id="path" aria-label="两大核心入口">
           <!-- Card 1: Free Tool + mini factura -->
           <article class="bento-card bento-card-lift">
             <span class="pill pill-blue">免费 · 免登录</span>
             <h2>免费西语听打 &amp; 点读</h2>
             <p class="card-desc">跟打、听写、默写、10 课原创情景点读与 20 篇 A1–A2 每日故事，打开浏览器就能练。</p>
             <div class="btn-row hero-btn-row">
-              <a class="btn btn-theme-blue" href="https://es.christmas52077.com/" rel="noopener noreferrer" target="_blank">打开免费听打 ↗</a>
+              <a class="btn btn-theme-blue" id="hero-primary-cta" href="https://es.christmas52077.com/?book=trial50&amp;item=6" rel="noopener noreferrer" target="_blank">免费练第 1 题：factura（30 秒）↗</a>
+              <a class="btn btn-soft-blue" href="https://es.christmas52077.com/" rel="noopener noreferrer" target="_blank">打开免费听打 ↗</a>
               <a class="btn btn-soft-blue" href="https://es.christmas52077.com/?tab=reading" rel="noopener noreferrer" target="_blank">情景点读 ↗</a>
               <a class="btn btn-soft-mint" href="https://es.christmas52077.com/?tab=stories" rel="noopener noreferrer" target="_blank">20 篇故事 ↗</a>
             </div>
+            <p class="hero-promise" id="hero-promise">免费免注册 · 今天 20 词约 3 分钟 · 明天自动到期复习 · 进度只存本机，可一键导出</p>
             <div class="hero-mini-box" id="hero-card" aria-label="首屏西语例句试看">
               <div class="factura-top">
                 <strong>先试一句 · <span lang="es">factura</span></strong>
@@ -1855,9 +1954,11 @@
           <article class="bento-card bento-card-lift">
             <span class="pill pill-yellow">8 人实验进行中</span>
             <h2>22 遍西语滚雪球共读</h2>
-            <p class="card-desc">8 个人一起听西班牙本土标准西班牙语（es-ES）示范音频，关掉麦克风各自出声跟读，从 0.6x 练到 1.0x。</p>
+            <p class="card-desc">面向全球华人，以标准西语（es-ES）为主、内置 5 国 AI 口音（含墨西哥/拉美）可选；8 人同听标准西语（es-ES）示范音频，关麦各自出声跟读，从 0.6x 练到 1.0x。</p>
+            <p class="cohort-strip">第 1 期 8 人小班已于 2026-12-14 开营 · 下一期候补登记中（满 8 人开营）· 微信群静音阶梯跟读 · 48 小时内回复</p>
             <div class="btn-row hero-btn-row">
               <button class="btn btn-soft-amber" type="button" data-open-contact="read22">我也要免费参加实验</button>
+              <a class="btn btn-soft-amber" href="https://es.christmas52077.com/?tab=reading" rel="noopener noreferrer" target="_blank">先听免费音频示范 ↗</a>
               <a class="btn btn-soft-amber" href="#read22">查看共读规则 ↓</a>
             </div>
             <div class="hero-mini-box">
@@ -1872,29 +1973,8 @@
               </ul>
             </div>
           </article>
-
-          <!-- Card 3: Full Packs & Free Trial -->
-          <article class="bento-card bento-card-lift">
-            <span class="pill pill-pink">电子词包 + 可打印 PDF</span>
-            <h2>完整西语词包 &amp; 试读</h2>
-            <p class="card-desc">先免留邮箱试读并下载 50 条西语词卡；想系统补词或守店实战，再比较三套完整词包。</p>
-            <div class="btn-row hero-btn-row">
-              <a class="btn btn-soft-rose" href="#compare">比较完整词包 ↓</a>
-              <a class="btn btn-soft-rose" href="#free">试读 50 条西语 →</a>
-            </div>
-            <div class="hero-mini-box">
-              <div class="factura-top">
-                <strong>海内外同内容 · 双渠道交付</strong>
-                <span>A4 可打印</span>
-              </div>
-              <ul class="mini-highlights">
-                <li>全阶核心 5,113 词 · 拉美实战 478 条（含 358 条实战 + 120 条一线实景增补）</li>
-                <li>单套 US$9.90（¥68）· 两套合购 US$14.90（¥98）</li>
-                <li>交付形式：可打印 A4 PDF + CSV 词包，导入听打工具永久离线练</li>
-              </ul>
-            </div>
-          </article>
         </div>
+        <p class="hero-pack-bar" id="hero-pack-bar">需要系统补词或可打印纸质手册？先 <a href="#free">免留邮箱试读 50 条西语</a>，或直接 <a href="#packs">查看完整西语词包与 PDF 对照 →</a></p>
       </section>
 
       <!-- SCREEN 2: 2-Column Bento (Tool Demo + Video) -->
@@ -1958,21 +2038,23 @@
         </article>
 
         <article class="bento-card" id="video">
-          <span class="pill pill-green">实操演示 · 按需加载</span>
+          <span class="pill pill-green">实操演示 · 封面直达</span>
           <h2>跟着演示，试一次西语听打</h2>
           <p class="card-desc">可以先看一遍操作，再打开工具，选一句你想听清的话。拼完以后，遮住答案，自己再说一次。</p>
 
           <div class="video-stage" id="video-stage">
-            <div class="video-cover" id="video-cover">
-              <span class="video-badge" aria-hidden="true">点击加载演示 · 不自动联网</span>
-              <p class="video-caption">点下方按钮后，本页会连接 YouTube 加载播放器。</p>
-              <button class="video-play-btn" id="load-video" type="button" hidden>
-                <span class="video-play-disc" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                </span>
-                <span class="video-play-label">加载 YouTube 演示</span>
-              </button>
-            </div>
+            <a class="video-cover video-cover-link" id="video-cover" href="https://youtu.be/X1Vj5nz1Ffs" target="_blank" rel="noopener noreferrer" aria-label="在 YouTube 打开听打工具实操演示视频">
+              <span class="video-badge" aria-hidden="true">《破局西语》 · 实操演示</span>
+              <div class="video-cover-preview">
+                <span class="video-cover-kicker">es.christmas52077.com · 3 分钟上手</span>
+                <strong class="video-cover-title">跟打 · 听写 · 默写 · 情景点读</strong>
+              </div>
+              <span class="video-play-disc" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span class="video-play-label">在 YouTube 打开演示 ↗</span>
+              <p class="video-caption">新窗口观看完整演示，本页不加载第三方嵌入播放器。</p>
+            </a>
           </div>
 
           <p class="video-steps">1. 看一遍操作 → 2. 打开工具选一句听写 → 3. 遮住答案自己说一遍</p>
@@ -1981,7 +2063,7 @@
             <a class="btn btn-soft-mint" href="https://youtu.be/X1Vj5nz1Ffs" target="_blank" rel="noopener noreferrer">在 YouTube 打开演示 ↗</a>
             <a class="btn btn-soft-blue" href="https://es.christmas52077.com/" target="_blank" rel="noopener noreferrer">打开免费听打 ↗</a>
           </div>
-          <p class="note">如果播放器没有显示或无法播放，请在 YouTube 打开演示。你也可以直接试试听打工具。</p>
+          <p class="note">点击上方封面或按钮将在新窗口打开 YouTube 演示；也可以直接进入免费听打工具先练一题。</p>
         </article>
       </section>
 
@@ -1991,6 +2073,7 @@
           <span class="pill pill-yellow">22 遍共读实验 · 8 人滚雪球</span>
           <h2>22 遍西语共读邀请</h2>
           <p class="card-desc">麦克风关着，你也可以把声音放出来。无论住在哪里，只要你想把听懂的西语说出来，都可以先照着这个办法试一段。</p>
+          <p class="cohort-strip" id="read22-cohort-strip">第 1 期 8 人小班已于 2026-12-14 开营 · 下一期候补登记中（满 8 人开营）· 微信群静音阶梯跟读 · 48 小时内回复</p>
           <div class="step-pills">
             <span class="pill pill-blue">0.6x 听清</span>
             <span class="step-arrow">→</span>
@@ -2016,15 +2099,17 @@
           </div>
           <div class="btn-row">
             <button class="btn btn-theme-amber" type="button" data-open-contact="read22">我也要免费参加实验</button>
+            <a class="btn btn-soft-blue" id="read22-audio-demo-btn" href="https://es.christmas52077.com/?tab=reading" target="_blank" rel="noopener noreferrer">先听免费音频示范 ↗</a>
             <a class="btn btn-soft-blue" href="#lessons">先自己练一句 →</a>
-            <a class="btn btn-soft-amber" id="read22-guide-pdf-btn" href="/downloads/poju-22-pass-reading-guide.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf">免费领 8 页共读手册（PDF） ↓</a>
+            <a class="btn btn-soft-amber" id="read22-guide-pdf-btn" href="/downloads/poju-22-pass-reading-guide.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf">在线预览/下载 8 页手册（PDF）</a>
           </div>
           <details class="fold-panel card-foot">
             <summary>展开查看 22 遍共读完整细则与减压练法</summary>
             <div class="fold-body">
+              <p class="read22-formula"><strong>22 遍构成</strong>：10 遍盲听/慢速跟读 + 5 遍精读 + 5 遍提速跟读 + 2 遍巩固复习，每天约 15–20 分钟。</p>
               <p>你有没有过这样的时刻？别人问了一句很简单的西语，你明明听懂了，轮到自己接话，却只想得起几个单词。</p>
               <p>我想邀请你一起练。无论你住在哪里，只要你是刚从零开始学西语，或是看得懂、开口时容易卡住的华人学习者，都可以先照着这个办法试一段。</p>
-              <p>这次是 8 人滚雪球共读实验。我们统一以西班牙本土标准西班牙语（es-ES）示范音频为跟读范本。大家一起静音，在自己这边出声。读错了就跟下一句，想再慢一点，就退回上一档。</p>
+              <p>这次是 8 人滚雪球共读实验。全站以标准西语（es-ES）为主，内置 5 国 AI 口音（含墨西哥/拉美）可选；共读环节统一以标准西语（es-ES）示范音频为跟读范本，大家一起静音，在自己这边出声。读错了就跟下一句，想再慢一点，就退回上一档。</p>
               <p><strong>心态减压</strong>：扔掉「学一课必须把单词语法变位全背死」的填鸭完美主义；现阶段唯一标准是明白大意、能顺当通读过去就满分，跑完两轮再回头看语法点自然水到渠成。</p>
               <h3>第一阶段 · 约 19 天，先把入门第一册 16 课读熟</h3>
               <p>每课按 10-5-5-2 分四轮跟读。往前读新课时，也把前面的旧课带回来。新课先跟读 10 遍，熟悉停顿和重音。回到这课时再跟 5 遍，留意第一次没听清的地方。下一轮再读 5 遍，试着少看几眼文字。最后 2 遍，尽量跟上示范音频，把整段连起来。</p>
@@ -2039,7 +2124,6 @@
                 <li><strong>1.0x</strong> 回到原速。跟着整句走，漏掉一个词也可以从下一处接上。</li>
               </ol>
               <p>比如，听到「<span lang="es">¿Cómo estás hoy?</span>」，先跟着说。再停掉音频，想象朋友就站在面前。只看“你今天怎么样？”，你还说得出来吗？</p>
-              <p>想一起读，可以发邮件告诉我你所在的时区、方便共读的时段，以及你最想练的一句话。也欢迎你先一个人试试，再决定要不要联系。</p>
               <p>想一起读，可以点上方「我也要免费参加实验」站内直接留言，告诉 Chris 你的西语基础和方便跟读的时间；也可以写信到 <button class="inline-contact-link" type="button" data-open-contact="read22">hello@christmas52077.com</button>（点击打开联系弹窗）。具体安排以双方确认为准。</p>
               <p><strong>共读版 · 每课 10＋5＋5＋2 遍</strong>：共读版的 10-5-5-2 按每课跟读遍数计算。站内日常听打指南按学习任务分配时间，两种练法可以分开用。 <a href="learn/spanish-10-5-5-2-dictation-guide/">阅读日常听打指南 →</a></p>
               <p><strong>音源说明</strong>：0.6x → 0.8x → 1.0x 是共读群内示范音频的跟读节奏；网页「情景点读」与听打工具统一使用 AI 合成语音（无预录或未缓存时回退系统语音），网页点读当前可选 0.75x、1.0x、1.25x。</p>
@@ -2130,7 +2214,16 @@
       <section class="bento-sec bento-card" id="packs" aria-labelledby="packs-title">
         <span class="pill pill-pink">按需选购 · 海内外内容相同</span>
         <h2 id="packs-title">需要更多练习时，再选词包</h2>
-        <p class="card-desc">听打和点读可以继续免费用。想系统补词、练工作对话，或把内容打印出来，可以在这里比较。海内外为同一份词包、内容完全相同，仅按支付方式选择渠道。</p>
+        <p class="card-desc">听打和点读可以继续免费用。想系统补词、练工作对话，或把内容打印出来，可以在这里比较（单套 US$9.90（¥68）· 两套合购 US$14.90（¥98））。海内外为同一份词包、内容完全相同，仅按支付方式选择渠道。</p>
+
+        <nav class="pack-jump-bar" id="pack-jump-bar" aria-label="付款前先看">
+          <span>付款前先看：</span>
+          <a href="#pack-faq-pricing">价格与币种</a>
+          <span aria-hidden="true">/</span>
+          <a href="#pack-delivery-info">怎么交付</a>
+          <span aria-hidden="true">/</span>
+          <a href="#pack-refund-info">退款规则</a>
+        </nav>
 
         <div class="table-wrap">
           <table class="compare-table" id="compare">
@@ -2222,12 +2315,12 @@
         </div>
 
         <div class="fold-pair" style="margin-top: 4px;">
-          <details class="fold-panel">
+          <details class="fold-panel" id="pack-policy-details">
             <summary>查看交付方式与退换说明</summary>
             <div class="fold-body">
-              <p><strong>海外交付</strong>：海外订单请查看 Gumroad 邮件和下载页（结算页按所在地区自动换算当地币种与最终金额，以付款页为准；如首次打开较慢请刷新）。</p>
+              <p id="pack-delivery-info"><strong>海外交付</strong>：海外订单请查看 Gumroad 邮件和下载页（结算页按所在地区自动换算当地币种与最终金额，以付款页为准；如首次打开较慢请刷新）。</p>
               <p><strong>国内交付</strong>：国内订单请查看爱发电自动回复中的百度网盘永久链接和提取码（支持微信支付 / 支付宝，首次打开需快捷登录/验证，国内免翻墙直连）。</p>
-              <p><strong>退换与防重</strong>：数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，请凭订单号发邮件至 <button class="inline-contact-link" type="button" data-open-contact="support">hello@christmas52077.com</button> 或在 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X 联系 @christmas52077</a> 免费补发或按平台规则处理（具体以 Gumroad / 爱发电各自政策为准）。遇到扣款异常，先查订单，切勿重复付款。</p>
+              <p id="pack-refund-info"><strong>退换与防重</strong>：数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，请凭订单号发邮件至 <button class="inline-contact-link" type="button" data-open-contact="support">hello@christmas52077.com</button> 或在 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X 联系 @christmas52077</a> 免费补发或按平台规则处理（具体以 Gumroad / 爱发电各自政策为准）。遇到扣款异常，先查订单，切勿重复付款。通过邮件或 X 私信联系，2 个工作日内回复。</p>
             </div>
           </details>
 
@@ -2243,7 +2336,7 @@
                   <h4>买完没有收到文件怎么办？</h4>
                   <p>先查订单、邮件和平台消息，暂时不要重复付款。还没找到，请把订单号和问题描述发到 <button class="inline-contact-link" type="button" data-open-contact="support">hello@christmas52077.com</button>。不要发送密码或完整支付信息。数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，也可在 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X 联系 @christmas52077</a> 凭订单号免费补发或按 Gumroad / 爱发电各自政策处理。</p>
                 </article>
-                <article class="faq-item">
+                <article class="faq-item" id="pack-faq-pricing">
                   <h4>三个词包版本有什么区别？有没有真人录音？</h4>
                   <p>词包不含真人录音文件。听打工具内置核心 100 词、拉美实战 50 句、50 条精选试读和墨西哥圣诞实战 32 词，另有 10 课、60 句原创情景点读；优先播放内置 AI 合成语音，无预录音频或未缓存时回退系统语音，已缓存内容可离线使用。打基础选全阶核心词（US$9.90 / ¥68），常用对话选拉美实战 478 条（含 358 条实战 + 120 条一线实景增补，US$9.90 / ¥68），两套都要选两套合购（US$14.90 / ¥98）。</p>
                 </article>
@@ -2333,6 +2426,7 @@
                 <div class="tool-tile">
                   <h4>italki</h4>
                   <p>想和人练对话，可以带着听打时最容易卡住的句子，找老师练一遍。</p>
+                  <p class="aff-note">推广链接 · 推荐人「诚然听不见」· 首次充值 $20+ 双方各得 $10 课时抵扣（以 italki 页面为准）</p>
                   <div class="tool-tile-foot">
                     <a href="https://www.italki.com/affshare?ref=af26039816" rel="sponsored noopener" target="_blank">前往 italki ↗</a>
                     <span class="aff-note">推广链接 · 新窗口打开</span>
@@ -2387,7 +2481,7 @@
                 </article>
                 <article class="faq-item">
                   <h4>共读音频和网页点读一样吗？</h4>
-                  <p>共读统一跟着西班牙本土标准西班牙语（es-ES）教材示范音频，从 0.6x 慢慢练到 1.0x；网页「情景点读」使用的是西班牙口音的 AI 合成语音，提供 0.75x、1.0x 和 1.25x 三档，两者音源和倍速档位不同。</p>
+                  <p>共读以标准西语（es-ES）示范音频为主，从 0.6x 慢慢练到 1.0x；听打工具同样以标准西语（es-ES）为主，内置 5 国 AI 口音（含墨西哥/拉美）可选，网页「情景点读」提供 0.75x、1.0x 和 1.25x 三档，两者音源和倍速档位不同。</p>
                 </article>
                 <article class="faq-item">
                   <h4>22 遍要一天读完吗？</h4>
@@ -2407,15 +2501,16 @@
                 </section>
                 <section id="privacy">
                   <h4>隐私与本机数据</h4>
-                  <p>主站会在当前浏览器记住你选的明暗模式。听打进度、错词和导入的词书保存在工具站所在的浏览器里。加载视频后，你的浏览器会连接 YouTube。打开外部链接后，适用相应平台的隐私规则。基础访问日志按托管平台政策处理。如果你主动在本页联系弹窗或听打工具内提交表单/反馈，你填写的联系方式、留言说明及必要上下文会经第三方表单服务 Web3Forms 发送给 Chris，仅用于回复共读邀请或售后支持；你也可以只复制邮箱主动发信，或通过 X 私信联系。本站不公开私人邮箱、电话和住址。</p>
+                  <p>主站会在当前浏览器记住你选的明暗模式。听打进度、错词和导入的词书保存在工具站所在的浏览器里。点击视频演示或外部链接后，你的浏览器会前往对应平台。打开外部链接后，适用相应平台的隐私规则。基础访问日志按托管平台政策处理。如果你主动在本页联系弹窗或听打工具内提交表单/反馈，你填写的联系方式、留言说明及必要上下文会经第三方表单服务 Web3Forms 发送给 Chris，仅用于回复共读邀请或售后支持；你也可以只复制邮箱主动发信，或通过 X 私信联系。本站不公开私人邮箱、电话和住址。</p>
                 </section>
                 <section id="contact">
                   <h4>联系与售后</h4>
-                  <p>共读咨询、使用问题和订单售后可以写信到 <button class="inline-contact-link" type="button" data-open-contact="support">hello@christmas52077.com</button>（或在 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X 联系 @christmas52077</a>）。订单问题请附订单号。退款与补发：海外价格以 Gumroad 结算页为准，国内价格以爱发电结算页为准；数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，凭订单号免费补发或按平台规则处理（具体以 Gumroad / 爱发电各自政策为准），切勿重复付款。</p>
+                  <p>共读咨询、使用问题和订单售后可以写信到 <button class="inline-contact-link" type="button" data-open-contact="support">hello@christmas52077.com</button>（或在 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X 联系 @christmas52077</a>）。订单问题请附订单号。通过邮件或 X 私信联系，2 个工作日内回复。退款与补发：海外价格以 Gumroad 结算页为准，国内价格以爱发电结算页为准；数字商品一经下载交付，不支持因个人主观原因的无理由退换；如遇文件损坏、重复付款或导入异常，凭订单号免费补发或按平台规则处理（具体以 Gumroad / 爱发电各自政策为准），切勿重复付款。</p>
                 </section>
                 <section id="disclosure">
                   <h4>推广披露</h4>
                   <p>工具推荐区标为「推广链接」的入口可能带来佣金，不会增加你的费用。是否使用这些服务由你决定。</p>
+                  <p><a href="legal/">查看独立合规说明页（/legal/） →</a></p>
                 </section>
               </div>
             </details>
@@ -2442,6 +2537,7 @@
         <li><a href="#contact">联系我 / 售后支持</a></li>
         <li><a href="#privacy">隐私</a></li>
         <li><a href="#disclosure">推广披露</a></li>
+        <li><a href="legal/">合规说明</a></li>
         <li><a href="https://transformer.gg/c/christmas52077" rel="noopener noreferrer" target="_blank">商务赞助 / 推广合作</a></li>
         <li><a href="#home">返回顶部</a></li>
       </ul>
@@ -2494,6 +2590,7 @@
         <button class="modal-close" id="contact-modal-close" type="button" aria-label="关闭联系弹窗">关闭</button>
       </div>
       <div class="modal-body">
+        <p class="contact-cohort-note" id="contact-cohort-note">第 1 期 8 人小班已于 2026-12-14 开营 · 下一期候补登记中（满 8 人开营）· 微信群静音阶梯跟读 · 48 小时内回复</p>
         <p class="contact-lead" id="contact-modal-lead">8 人小群免费跟读、关麦零社恐、随时可退。留下联系方式后，Chris 会尽快联系你拉群并发出共读指引。</p>
 
         <div class="contact-stack">
@@ -2505,9 +2602,13 @@
             <form class="contact-form" id="contact-form" novalidate>
               <input id="contact-botcheck" name="botcheck" type="text" value="" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
               <div class="contact-field">
-                <label class="contact-label" id="contact-reply-label" for="contact-reply-input">你的邮箱或微信号 <span class="contact-req" id="contact-reply-req">（必填，用来给你发共读邀请）</span></label>
-                <input class="contact-input" id="contact-reply-input" name="contact" type="text" placeholder="例如：name@example.com 或微信号" autocomplete="email" required>
+                <label class="contact-label" id="contact-reply-label" for="contact-reply-input">你的邮箱或微信/X 账号 <span class="contact-req" id="contact-reply-req">（必填，用来给你发共读邀请）</span></label>
+                <input class="contact-input" id="contact-reply-input" name="contact" type="text" placeholder="例如：name@example.com、微信号或 @X账号" autocomplete="email" required>
                 <p class="contact-field-error" id="contact-reply-error" role="alert" aria-live="assertive" hidden></p>
+              </div>
+              <div class="contact-field">
+                <label class="contact-label" for="contact-nickname-input">怎么称呼你 <span class="contact-opt">（昵称，选填）</span></label>
+                <input class="contact-input" id="contact-nickname-input" name="nickname" type="text" placeholder="例如：阿明 / Chris（可不填）" autocomplete="nickname">
               </div>
               <div class="contact-field">
                 <label class="contact-label" id="contact-note-label" for="contact-note-input"><span id="contact-note-label-text">你的西语基础 + 每天方便跟读的时间</span> <span class="contact-opt">（选填）</span></label>
@@ -2516,6 +2617,7 @@
               <div class="contact-actions-row">
                 <button class="btn btn-theme-amber" id="contact-submit-btn" type="submit">提交报名</button>
               </div>
+              <p class="contact-expect-note" id="contact-expect-note">仅用于拉群通知，绝不发广告，随时可退；提交后 48 小时内发你 8 页共读手册与第 1 天示范音频</p>
               <p class="contact-status" id="contact-form-status" role="status" aria-live="polite" hidden></p>
             </form>
           </section>
@@ -2590,8 +2692,8 @@
         { id: "home", nav: "#home" },
         { id: "dictation", nav: "#dictation" },
         { id: "video", nav: "#video" },
-        { id: "read22", nav: "#dictation" },
-        { id: "free", nav: "#dictation" },
+        { id: "read22", nav: "#read22" },
+        { id: "free", nav: "#read22" },
         { id: "packs", nav: "#dictation" },
         { id: "about", nav: "#about" }
       ];
@@ -2674,6 +2776,16 @@
           if (parent.tagName === "DETAILS") parent.open = true;
           parent = parent.parentElement;
         }
+        if (typeof target.scrollIntoView === "function") {
+          var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          setTimeout(function () {
+            try {
+              target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+            } catch (e) {
+              target.scrollIntoView();
+            }
+          }, 0);
+        }
       }
       var queued = false;
       function schedule() {
@@ -2726,27 +2838,6 @@
       if (mq.addEventListener) mq.addEventListener("change", sync);
       else if (mq.addListener) mq.addListener(sync);
       sync();
-    })();
-  </script>
-
-  <!-- Click-to-load YouTube embed -->
-  <script>
-    (function () {
-      var btn = document.getElementById("load-video");
-      var cover = document.getElementById("video-cover");
-      if (!btn || !cover) return;
-      btn.addEventListener("click", function () {
-        var frame = document.createElement("iframe");
-        frame.title = "破局西语听打工具使用演示";
-        frame.src = "https://www.youtube-nocookie.com/embed/X1Vj5nz1Ffs";
-        frame.allow = "encrypted-media; picture-in-picture; fullscreen";
-        frame.referrerPolicy = "strict-origin-when-cross-origin";
-        frame.allowFullscreen = true;
-        frame.tabIndex = 0;
-        cover.replaceWith(frame);
-        frame.focus();
-      }, { once: true });
-      btn.hidden = false;
     })();
   </script>
 
@@ -3006,12 +3097,15 @@
       var modalPill = document.getElementById("contact-modal-pill");
       var modalTitle = document.getElementById("contact-modal-title");
       var modalLead = document.getElementById("contact-modal-lead");
+      var cohortNoteEl = document.getElementById("contact-cohort-note");
+      var expectNoteEl = document.getElementById("contact-expect-note");
       var way1Title = document.getElementById("contact-way-1");
       var replyReq = document.getElementById("contact-reply-req");
       var noteLabelText = document.getElementById("contact-note-label-text");
       var form = document.getElementById("contact-form");
       var replyInput = document.getElementById("contact-reply-input");
       var replyErrorEl = document.getElementById("contact-reply-error");
+      var nicknameInput = document.getElementById("contact-nickname-input");
       var noteInput = document.getElementById("contact-note-input");
       var botcheckInput = document.getElementById("contact-botcheck");
       var submitBtn = document.getElementById("contact-submit-btn");
@@ -3027,19 +3121,21 @@
         "你好 Chris，我想免费参加 22 遍西语滚雪球共读实验：\n" +
         "1. 我的西语基础：（零基础 / 能看懂但难开口）\n" +
         "2. 我所在时区与每天方便跟读的时间：\n" +
-        "3. 方便联系我的方式（邮箱或微信号）：";
+        "3. 方便联系我的方式（邮箱或微信/X 账号）：";
       var SUPPORT_TEMPLATE =
         "你好 Chris，我需要订单或使用售后支持：\n" +
         "1. 购买平台：（Gumroad / 爱发电 / 仅工具使用咨询）\n" +
         "2. 订单号：（未涉及购买可留空）\n" +
         "3. 问题描述：（请勿附密码或完整支付信息）\n" +
-        "4. 方便回复我的方式（邮箱或微信号）：";
+        "4. 方便回复我的方式（邮箱或微信/X 账号）：";
       var CONTACT_MODES = {
         read22: {
           pillText: "免费参加 · 关麦跟读 · 零社恐",
           pillClass: "pill pill-yellow",
           title: "免费参加 22 遍西语共读实验",
           lead: "8 人小群免费跟读、关麦零社恐、随时可退。留下联系方式后，Chris 会尽快联系你拉群并发出共读指引。",
+          showCohortNote: true,
+          expectNote: "仅用于拉群通知，绝不发广告，随时可退；提交后 48 小时内发你 8 页共读手册与第 1 天示范音频",
           way1: "方式 1 · 站内直接报名",
           replyReq: "（必填，用来给你发共读邀请）",
           noteLabel: "你的西语基础 + 每天方便跟读的时间",
@@ -3051,13 +3147,15 @@
           subject: "【破局西语官网】22 遍西语共读实验报名",
           sourceLabel: "22 遍共读报名",
           noteFieldPrefix: "基础与方便跟读时间：",
-          successMsg: "报名已收到！Chris 会尽快通过你留下的邮箱或微信号联系你拉群发指引。"
+          successMsg: "报名已收到！Chris 会在 48 小时内通过你留下的邮箱或微信/X 账号联系你，并发出 8 页共读手册与第 1 天示范音频。"
         },
         support: {
           pillText: "订单售后 · 使用支持",
           pillClass: "pill pill-blue",
           title: "订单与使用售后支持",
           lead: "未收到文件、词包导入异常、重复付款或工具使用问题，请留下联系方式并附上订单信息，Chris 会尽快核查并协助处理。",
+          showCohortNote: false,
+          expectNote: "仅用于核查订单与回复处理结果，不会用于其他用途；通过邮件或 X 私信联系，2 个工作日内回复。",
           way1: "方式 1 · 站内提交售后请求",
           replyReq: "（必填，用来回复处理结果）",
           noteLabel: "购买平台（Gumroad/爱发电）、订单号及问题描述",
@@ -3069,7 +3167,7 @@
           subject: "【破局西语官网】订单与使用售后支持",
           sourceLabel: "订单与使用售后支持",
           noteFieldPrefix: "购买平台、订单号及问题描述：",
-          successMsg: "售后请求已收到！Chris 会尽快核查并通过你留下的邮箱或微信号回复你。"
+          successMsg: "售后请求已收到！Chris 会在 2 个工作日内通过你留下的邮箱或微信/X 账号回复你。"
         }
       };
       var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -3118,6 +3216,8 @@
         }
         if (modalTitle) modalTitle.textContent = mode.title;
         if (modalLead) modalLead.textContent = mode.lead;
+        if (cohortNoteEl) cohortNoteEl.hidden = !mode.showCohortNote;
+        if (expectNoteEl) expectNoteEl.textContent = mode.expectNote;
         if (way1Title) way1Title.textContent = mode.way1;
         if (replyReq) replyReq.textContent = mode.replyReq;
         if (noteLabelText) noteLabelText.textContent = mode.noteLabel;
@@ -3312,6 +3412,7 @@
           e.preventDefault();
           if (submitting) return;
           var contact = replyInput ? String(replyInput.value || "").trim() : "";
+          var nickname = nicknameInput ? String(nicknameInput.value || "").trim() : "";
           var note = noteInput ? String(noteInput.value || "").trim() : "";
           if (!contact) {
             setReplyError("请至少填写邮箱或微信/X 账号");
@@ -3331,6 +3432,7 @@
               "来源：christmas52077.com 官网弹窗（" + mode.sourceLabel + "）\n" +
               "软件版本口径：2.5.6\n" +
               "联系方式：" + contact + "\n" +
+              (nickname ? "昵称/称呼：" + nickname + "\n" : "") +
               mode.noteFieldPrefix + (note || "（未填写）")
           };
           if (isEmailAddress(contact)) {
@@ -3362,6 +3464,7 @@
               return res.json().catch(function () { return null; }).then(function (data) {
                 if (res.ok && data && data.success) {
                   if (replyInput) replyInput.value = "";
+                  if (nicknameInput) nicknameInput.value = "";
                   if (noteInput) noteInput.value = "";
                   setStatus(mode.successMsg, "ok");
                 } else {

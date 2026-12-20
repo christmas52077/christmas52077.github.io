@@ -365,6 +365,7 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
   const htmlFiles = [
     "index.html",
     path.join("now", "index.html"),
+    path.join("legal", "index.html"),
     path.join("learn", "index.html"),
     path.join("learn", "spanish-10-5-5-2-dictation-guide", "index.html"),
     path.join("learn", "minimalist-ai-workflow-for-business-owners", "index.html"),
@@ -381,7 +382,7 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
   }
 
   const nowHtml = fs.readFileSync(path.join(ROOT_DIR, "now", "index.html"), "utf8");
-  for (const nowToken of ["韦拉克鲁斯", "守店", "哑铃", "每周 1 条实战工具演示视频", "最近更新：2026 年 12 月", "https://www.youtube.com/@christmas52077"]) {
+  for (const nowToken of ["韦拉克鲁斯", "守店", "哑铃", "每周 1 条实战工具演示视频", "最近更新：2026 年 12 月", "https://youtu.be/X1Vj5nz1Ffs"]) {
     assert.ok(nowHtml.includes(nowToken), `Missing token in now/index.html: ${nowToken}`);
   }
   const sitemap = fs.readFileSync(path.join(ROOT_DIR, "sitemap.xml"), "utf8");
@@ -1229,11 +1230,11 @@ test("regression: 8-page 22-pass co-reading PDF guide is integrated in #read22 a
   const btnRowHtml = btnRowMatch[1];
   const trialIdx = btnRowHtml.indexOf("我也要免费参加实验");
   const selfIdx = btnRowHtml.indexOf("先自己练一句 →");
-  const pdfBtnIdx = btnRowHtml.indexOf("免费领 8 页共读手册（PDF） ↓");
+  const pdfBtnIdx = btnRowHtml.indexOf("在线预览/下载 8 页手册（PDF）");
   assert.ok(trialIdx !== -1 && selfIdx !== -1 && pdfBtnIdx !== -1, "Missing expected buttons in #read22 .btn-row");
   assert.ok(trialIdx < selfIdx && selfIdx < pdfBtnIdx, "Unexpected button order in #read22 .btn-row");
 
-  const expectedTag = '<a class="btn btn-soft-amber" id="read22-guide-pdf-btn" href="/downloads/poju-22-pass-reading-guide.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf">免费领 8 页共读手册（PDF） ↓</a>';
+  const expectedTag = '<a class="btn btn-soft-amber" id="read22-guide-pdf-btn" href="/downloads/poju-22-pass-reading-guide.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf">在线预览/下载 8 页手册（PDF）</a>';
   assert.ok(btnRowHtml.includes(expectedTag), "Missing exact #read22-guide-pdf-btn markup");
 
   const headersTxt = fs.readFileSync(path.join(ROOT_DIR, "_headers"), "utf8");
@@ -1244,21 +1245,21 @@ test("regression: 8-page 22-pass co-reading PDF guide is integrated in #read22 a
 test("regression: minimal UX polish (B1/B2/B3/B4/B7)", async () => {
   const indexHtml = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
 
-  // B1: Only '打开免费听打 ↗' is a solid/primary button inside hero #path
-  const pathStart = indexHtml.indexOf('<div class="bento-grid-3" id="path"');
+  // B1: Only '免费练第 1 题：factura（30 秒）↗' is a solid/primary button inside hero #path
+  const pathStart = indexHtml.indexOf('<div class="bento-grid-2" id="path"');
   assert.ok(pathStart !== -1, "Missing #path container");
   const pathEnd = indexHtml.indexOf("</section>", pathStart);
   const pathHtml = indexHtml.slice(pathStart, pathEnd);
   const primaryMatches = [...pathHtml.matchAll(/class="[^"]*\b(btn-theme-[a-z]+|btn-solid)\b[^"]*"[^>]*>([^<]+)</g)];
   assert.equal(primaryMatches.length, 1, `Expected strictly 1 primary button in #path, found ${primaryMatches.length}`);
-  assert.equal(primaryMatches[0][2].trim(), "打开免费听打 ↗");
+  assert.equal(primaryMatches[0][2].trim(), "免费练第 1 题：factura（30 秒）↗");
   assert.ok(
     pathHtml.includes('<button class="btn btn-soft-amber" type="button" data-open-contact="read22">我也要免费参加实验</button>'),
     "#path Card 2 CTA should be soft/secondary"
   );
   assert.ok(
-    pathHtml.includes('<a class="btn btn-soft-rose" href="#compare">比较完整词包 ↓</a>'),
-    "#path Card 3 CTA should be soft/secondary"
+    pathHtml.includes('id="hero-pack-bar"'),
+    "Expected lightweight #hero-pack-bar below hero cards"
   );
 
   // B2: Hero eyebrow includes 墨西哥 identity
@@ -1275,8 +1276,8 @@ test("regression: minimal UX polish (B1/B2/B3/B4/B7)", async () => {
   assert.equal(bodyHtml.includes("youtube.com/@christmas52077"), false, "YouTube channel link leaked in body");
   assert.equal(bodyHtml.includes("bsky.app"), false, "Bluesky link leaked in body");
   assert.equal(bodyHtml.includes("Bluesky"), false, "Bluesky label leaked in body");
-  const demoVideoLinks = bodyHtml.match(/href="https:\/\/youtu\.be\/X1Vj5nz1Ffs"[^>]*>在 YouTube 打开演示 ↗<\/a>/g) || [];
-  assert.equal(demoVideoLinks.length, 2, `Expected 2 specific YouTube demo links, found ${demoVideoLinks.length}`);
+  const demoVideoLinks = bodyHtml.match(/href="https:\/\/youtu\.be\/X1Vj5nz1Ffs"[^>]*>[\s\S]*?在 YouTube 打开演示 ↗[\s\S]*?<\/a>/g) || [];
+  assert.ok(demoVideoLinks.length >= 2, `Expected at least 2 specific YouTube demo links, found ${demoVideoLinks.length}`);
 
   // B4: Empty submit inline red error right below #contact-reply-input + vm behavior test
   assert.match(
@@ -1326,9 +1327,10 @@ test("regression: minimal UX polish (B1/B2/B3/B4/B7)", async () => {
   const contactEls = new Map();
   for (const id of [
     "contact-modal", "contact-modal-close", "contact-modal-pill", "contact-modal-title",
-    "contact-modal-lead", "contact-way-1", "contact-reply-req", "contact-note-label-text",
-    "contact-form", "contact-reply-input", "contact-reply-error", "contact-note-input",
-    "contact-botcheck", "contact-submit-btn", "contact-form-status", "copy-email-btn", "copy-template-btn",
+    "contact-modal-lead", "contact-cohort-note", "contact-expect-note", "contact-way-1",
+    "contact-reply-req", "contact-note-label-text", "contact-form", "contact-reply-input",
+    "contact-reply-error", "contact-nickname-input", "contact-note-input", "contact-botcheck",
+    "contact-submit-btn", "contact-form-status", "copy-email-btn", "copy-template-btn",
   ]) {
     contactEls.set(id, makeFakeEl(id));
   }
@@ -1493,4 +1495,99 @@ test("regression: minimal UX polish (B1/B2/B3/B4/B7)", async () => {
 
   // B7c: Footer Ctrl + F5 refresh hint removed
   assert.equal(/Ctrl\s*\+\s*F5|Cmd\s*\+\s*Shift\s*\+\s*R/i.test(indexHtml), false, "Footer refresh hint still present");
+});
+
+test("regression: round-3 final polish (R1/R2/R3/R6/S3/S4/S5)", () => {
+  const indexHtml = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
+  const nowHtml = fs.readFileSync(path.join(ROOT_DIR, "now", "index.html"), "utf8");
+  const legalHtml = fs.readFileSync(path.join(ROOT_DIR, "legal", "index.html"), "utf8");
+  const headersTxt = fs.readFileSync(path.join(ROOT_DIR, "_headers"), "utf8");
+  const sitemapXml = fs.readFileSync(path.join(ROOT_DIR, "sitemap.xml"), "utf8");
+
+  // R3: Hero dual-focus (听打 + 共读), zero price clutter, factura primary CTA, promise line, lightweight pack link
+  const heroMatch = indexHtml.match(/<section class="hero" id="home"[\s\S]*?<\/section>/);
+  assert.ok(heroMatch, "Missing #home hero section");
+  const heroHtml = heroMatch[0];
+  const pathCards = heroHtml.match(/<article class="bento-card\b/g) || [];
+  assert.equal(pathCards.length, 2, `Expected strictly 2 cards in hero #path, found ${pathCards.length}`);
+  assert.ok(heroHtml.includes('class="bento-grid-2" id="path"'), "Hero #path must use .bento-grid-2");
+  assert.equal(/US\$|¥68|¥98/.test(heroHtml), false, "Hero #home should not display pack prices");
+  assert.ok(
+    heroHtml.includes('id="hero-primary-cta" href="https://es.christmas52077.com/?book=trial50&amp;item=6" rel="noopener noreferrer" target="_blank">免费练第 1 题：factura（30 秒）↗</a>'),
+    "Missing R3 primary CTA linking to factura item=6"
+  );
+  assert.ok(
+    heroHtml.includes("免费免注册 · 今天 20 词约 3 分钟 · 明天自动到期复习 · 进度只存本机，可一键导出"),
+    "Missing R3 hero promise line"
+  );
+  assert.ok(
+    heroHtml.includes('id="hero-pack-bar"') && heroHtml.includes('href="#packs"'),
+    "Missing lightweight #hero-pack-bar link to #packs"
+  );
+
+  // R1 + R2 + R6: Cohort strip, 22-pass formula, modal privacy/expectation & optional nickname, audio demo button
+  const cohortLine = "第 1 期 8 人小班已于 2026-12-14 开营 · 下一期候补登记中（满 8 人开营）· 微信群静音阶梯跟读 · 48 小时内回复";
+  assert.ok(indexHtml.includes(`id="read22-cohort-strip">${cohortLine}</p>`), "Missing cohort strip in #read22");
+  assert.ok(indexHtml.includes(`id="contact-cohort-note">${cohortLine}</p>`), "Missing cohort strip in #contact-modal");
+  assert.ok(
+    indexHtml.includes("10 遍盲听/慢速跟读 + 5 遍精读 + 5 遍提速跟读 + 2 遍巩固复习，每天约 15–20 分钟"),
+    "Missing 22-pass breakdown formula in #read22 details"
+  );
+  assert.ok(
+    indexHtml.includes("仅用于拉群通知，绝不发广告，随时可退；提交后 48 小时内发你 8 页共读手册与第 1 天示范音频"),
+    "Missing expectation/privacy note in #contact-modal"
+  );
+  assert.ok(indexHtml.includes('id="contact-nickname-input"'), "Missing optional nickname input in #contact-modal");
+  assert.ok(indexHtml.includes("你的邮箱或微信/X 账号"), "Unified contact field label missing");
+  assert.ok(
+    indexHtml.includes('id="read22-audio-demo-btn" href="https://es.christmas52077.com/?tab=reading"') &&
+      indexHtml.includes("先听免费音频示范 ↗"),
+    "Missing R2 free audio demo button in #read22"
+  );
+
+  // S3 + S5: italki transparent disclosure + pack jump bar + 2-business-day SLA
+  assert.ok(
+    indexHtml.includes("推广链接 · 推荐人「诚然听不见」· 首次充值 $20+ 双方各得 $10 课时抵扣（以 italki 页面为准）"),
+    "Missing S3 italki transparent disclosure"
+  );
+  for (const anchor of ["#pack-faq-pricing", "#pack-delivery-info", "#pack-refund-info"]) {
+    assert.ok(indexHtml.includes(`href="${anchor}"`), `Missing #pack-jump-bar link to ${anchor}`);
+    assert.ok(indexHtml.includes(`id="${anchor.slice(1)}"`), `Missing target element ${anchor}`);
+  }
+  assert.ok(indexHtml.includes("付款前先看："), "Missing #pack-jump-bar header");
+  assert.ok(indexHtml.includes("通过邮件或 X 私信联系，2 个工作日内回复。"), "Missing S5 2-business-day SLA");
+
+  // S4: Remove YouTube channel & Bluesky from ALL visible pages, replace iframe with cover link, fix nav/scrollspy/whitespace, /legal/, unified accent positioning
+  const bodyHtml = indexHtml.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1] || "";
+  const allVisiblePages = [
+    ["index.html body", bodyHtml],
+    ["now/index.html", nowHtml],
+    ["legal/index.html", legalHtml],
+    ["learn/index.html", fs.readFileSync(path.join(ROOT_DIR, "learn", "index.html"), "utf8")],
+    ["learn/dictation", fs.readFileSync(path.join(ROOT_DIR, "learn", "spanish-10-5-5-2-dictation-guide", "index.html"), "utf8")],
+    ["learn/ai", fs.readFileSync(path.join(ROOT_DIR, "learn", "minimalist-ai-workflow-for-business-owners", "index.html"), "utf8")],
+  ];
+  for (const [label, html] of allVisiblePages) {
+    assert.equal(html.includes("youtube.com/@christmas52077"), false, `YouTube channel link leaked in ${label}`);
+    assert.equal(/bsky\.app|Bluesky/i.test(html), false, `Bluesky link leaked in ${label}`);
+  }
+  assert.equal(indexHtml.includes("youtube-nocookie.com/embed"), false, "YouTube iframe embed should be removed");
+  assert.equal(indexHtml.includes('id="load-video"'), false, "Old iframe load button should be removed");
+  assert.ok(indexHtml.includes('class="video-cover video-cover-link" id="video-cover" href="https://youtu.be/X1Vj5nz1Ffs"'), "Missing styled video cover direct link");
+
+  const navHtml = indexHtml.match(/<nav class="site-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || "";
+  assert.ok(navHtml.includes('<a href="#read22">共读</a>'), "Navbar missing #read22 link");
+  assert.ok(indexHtml.includes('{ id: "read22", nav: "#read22" }'), "Scroll spy missing #read22 mapping");
+  assert.ok(indexHtml.includes('{ id: "free", nav: "#read22" }'), "Scroll spy missing #free -> #read22 mapping");
+  assert.ok(indexHtml.includes(".bento-grid-2-start { align-items: start; }"), "#read22 row must align-items: start to eliminate blank stretch");
+
+  assert.ok(legalHtml.includes("隐私、免责与推广披露"), "legal/index.html missing expected title");
+  assert.ok(legalHtml.includes("诚然听不见"), "legal/index.html missing italki referrer disclosure");
+  assert.match(headersTxt, /\/legal\/\r?\n\s+Cache-Control:\s*no-cache/);
+  assert.ok(sitemapXml.includes("https://christmas52077.com/legal/"), "sitemap.xml missing /legal/");
+
+  const accentPhrase = "以标准西语（es-ES）为主，内置 5 国 AI 口音（含墨西哥/拉美）可选";
+  assert.ok(indexHtml.includes(accentPhrase), "index.html missing unified accent positioning");
+  assert.ok(legalHtml.includes(accentPhrase), "legal/index.html missing unified accent positioning");
+  assert.equal(indexHtml.includes("西班牙本土标准西班牙语"), false, "Old Spain-only phrasing still present in index.html");
 });

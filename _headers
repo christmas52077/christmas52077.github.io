@@ -13,6 +13,9 @@
 /now/
   Cache-Control: no-cache
 
+/legal/
+  Cache-Control: no-cache
+
 /learn/
   Cache-Control: no-cache
 
