@@ -1210,3 +1210,33 @@ test("regression: v2.5.6 dynamic contact modal branching, unified copy, and zero
   assert.ok(indexHtml.includes("软件版本口径：2.5.6"), "index.html Web3Forms payload missing 2.5.6");
   assert.ok(readmeMd.includes("SoftwareApplication（听打软件 V2.5.6）"), "README.md missing V2.5.6");
 });
+
+test("regression: 8-page 22-pass co-reading PDF guide is integrated in #read22 and _headers", () => {
+  const pdfPath = path.join(ROOT_DIR, "downloads", "poju-22-pass-reading-guide.pdf");
+  assert.ok(fs.existsSync(pdfPath), "Missing downloads/poju-22-pass-reading-guide.pdf");
+  const pdfBuf = fs.readFileSync(pdfPath);
+  assert.ok(pdfBuf.length > 100 * 1024, `Unexpectedly small PDF size: ${pdfBuf.length}`);
+  assert.equal(pdfBuf.subarray(0, 5).toString("ascii"), "%PDF-", "Invalid PDF header");
+
+  const indexHtml = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
+  const read22Start = indexHtml.indexOf('<article class="bento-card" id="read22">');
+  assert.ok(read22Start !== -1, "Missing #read22 card in index.html");
+  const read22End = indexHtml.indexOf("</article>", read22Start);
+  const read22Html = indexHtml.slice(read22Start, read22End);
+
+  const btnRowMatch = read22Html.match(/<div class="btn-row">([\s\S]*?)<\/div>/);
+  assert.ok(btnRowMatch, "Missing .btn-row inside #read22");
+  const btnRowHtml = btnRowMatch[1];
+  const trialIdx = btnRowHtml.indexOf("我也要免费参加实验");
+  const selfIdx = btnRowHtml.indexOf("先自己练一句 →");
+  const pdfBtnIdx = btnRowHtml.indexOf("免费领 8 页共读手册（PDF） ↓");
+  assert.ok(trialIdx !== -1 && selfIdx !== -1 && pdfBtnIdx !== -1, "Missing expected buttons in #read22 .btn-row");
+  assert.ok(trialIdx < selfIdx && selfIdx < pdfBtnIdx, "Unexpected button order in #read22 .btn-row");
+
+  const expectedTag = '<a class="btn btn-soft-amber" id="read22-guide-pdf-btn" href="/downloads/poju-22-pass-reading-guide.pdf" target="_blank" rel="noopener noreferrer" type="application/pdf">免费领 8 页共读手册（PDF） ↓</a>';
+  assert.ok(btnRowHtml.includes(expectedTag), "Missing exact #read22-guide-pdf-btn markup");
+
+  const headersTxt = fs.readFileSync(path.join(ROOT_DIR, "_headers"), "utf8");
+  assert.match(headersTxt, /\/downloads\/\*\.csv\r?\n\s+Cache-Control:\s*no-cache/);
+  assert.match(headersTxt, /\/downloads\/\*\.pdf\r?\n\s+Cache-Control:\s*no-cache/);
+});

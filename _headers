@@ -24,3 +24,6 @@
 
 /downloads/*.csv
   Cache-Control: no-cache
+
+/downloads/*.pdf
+  Cache-Control: no-cache
