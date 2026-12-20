@@ -1174,7 +1174,7 @@ test("regression: v2.5.6 dynamic contact modal branching, unified copy, and zero
 
   // 2. Five unified copy points
   for (const token of [
-    "《破局西语》 · Chris · 海外实体店一线实战整理",
+    "《破局西语》· Chris · 在墨西哥开实体零售店，柜台西语现学现卖",
     "去练这个词 · factura ↗",
     "单套 US$9.90（¥68）· 两套合购 US$14.90（¥98）",
     "408 条词句 × 6 音色（2,448 条免费 AI 语音 MP3）",
@@ -1239,4 +1239,258 @@ test("regression: 8-page 22-pass co-reading PDF guide is integrated in #read22 a
   const headersTxt = fs.readFileSync(path.join(ROOT_DIR, "_headers"), "utf8");
   assert.match(headersTxt, /\/downloads\/\*\.csv\r?\n\s+Cache-Control:\s*no-cache/);
   assert.match(headersTxt, /\/downloads\/\*\.pdf\r?\n\s+Cache-Control:\s*no-cache/);
+});
+
+test("regression: minimal UX polish (B1/B2/B3/B4/B7)", async () => {
+  const indexHtml = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
+
+  // B1: Only '打开免费听打 ↗' is a solid/primary button inside hero #path
+  const pathStart = indexHtml.indexOf('<div class="bento-grid-3" id="path"');
+  assert.ok(pathStart !== -1, "Missing #path container");
+  const pathEnd = indexHtml.indexOf("</section>", pathStart);
+  const pathHtml = indexHtml.slice(pathStart, pathEnd);
+  const primaryMatches = [...pathHtml.matchAll(/class="[^"]*\b(btn-theme-[a-z]+|btn-solid)\b[^"]*"[^>]*>([^<]+)</g)];
+  assert.equal(primaryMatches.length, 1, `Expected strictly 1 primary button in #path, found ${primaryMatches.length}`);
+  assert.equal(primaryMatches[0][2].trim(), "打开免费听打 ↗");
+  assert.ok(
+    pathHtml.includes('<button class="btn btn-soft-amber" type="button" data-open-contact="read22">我也要免费参加实验</button>'),
+    "#path Card 2 CTA should be soft/secondary"
+  );
+  assert.ok(
+    pathHtml.includes('<a class="btn btn-soft-rose" href="#compare">比较完整词包 ↓</a>'),
+    "#path Card 3 CTA should be soft/secondary"
+  );
+
+  // B2: Hero eyebrow includes 墨西哥 identity
+  assert.ok(
+    indexHtml.includes('<p class="eyebrow">《破局西语》· Chris · 在墨西哥开实体零售店，柜台西语现学现卖</p>'),
+    "Missing updated B2 hero eyebrow"
+  );
+  assert.equal(indexHtml.includes("海外实体店一线实战整理"), false, "Old eyebrow wording still present");
+
+  // B3: Visible body excludes YouTube channel homepage & Bluesky, keeps specific video demo links
+  const bodyMatch = indexHtml.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
+  assert.ok(bodyMatch, "Missing <body> element");
+  const bodyHtml = bodyMatch[1];
+  assert.equal(bodyHtml.includes("youtube.com/@christmas52077"), false, "YouTube channel link leaked in body");
+  assert.equal(bodyHtml.includes("bsky.app"), false, "Bluesky link leaked in body");
+  assert.equal(bodyHtml.includes("Bluesky"), false, "Bluesky label leaked in body");
+  const demoVideoLinks = bodyHtml.match(/href="https:\/\/youtu\.be\/X1Vj5nz1Ffs"[^>]*>在 YouTube 打开演示 ↗<\/a>/g) || [];
+  assert.equal(demoVideoLinks.length, 2, `Expected 2 specific YouTube demo links, found ${demoVideoLinks.length}`);
+
+  // B4: Empty submit inline red error right below #contact-reply-input + vm behavior test
+  assert.match(
+    indexHtml,
+    /id="contact-reply-input"[^>]*>\s*<p class="contact-field-error" id="contact-reply-error" role="alert" aria-live="assertive" hidden><\/p>/
+  );
+  const contactScriptMatch = indexHtml.match(
+    /<!-- Unified Contact & Free Experiment Modal controller[\s\S]*?<script>([\s\S]*?)<\/script>/
+  );
+  assert.ok(contactScriptMatch, "Missing contact modal inline script");
+
+  function makeFakeEl(id) {
+    const attrs = new Map();
+    const listeners = new Map();
+    const classes = new Set();
+    return {
+      id,
+      value: "",
+      textContent: "",
+      className: "",
+      hidden: id === "contact-modal" || id === "contact-reply-error" || id === "contact-form-status",
+      disabled: false,
+      style: {},
+      classList: {
+        add(c) { classes.add(c); },
+        remove(c) { classes.delete(c); },
+        contains(c) { return classes.has(c); },
+      },
+      setAttribute(k, v) { attrs.set(k, String(v)); },
+      getAttribute(k) { return attrs.has(k) ? attrs.get(k) : null; },
+      removeAttribute(k) { attrs.delete(k); },
+      addEventListener(type, fn) {
+        if (!listeners.has(type)) listeners.set(type, []);
+        listeners.get(type).push(fn);
+      },
+      dispatch(type, event = {}) {
+        const list = listeners.get(type) || [];
+        for (const fn of list) fn(event);
+      },
+      focus() {},
+      querySelectorAll() { return []; },
+      getClientRects() { return []; },
+      offsetParent: null,
+    };
+  }
+
+  const contactEls = new Map();
+  for (const id of [
+    "contact-modal", "contact-modal-close", "contact-modal-pill", "contact-modal-title",
+    "contact-modal-lead", "contact-way-1", "contact-reply-req", "contact-note-label-text",
+    "contact-form", "contact-reply-input", "contact-reply-error", "contact-note-input",
+    "contact-botcheck", "contact-submit-btn", "contact-form-status", "copy-email-btn", "copy-template-btn",
+  ]) {
+    contactEls.set(id, makeFakeEl(id));
+  }
+  let contactFetchCalled = false;
+  const contactDoc = {
+    body: { style: {}, children: [] },
+    activeElement: null,
+    getElementById(id) { return contactEls.get(id) || null; },
+    addEventListener() {},
+  };
+  vm.runInNewContext(contactScriptMatch[1], {
+    document: contactDoc,
+    navigator: {},
+    fetch: async () => { contactFetchCalled = true; return { ok: true, json: async () => ({ success: true }) }; },
+    setTimeout,
+    clearTimeout,
+    AbortController,
+  });
+  let prevented = false;
+  contactEls.get("contact-reply-input").value = "   ";
+  contactEls.get("contact-form").dispatch("submit", { preventDefault() { prevented = true; } });
+  assert.equal(prevented, true, "Empty submit should call preventDefault");
+  assert.equal(contactFetchCalled, false, "Empty submit must not call fetch");
+  assert.equal(contactEls.get("contact-reply-error").hidden, false, "Inline error must be visible on empty submit");
+  assert.equal(contactEls.get("contact-reply-error").textContent, "请至少填写邮箱或微信/X 账号");
+  assert.equal(contactEls.get("contact-reply-input").getAttribute("aria-invalid"), "true");
+  assert.equal(contactEls.get("contact-reply-input").classList.contains("is-invalid"), true);
+  assert.equal(contactEls.get("contact-form-status").hidden, true, "Top-level status should stay hidden for empty field error");
+
+  contactEls.get("contact-reply-input").value = "user@example.com";
+  contactEls.get("contact-reply-input").dispatch("input");
+  assert.equal(contactEls.get("contact-reply-error").hidden, true, "Inline error should clear once user types");
+  assert.equal(contactEls.get("contact-reply-input").getAttribute("aria-invalid"), null);
+
+  // B7a: Navbar rename & scroll spy mapping
+  const navMatch = indexHtml.match(/<nav class="site-nav"[^>]*>([\s\S]*?)<\/nav>/);
+  assert.ok(navMatch, "Missing .site-nav");
+  assert.ok(navMatch[1].includes('<a href="#about">关于/工具</a>'), "Navbar missing 关于/工具 link");
+  assert.equal(navMatch[1].includes("实验室"), false, "Old 实验室 label still in navbar");
+  assert.ok(indexHtml.includes('{ id: "about", nav: "#about" }'), "Scroll spy missing #about mapping");
+  assert.ok(indexHtml.includes("scrollHeight - 24"), "Scroll spy missing bottom-of-page fallback");
+  assert.ok(indexHtml.includes("sideBySide"), "Scroll spy missing side-by-side desktop check");
+
+  // B7b: Hero audio first-click stop immediately resets UI (both Audio and TTS fallback)
+  const audioScriptMatch = indexHtml.match(
+    /<!-- Click-to-play hero Spanish audio[\s\S]*?<script>([\s\S]*?)<\/script>/
+  );
+  assert.ok(audioScriptMatch, "Missing hero audio inline script");
+
+  function runAudioHarness() {
+    const audioBtn = makeFakeEl("hero-audio-btn");
+    audioBtn.setAttribute("data-audio-url", "https://es.christmas52077.com/audio/test.mp3");
+    audioBtn.setAttribute("data-fallback-text", "¿Me puede enviar la factura por correo?");
+    audioBtn.setAttribute("aria-pressed", "false");
+    audioBtn.textContent = "▶ 听标准西语发音";
+    const statusEl = makeFakeEl("hero-audio-status");
+    const createdAudios = [];
+    let cancelCount = 0;
+    let lastUtter = null;
+
+    class FakeAudio {
+      constructor() {
+        this.preload = "";
+        this.src = "";
+        this.paused = true;
+        this.currentTime = 0;
+        this.onplaying = null;
+        this.onended = null;
+        this.onerror = null;
+        this.onpause = null;
+        this._resolvePlay = null;
+        this._rejectPlay = null;
+        createdAudios.push(this);
+      }
+      play() {
+        this.paused = false;
+        return new Promise((resolve, reject) => {
+          this._resolvePlay = resolve;
+          this._rejectPlay = reject;
+        });
+      }
+      pause() {
+        this.paused = true;
+      }
+    }
+
+    class FakeUtterance {
+      constructor(text) {
+        this.text = text;
+        this.lang = "";
+        this.rate = 1;
+        this.voice = null;
+        this.onend = null;
+        this.onerror = null;
+      }
+    }
+
+    const win = {
+      speechSynthesis: {
+        speaking: false,
+        pending: false,
+        cancel() {
+          cancelCount += 1;
+          this.speaking = false;
+        },
+        getVoices() { return [{ lang: "es-ES" }]; },
+        speak(u) {
+          lastUtter = u;
+          this.speaking = true;
+        },
+      },
+      SpeechSynthesisUtterance: FakeUtterance,
+    };
+
+    vm.runInNewContext(audioScriptMatch[1], {
+      document: {
+        getElementById(id) {
+          if (id === "hero-audio-btn") return audioBtn;
+          if (id === "hero-audio-status") return statusEl;
+          return null;
+        },
+      },
+      window: win,
+      Audio: FakeAudio,
+      SpeechSynthesisUtterance: FakeUtterance,
+    });
+
+    return { audioBtn, statusEl, createdAudios, getCancelCount: () => cancelCount, getLastUtter: () => lastUtter };
+  }
+
+  // Case 1: Audio play -> playing -> first Stop click resets immediately; late playing/resolve cannot revert
+  const h1 = runAudioHarness();
+  h1.audioBtn.dispatch("click");
+  assert.equal(h1.audioBtn.getAttribute("aria-pressed"), "true");
+  const a1 = h1.createdAudios[0];
+  const stalePlaying = a1.onplaying;
+  a1.onplaying();
+  assert.equal(h1.audioBtn.textContent, "■ 停止发音");
+  h1.audioBtn.dispatch("click");
+  assert.equal(h1.audioBtn.textContent, "▶ 听标准西语发音", "First Stop click must reset immediately");
+  assert.equal(h1.audioBtn.getAttribute("aria-pressed"), "false");
+  assert.equal(a1.paused, true);
+  if (stalePlaying) stalePlaying();
+  a1._resolvePlay();
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(h1.audioBtn.textContent, "▶ 听标准西语发音", "Late events/promises must not flip back to Stop");
+  assert.equal(h1.audioBtn.getAttribute("aria-pressed"), "false");
+
+  // Case 2: MP3 error -> TTS fallback -> first Stop click resets immediately and cancels speechSynthesis
+  const h2 = runAudioHarness();
+  h2.audioBtn.dispatch("click");
+  const a2 = h2.createdAudios[0];
+  a2.onerror();
+  assert.equal(h2.audioBtn.textContent, "■ 停止发音");
+  assert.equal(h2.statusEl.textContent, "使用设备西语语音播报");
+  const cancelsBeforeStop = h2.getCancelCount();
+  h2.audioBtn.dispatch("click");
+  assert.equal(h2.audioBtn.textContent, "▶ 听标准西语发音", "First Stop click on TTS must reset immediately");
+  assert.equal(h2.audioBtn.getAttribute("aria-pressed"), "false");
+  assert.equal(h2.statusEl.textContent, "");
+  assert.ok(h2.getCancelCount() > cancelsBeforeStop, "Stopping TTS must call speechSynthesis.cancel()");
+
+  // B7c: Footer Ctrl + F5 refresh hint removed
+  assert.equal(/Ctrl\s*\+\s*F5|Cmd\s*\+\s*Shift\s*\+\s*R/i.test(indexHtml), false, "Footer refresh hint still present");
 });

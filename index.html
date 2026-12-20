@@ -1501,6 +1501,18 @@
       border-color: var(--ink);
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
+    .contact-input.is-invalid,
+    .contact-input[aria-invalid="true"] {
+      border-color: var(--err-fg);
+      box-shadow: 0 0 0 3px var(--err-bg);
+    }
+    .contact-field-error {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--err-fg);
+      font-weight: 500;
+    }
     .contact-status {
       margin: 0;
       padding: 10px 12px;
@@ -1770,8 +1782,8 @@
       <nav class="site-nav" aria-label="主导航">
         <a href="#home">首页</a>
         <a href="#dictation">西语工具</a>
-        <a href="#lab">实验室</a>
         <a href="#video">视频</a>
+        <a href="#about">关于/工具</a>
       </nav>
 
       <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换到深色" hidden>
@@ -1790,7 +1802,7 @@
       <!-- SCREEN 1: Compact Hero + Proof Pills + 3-Way Bento Router (3B) -->
       <section class="hero" id="home" aria-label="开篇">
         <div class="hero-head">
-          <p class="eyebrow">《破局西语》 · Chris · 海外实体店一线实战整理</p>
+          <p class="eyebrow">《破局西语》· Chris · 在墨西哥开实体零售店，柜台西语现学现卖</p>
           <h1>西语不用记废词，<br>练熟这些就够用。</h1>
           <p class="hero-sub">破局西语是给中文学习者用的西语听打和情景点读工具。免费，免登录，打开浏览器就能练。完整词包按需另购。</p>
           <p class="hero-offline">首次联网缓存后，内置文本可以离线读，已成功缓存的 MP3 可以离线重听。</p>
@@ -1845,7 +1857,7 @@
             <h2>22 遍西语滚雪球共读</h2>
             <p class="card-desc">8 个人一起听西班牙本土标准西班牙语（es-ES）示范音频，关掉麦克风各自出声跟读，从 0.6x 练到 1.0x。</p>
             <div class="btn-row hero-btn-row">
-              <button class="btn btn-theme-amber" type="button" data-open-contact="read22">我也要免费参加实验</button>
+              <button class="btn btn-soft-amber" type="button" data-open-contact="read22">我也要免费参加实验</button>
               <a class="btn btn-soft-amber" href="#read22">查看共读规则 ↓</a>
             </div>
             <div class="hero-mini-box">
@@ -1867,7 +1879,7 @@
             <h2>完整西语词包 &amp; 试读</h2>
             <p class="card-desc">先免留邮箱试读并下载 50 条西语词卡；想系统补词或守店实战，再比较三套完整词包。</p>
             <div class="btn-row hero-btn-row">
-              <a class="btn btn-theme-rose" href="#compare">比较完整词包 ↓</a>
+              <a class="btn btn-soft-rose" href="#compare">比较完整词包 ↓</a>
               <a class="btn btn-soft-rose" href="#free">试读 50 条西语 →</a>
             </div>
             <div class="hero-mini-box">
@@ -2348,8 +2360,6 @@
               <h3 style="margin-bottom: 6px; font-size: 1rem;">关注与联系</h3>
               <div class="links-pills">
                 <a href="https://x.com/christmas52077" rel="noopener noreferrer" target="_blank">X 日常记录 ↗</a>
-                <a href="https://www.youtube.com/@christmas52077" rel="noopener noreferrer" target="_blank">YouTube 演示 ↗</a>
-                <a href="https://bsky.app/profile/christmas52077.bsky.social" rel="noopener noreferrer" target="_blank">Bluesky 更新 ↗</a>
                 <a href="https://transformer.gg/c/christmas52077" rel="noopener noreferrer" target="_blank">商务赞助与推广合作 ↗</a>
                 <button class="link-pill-btn" type="button" data-open-contact="support">联系我 / 售后支持</button>
               </div>
@@ -2435,7 +2445,6 @@
         <li><a href="https://transformer.gg/c/christmas52077" rel="noopener noreferrer" target="_blank">商务赞助 / 推广合作</a></li>
         <li><a href="#home">返回顶部</a></li>
       </ul>
-      <p class="foot-meta">内容与词库持续更新；若页面未同步最新改动，电脑按 Ctrl + F5（Mac 按 Cmd + Shift + R）刷新即可获取最新版。</p>
       <p class="foot-meta">本页提供常见问题和邮件联系方式，不会将问题发送到云端助手。 © 2026 《破局西语》 · Chris</p>
     </div>
   </footer>
@@ -2498,6 +2507,7 @@
               <div class="contact-field">
                 <label class="contact-label" id="contact-reply-label" for="contact-reply-input">你的邮箱或微信号 <span class="contact-req" id="contact-reply-req">（必填，用来给你发共读邀请）</span></label>
                 <input class="contact-input" id="contact-reply-input" name="contact" type="text" placeholder="例如：name@example.com 或微信号" autocomplete="email" required>
+                <p class="contact-field-error" id="contact-reply-error" role="alert" aria-live="assertive" hidden></p>
               </div>
               <div class="contact-field">
                 <label class="contact-label" id="contact-note-label" for="contact-note-input"><span id="contact-note-label-text">你的西语基础 + 每天方便跟读的时间</span> <span class="contact-opt">（选填）</span></label>
@@ -2580,16 +2590,24 @@
         { id: "home", nav: "#home" },
         { id: "dictation", nav: "#dictation" },
         { id: "video", nav: "#video" },
-        { id: "read22", nav: "#lab" },
+        { id: "read22", nav: "#dictation" },
         { id: "free", nav: "#dictation" },
         { id: "packs", nav: "#dictation" },
-        { id: "about", nav: null }
+        { id: "about", nav: "#about" }
       ];
       var nodes = [];
       for (var i = 0; i < sections.length; i++) {
         var el = document.getElementById(sections[i].id);
-        if (el) nodes.push({ nav: sections[i].nav, el: el });
+        if (el) nodes.push({ id: sections[i].id, nav: sections[i].nav, el: el });
       }
+      var navHrefSet = {};
+      for (var j = 0; j < navLinks.length; j++) {
+        navHrefSet[navLinks[j].getAttribute("href")] = true;
+      }
+      var dictationEl = document.getElementById("dictation");
+      var videoEl = document.getElementById("video");
+      var aboutEl = document.getElementById("about");
+      var preferredScreen2Nav = location.hash === "#video" ? "#video" : null;
       function updateHeaderH() {
         if (!header) return 96;
         var h = Math.ceil(header.getBoundingClientRect().height);
@@ -2608,11 +2626,36 @@
       function updateActive() {
         var h = updateHeaderH();
         var scanY = h + 48;
+        var sideBySide = Boolean(
+          dictationEl &&
+          videoEl &&
+          Math.abs(videoEl.getBoundingClientRect().top - dictationEl.getBoundingClientRect().top) < 24
+        );
         var active = "#home";
+        var lastId = "home";
         for (var i = 0; i < nodes.length; i++) {
           if (nodes[i].el.getBoundingClientRect().top <= scanY) {
+            if (sideBySide && nodes[i].id === "video" && lastId === "dictation") {
+              if (preferredScreen2Nav === "#video") {
+                active = "#video";
+                lastId = "video";
+              }
+              continue;
+            }
             active = nodes[i].nav;
+            lastId = nodes[i].id;
           }
+        }
+        if (active !== "#dictation" && active !== "#video") {
+          preferredScreen2Nav = null;
+        }
+        if (
+          aboutEl &&
+          window.scrollY > 0 &&
+          document.documentElement &&
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24
+        ) {
+          active = "#about";
         }
         mark(active);
       }
@@ -2644,12 +2687,21 @@
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", schedule, { passive: true });
       window.addEventListener("hashchange", function () {
+        if (location.hash === "#video") preferredScreen2Nav = "#video";
+        else preferredScreen2Nav = null;
         revealHash(location.hash);
+        if (navHrefSet[location.hash]) mark(location.hash);
         setTimeout(updateActive, 20);
       });
       document.addEventListener("click", function (e) {
         var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
-        if (a) revealHash(a.getAttribute("href"));
+        if (a) {
+          var href = a.getAttribute("href");
+          if (href === "#video") preferredScreen2Nav = "#video";
+          else if (navHrefSet[href]) preferredScreen2Nav = null;
+          revealHash(href);
+          if (navHrefSet[href]) mark(href);
+        }
       });
       if (location.hash) revealHash(location.hash);
       updateActive();
@@ -2793,6 +2845,7 @@
       var fallbackText = btn.getAttribute("data-fallback-text") || "";
       var idleLabel = "▶ 听标准西语发音";
       var audio = null;
+      var activeUtter = null;
       var isActive = false;
       var fallbackActive = false;
       var runId = 0;
@@ -2800,27 +2853,45 @@
       function setIdle(msg) {
         isActive = false;
         fallbackActive = false;
+        activeUtter = null;
         btn.setAttribute("aria-pressed", "false");
+        btn.setAttribute("aria-label", "播放标准西班牙语例句发音");
         btn.textContent = idleLabel;
         if (statusEl) statusEl.textContent = msg || "";
       }
 
+      function detachAudio() {
+        if (!audio) return;
+        var a = audio;
+        audio = null;
+        a.onplaying = null;
+        a.onended = null;
+        a.onerror = null;
+        a.onpause = null;
+        try { a.pause(); } catch (e) {}
+        try { a.currentTime = 0; } catch (e) {}
+      }
+
       function stopAll() {
         runId += 1;
-        if (audio) {
-          try {
-            audio.pause();
-            audio.currentTime = 0;
-          } catch (e) {}
-        }
-        if (fallbackActive && window.speechSynthesis) {
-          try { window.speechSynthesis.cancel(); } catch (e) {}
+        var hadFallback = fallbackActive;
+        if (activeUtter) {
+          activeUtter.onend = null;
+          activeUtter.onerror = null;
         }
         setIdle("");
+        detachAudio();
+        if (
+          window.speechSynthesis &&
+          (hadFallback || window.speechSynthesis.speaking || window.speechSynthesis.pending)
+        ) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
       }
 
       function speakFallback(currentRun) {
-        if (runId !== currentRun) return;
+        if (runId !== currentRun || !isActive) return;
+        detachAudio();
         if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== "function" || !fallbackText) {
           setIdle("音频暂不可用，可点击上方工具站收听");
           return;
@@ -2838,9 +2909,11 @@
               break;
             }
           }
+          activeUtter = utter;
           fallbackActive = true;
           isActive = true;
           btn.setAttribute("aria-pressed", "true");
+          btn.setAttribute("aria-label", "停止播放标准西班牙语例句发音");
           btn.textContent = "■ 停止发音";
           if (statusEl) statusEl.textContent = "使用设备西语语音播报";
           utter.onend = function () {
@@ -2856,7 +2929,7 @@
       }
 
       btn.addEventListener("click", function () {
-        if (isActive) {
+        if (isActive || btn.getAttribute("aria-pressed") === "true") {
           stopAll();
           return;
         }
@@ -2864,6 +2937,7 @@
         var currentRun = runId;
         isActive = true;
         btn.setAttribute("aria-pressed", "true");
+        btn.setAttribute("aria-label", "停止播放标准西班牙语例句发音");
         btn.textContent = "加载发音…";
         if (statusEl) statusEl.textContent = "";
 
@@ -2871,27 +2945,44 @@
           speakFallback(currentRun);
           return;
         }
-        if (!audio) {
-          audio = new Audio();
-          audio.preload = "none";
-          audio.src = audioUrl;
-          audio.addEventListener("playing", function () {
-            if (!isActive || fallbackActive) return;
-            btn.textContent = "■ 停止发音";
-            if (statusEl) statusEl.textContent = "";
-          });
-          audio.addEventListener("ended", function () {
-            if (fallbackActive) return;
-            setIdle("");
-          });
-          audio.addEventListener("error", function () {
-            if (!isActive || fallbackActive) return;
-            speakFallback(runId);
-          });
-        }
+        var currentAudio = new Audio();
+        currentAudio.preload = "none";
+        currentAudio.src = audioUrl;
+        audio = currentAudio;
+        currentAudio.onplaying = function () {
+          if (runId !== currentRun || !isActive || fallbackActive) return;
+          btn.textContent = "■ 停止发音";
+          if (statusEl) statusEl.textContent = "";
+        };
+        currentAudio.onended = function () {
+          if (runId !== currentRun || fallbackActive) return;
+          stopAll();
+        };
+        currentAudio.onerror = function () {
+          if (runId !== currentRun || !isActive || fallbackActive) return;
+          speakFallback(currentRun);
+        };
         try {
-          var p = audio.play();
-          if (p && typeof p.catch === "function") {
+          var p = currentAudio.play();
+          if (p && typeof p.then === "function") {
+            p.then(function () {
+              if (runId !== currentRun || !isActive) {
+                try {
+                  currentAudio.pause();
+                  currentAudio.currentTime = 0;
+                } catch (e) {}
+                return;
+              }
+              if (!fallbackActive && !currentAudio.paused) {
+                btn.textContent = "■ 停止发音";
+                if (statusEl) statusEl.textContent = "";
+              }
+            }).catch(function () {
+              if (runId === currentRun && isActive && !fallbackActive) {
+                speakFallback(currentRun);
+              }
+            });
+          } else if (p && typeof p.catch === "function") {
             p.catch(function () {
               if (runId === currentRun && isActive && !fallbackActive) {
                 speakFallback(currentRun);
@@ -2920,6 +3011,7 @@
       var noteLabelText = document.getElementById("contact-note-label-text");
       var form = document.getElementById("contact-form");
       var replyInput = document.getElementById("contact-reply-input");
+      var replyErrorEl = document.getElementById("contact-reply-error");
       var noteInput = document.getElementById("contact-note-input");
       var botcheckInput = document.getElementById("contact-botcheck");
       var submitBtn = document.getElementById("contact-submit-btn");
@@ -2990,6 +3082,28 @@
       var emailCopyTimer = null;
       var templateCopyTimer = null;
 
+      function setReplyError(msg) {
+        if (replyInput) {
+          if (msg) {
+            replyInput.setAttribute("aria-invalid", "true");
+            replyInput.setAttribute("aria-describedby", "contact-reply-error");
+            if (replyInput.classList && typeof replyInput.classList.add === "function") {
+              replyInput.classList.add("is-invalid");
+            }
+          } else {
+            replyInput.removeAttribute("aria-invalid");
+            replyInput.removeAttribute("aria-describedby");
+            if (replyInput.classList && typeof replyInput.classList.remove === "function") {
+              replyInput.classList.remove("is-invalid");
+            }
+          }
+        }
+        if (replyErrorEl) {
+          replyErrorEl.textContent = msg || "";
+          replyErrorEl.hidden = !msg;
+        }
+      }
+
       function applyTopic(topic) {
         activeTopic = topic === "support" ? "support" : "read22";
         var mode = CONTACT_MODES[activeTopic];
@@ -2997,6 +3111,7 @@
           clearTimeout(templateCopyTimer);
           templateCopyTimer = null;
         }
+        setReplyError("");
         if (modalPill) {
           modalPill.textContent = mode.pillText;
           modalPill.className = mode.pillClass;
@@ -3068,6 +3183,7 @@
         if (!modal.hidden) return;
         savedOverflow = document.body.style.overflow;
         document.body.style.overflow = "hidden";
+        setReplyError("");
         setStatus("", "");
         modal.hidden = false;
         restoreBg();
@@ -3183,6 +3299,14 @@
         });
       }
 
+      if (replyInput) {
+        replyInput.addEventListener("input", function () {
+          if (String(replyInput.value || "").trim()) {
+            setReplyError("");
+          }
+        });
+      }
+
       if (form) {
         form.addEventListener("submit", function (e) {
           e.preventDefault();
@@ -3190,10 +3314,12 @@
           var contact = replyInput ? String(replyInput.value || "").trim() : "";
           var note = noteInput ? String(noteInput.value || "").trim() : "";
           if (!contact) {
-            setStatus("请填写你的邮箱或微信号，方便 Chris 联系你。", "err");
+            setReplyError("请至少填写邮箱或微信/X 账号");
+            setStatus("", "");
             if (replyInput) replyInput.focus();
             return;
           }
+          setReplyError("");
           var mode = CONTACT_MODES[activeTopic];
           var payload = {
             access_key: WEB3FORMS_ACCESS_KEY,
