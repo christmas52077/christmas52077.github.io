@@ -1059,7 +1059,7 @@ test("regression: V2.5.2 pastel semantic palette, zero text-link, unified contac
     "index.html <title> changed unexpectedly"
   );
   assert.ok(
-    indexHtml.includes("<h1>西语不用记废词，<br>练熟这些就够用。</h1>"),
+    indexHtml.includes("<h1>西语打卡了 400 多天，<br>顾客一开口，我还是得掏手机。</h1>"),
     "index.html <h1> changed unexpectedly"
   );
   for (const [href, label] of [
@@ -1108,8 +1108,9 @@ test("regression: V2.5.2 pastel semantic palette, zero text-link, unified contac
 
   // 4. Zero bare text-link buttons & updated CTA copy
   assert.equal(indexHtml.includes('class="text-link"'), false, "Found remaining bare class=\"text-link\"");
-  const experimentBtnCount = (indexHtml.match(/>我也要免费参加实验<\/button>/g) || []).length;
-  assert.equal(experimentBtnCount, 2, `Expected 2 '我也要免费参加实验' buttons, found ${experimentBtnCount}`);
+  const experimentBtnCount = (indexHtml.match(/data-open-contact="read22">加入下一期免费候补<\/button>/g) || []).length;
+  assert.equal(experimentBtnCount, 2, `Expected 2 '加入下一期免费候补' buttons, found ${experimentBtnCount}`);
+  assert.equal(indexHtml.includes("我也要免费参加实验"), false, "Old '我也要免费参加实验' copy still present");
   assert.equal(indexHtml.includes("发邮件了解共读"), false, "Old '发邮件了解共读' copy still present");
 
   // 5. Bare mailto: links eliminated outside JSON-LD and #contact-mailto-fallback
@@ -1157,11 +1158,11 @@ test("regression: v2.5.6 dynamic contact modal branching, unified copy, and zero
 
   // 1. Dynamic #contact-modal copy & privacy notice
   for (const token of [
-    "免费参加 22 遍西语共读实验",
+    "加入下一期 22 遍西语共读免费候补",
     "8 人小群免费跟读、关麦零社恐、随时可退",
     "你的西语基础 + 每天方便跟读的时间",
-    "提交报名",
-    "复制报名模板",
+    "加入下一期免费候补",
+    "复制候补模板",
     "订单与使用售后支持",
     "购买平台（Gumroad/爱发电）、订单号及问题描述",
     "发送售后请求",
@@ -1175,18 +1176,18 @@ test("regression: v2.5.6 dynamic contact modal branching, unified copy, and zero
 
   // 2. Five unified copy points
   for (const token of [
-    "《破局西语》· Chris · 在墨西哥开实体零售店，柜台西语现学现卖",
+    "在墨西哥开店的 Chris · 一个和你一样学西语的普通人",
     "去练这个词 · factura ↗",
     "单套 US$9.90（¥68）· 两套合购 US$14.90（¥98）",
     "408 条词句 × 6 音色（2,448 条免费 AI 语音 MP3）",
     "478 条（含 358 条实战 + 120 条一线实景增补）",
     "3 页 PDF 精简试读版",
   ]) {
-    assert.ok(indexHtml.includes(token), `index.html missing unified v2.5.6 copy: ${token}`);
+    assert.ok(indexHtml.includes(token), `index.html missing unified v2.5.9 copy: ${token}`);
   }
   assert.equal(indexHtml.includes("去工具里练这句"), false, "Old factura CTA copy still present");
 
-  // 3. Zero contradictory 原声 / 真人神经音色 wording anywhere in repo (excluding this test file)
+  // 3. Zero contradictory 原声 / 真人神经音色 wording anywhere in repo (allow exact co-reading phrase '8 个普通人一起听原声' in index.html)
   const walkAudioTerms = (dir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       if (entry.name === ".git" || entry.name === "node_modules" || entry.name === ".wrangler") continue;
@@ -1194,22 +1195,24 @@ test("regression: v2.5.6 dynamic contact modal branching, unified copy, and zero
       if (entry.isDirectory()) walkAudioTerms(full);
       else if (/\.(html|js|mjs|css|md|json)$/i.test(entry.name) && !full.endsWith("assistant.test.mjs")) {
         const txt = fs.readFileSync(full, "utf8");
-        assert.equal(txt.includes("原声"), false, `Contradictory '原声' wording found in ${full}`);
+        const checked = full.endsWith("index.html") ? txt.replace(/8 个普通人一起听原声/g, "") : txt;
+        assert.equal(checked.includes("原声"), false, `Contradictory '原声' wording found in ${full}`);
         assert.equal(txt.includes("真人神经音色"), false, `Contradictory '真人神经音色' wording found in ${full}`);
       }
     }
   };
   walkAudioTerms(ROOT_DIR);
 
-  // 4. Version parity = 2.5.6
-  assert.equal(siteCfg.softwareVersion, "2.5.6");
+  // 4. Version parity = 2.5.9
+  assert.equal(siteCfg.softwareVersion, "2.5.9");
   const ldMatch = indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(ldMatch, "Missing JSON-LD in index.html");
   const ld = JSON.parse(ldMatch[1]);
   const appNode = ld["@graph"].find((n) => n["@type"] === "SoftwareApplication");
-  assert.equal(appNode.softwareVersion, "2.5.6");
-  assert.ok(indexHtml.includes("软件版本口径：2.5.6"), "index.html Web3Forms payload missing 2.5.6");
-  assert.ok(readmeMd.includes("SoftwareApplication（听打软件 V2.5.6）"), "README.md missing V2.5.6");
+  assert.equal(appNode.softwareVersion, "2.5.9");
+  assert.ok(indexHtml.includes('id="contact-app-version" name="app_version" type="hidden" value="2.5.9"'), "index.html missing hidden app_version 2.5.9");
+  assert.equal(indexHtml.includes("2.5.6"), false, "Stale 2.5.6 left in index.html");
+  assert.ok(readmeMd.includes("SoftwareApplication（听打软件 V2.5.9）"), "README.md missing V2.5.9");
 });
 
 test("regression: 8-page 22-pass co-reading PDF guide is integrated in #read22 and _headers", () => {
@@ -1228,7 +1231,7 @@ test("regression: 8-page 22-pass co-reading PDF guide is integrated in #read22 a
   const btnRowMatch = read22Html.match(/<div class="btn-row">([\s\S]*?)<\/div>/);
   assert.ok(btnRowMatch, "Missing .btn-row inside #read22");
   const btnRowHtml = btnRowMatch[1];
-  const trialIdx = btnRowHtml.indexOf("我也要免费参加实验");
+  const trialIdx = btnRowHtml.indexOf("加入下一期免费候补");
   const selfIdx = btnRowHtml.indexOf("先自己练一句 →");
   const pdfBtnIdx = btnRowHtml.indexOf("在线预览/下载 8 页手册（PDF）");
   assert.ok(trialIdx !== -1 && selfIdx !== -1 && pdfBtnIdx !== -1, "Missing expected buttons in #read22 .btn-row");
@@ -1254,7 +1257,7 @@ test("regression: minimal UX polish (B1/B2/B3/B4/B7)", async () => {
   assert.equal(primaryMatches.length, 1, `Expected strictly 1 primary button in #path, found ${primaryMatches.length}`);
   assert.equal(primaryMatches[0][2].trim(), "免费练第 1 题：factura（30 秒）↗");
   assert.ok(
-    pathHtml.includes('<button class="btn btn-soft-amber" type="button" data-open-contact="read22">我也要免费参加实验</button>'),
+    pathHtml.includes('<button class="btn btn-soft-amber" type="button" data-open-contact="read22">加入下一期免费候补</button>'),
     "#path Card 2 CTA should be soft/secondary"
   );
   assert.ok(
@@ -1264,8 +1267,8 @@ test("regression: minimal UX polish (B1/B2/B3/B4/B7)", async () => {
 
   // B2: Hero eyebrow includes 墨西哥 identity
   assert.ok(
-    indexHtml.includes('<p class="eyebrow">《破局西语》· Chris · 在墨西哥开实体零售店，柜台西语现学现卖</p>'),
-    "Missing updated B2 hero eyebrow"
+    indexHtml.includes('<p class="eyebrow">在墨西哥开店的 Chris · 一个和你一样学西语的普通人</p>'),
+    "Missing updated v2.5.9 hero eyebrow"
   );
   assert.equal(indexHtml.includes("海外实体店一线实战整理"), false, "Old eyebrow wording still present");
 
@@ -1517,8 +1520,8 @@ test("regression: round-3 final polish (R1/R2/R3/R6/S3/S4/S5)", () => {
     "Missing R3 primary CTA linking to factura item=6"
   );
   assert.ok(
-    heroHtml.includes("免费免注册 · 今天 20 词约 3 分钟 · 明天自动到期复习 · 进度只存本机，可一键导出"),
-    "Missing R3 hero promise line"
+    heroHtml.includes("免费练习 · 无需注册 · 无需绑卡 · 不用下载软件"),
+    "Missing v2.5.9 hero trust line"
   );
   assert.ok(
     heroHtml.includes('id="hero-pack-bar"') && heroHtml.includes('href="#packs"'),
@@ -1590,4 +1593,174 @@ test("regression: round-3 final polish (R1/R2/R3/R6/S3/S4/S5)", () => {
   assert.ok(indexHtml.includes(accentPhrase), "index.html missing unified accent positioning");
   assert.ok(legalHtml.includes(accentPhrase), "legal/index.html missing unified accent positioning");
   assert.equal(indexHtml.includes("西班牙本土标准西班牙语"), false, "Old Spain-only phrasing still present in index.html");
+});
+
+test("regression: v2.5.9 P1-06 draft isolation, 400-day hero story, PDF-aligned read22 copy, and purchase trust refinements", async () => {
+  const indexHtml = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
+
+  // 1. Hero 400-day story copy & trust line
+  assert.ok(indexHtml.includes('<p class="eyebrow">在墨西哥开店的 Chris · 一个和你一样学西语的普通人</p>'));
+  assert.ok(indexHtml.includes("<h1>西语打卡了 400 多天，<br>顾客一开口，我还是得掏手机。</h1>"));
+  assert.ok(
+    indexHtml.includes('<p class="hero-sub">后来我把每天真正用到的西语整理出来，反复听、跟着读、遮住答案自己说。现在你也可以免费试一次。</p>')
+  );
+  assert.ok(indexHtml.includes('<p class="hero-promise" id="hero-promise">免费练习 · 无需注册 · 无需绑卡 · 不用下载软件</p>'));
+
+  // 2. Read22 copy aligned with 8-page PDF + transparent expectation + unified CTA
+  const read22Desc =
+    "看得懂西语，轮到自己说就卡住？8 个普通人一起听原声、关掉麦克风各自在家跟读；从慢速开始，读错了没人听见，跟不上就从下一句继续。22 遍分四轮（10+5+5+2），前 7 遍看稿、后 3 遍尝试遮稿，忙的时候 15 分钟保底。";
+  assert.equal(
+    (indexHtml.match(new RegExp(read22Desc.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length,
+    2,
+    "Expected PDF-aligned read22 copy in both Hero Card 2 and #read22"
+  );
+  assert.ok(indexHtml.includes("《现代西班牙语》第一册及配套音频（网页端提供原创方法体验）"));
+  assert.ok(indexHtml.includes("免费参与 · 无需购买词包 · 不点名 · 不交语音 · 可随时退出"));
+  assert.equal(indexHtml.includes("我也要免费参加实验"), false, "Legacy read22 CTA wording leaked");
+
+  // 3. Purchase trust refinements
+  assert.ok(
+    indexHtml.includes("购买后下载的词包文件可长期自行保存，无需订阅；学习进度保存在当前浏览器，换设备或清理缓存前请先导出 JSON 备份，之后再导入。")
+  );
+  assert.ok(indexHtml.includes("跳转第三方页面后，请确认核对所选版本再付款。"));
+
+  // 4. P1-06 complete draft isolation + 2.5.9 payload version in #contact-modal VM harness
+  const contactScriptMatch = indexHtml.match(
+    /<!-- Unified Contact & Free Experiment Modal controller[\s\S]*?<script>([\s\S]*?)<\/script>/
+  );
+  assert.ok(contactScriptMatch, "Missing contact modal script");
+
+  function makeEl(id, initialValue = "") {
+    const attrs = new Map();
+    const listeners = new Map();
+    const classes = new Set();
+    return {
+      id,
+      value: initialValue,
+      textContent: "",
+      className: "",
+      placeholder: "",
+      hidden: id === "contact-modal" || id === "contact-reply-error" || id === "contact-form-status",
+      disabled: false,
+      style: {},
+      classList: {
+        add(c) { classes.add(c); },
+        remove(c) { classes.delete(c); },
+        contains(c) { return classes.has(c); },
+      },
+      setAttribute(k, v) { attrs.set(k, String(v)); },
+      getAttribute(k) { return attrs.has(k) ? attrs.get(k) : null; },
+      removeAttribute(k) { attrs.delete(k); },
+      addEventListener(type, fn) {
+        if (!listeners.has(type)) listeners.set(type, []);
+        listeners.get(type).push(fn);
+      },
+      dispatch(type, event = {}) {
+        for (const fn of listeners.get(type) || []) fn(event);
+      },
+      focus() {},
+      querySelectorAll() { return []; },
+      getClientRects() { return []; },
+      offsetParent: null,
+    };
+  }
+
+  const els = new Map();
+  for (const id of [
+    "contact-modal", "contact-modal-close", "contact-modal-pill", "contact-modal-title",
+    "contact-modal-lead", "contact-cohort-note", "contact-expect-note", "contact-way-1",
+    "contact-reply-req", "contact-note-label-text", "contact-form", "contact-reply-input",
+    "contact-reply-error", "contact-nickname-input", "contact-note-input", "contact-botcheck",
+    "contact-submit-btn", "contact-form-status", "copy-email-btn", "copy-template-btn",
+  ]) {
+    els.set(id, makeEl(id));
+  }
+  els.set("contact-app-version", makeEl("contact-app-version", "2.5.9"));
+
+  const docListeners = new Map();
+  let lastFetchPayload = null;
+  const fakeDoc = {
+    body: { style: {}, children: [] },
+    activeElement: null,
+    getElementById(id) { return els.get(id) || null; },
+    addEventListener(type, fn) {
+      if (!docListeners.has(type)) docListeners.set(type, []);
+      docListeners.get(type).push(fn);
+    },
+  };
+  function clickTrigger(topic) {
+    const btn = { getAttribute(k) { return k === "data-open-contact" ? topic : null; }, focus() {} };
+    for (const fn of docListeners.get("click") || []) {
+      fn({ target: { closest(sel) { return sel === "[data-open-contact]" ? btn : null; } }, preventDefault() {} });
+    }
+  }
+
+  vm.runInNewContext(contactScriptMatch[1], {
+    document: fakeDoc,
+    navigator: {},
+    fetch: async (_url, init) => {
+      lastFetchPayload = JSON.parse(init.body);
+      return { ok: true, json: async () => ({ success: true }) };
+    },
+    setTimeout,
+    clearTimeout,
+    AbortController,
+  });
+
+  const replyEl = els.get("contact-reply-input");
+  const nickEl = els.get("contact-nickname-input");
+  const noteEl = els.get("contact-note-input");
+
+  // Fill support draft and close
+  clickTrigger("support");
+  replyEl.value = "buyer@example.com";
+  replyEl.dispatch("input");
+  nickEl.value = "买家小明";
+  nickEl.dispatch("input");
+  noteEl.value = "爱发电订单号 #998877 未收到链接";
+  noteEl.dispatch("input");
+  els.get("contact-modal-close").dispatch("click");
+
+  // Switch to read22: must NOT leak support order number
+  clickTrigger("read22");
+  assert.equal(replyEl.value, "", "support contact leaked into read22");
+  assert.equal(nickEl.value, "", "support nickname leaked into read22");
+  assert.equal(noteEl.value, "", "support order note leaked into read22");
+
+  // Fill read22 draft and close
+  replyEl.value = "reader@example.com";
+  replyEl.dispatch("input");
+  nickEl.value = "阿明";
+  nickEl.dispatch("input");
+  noteEl.value = "零基础，晚上 8 点";
+  noteEl.dispatch("input");
+  els.get("contact-modal-close").dispatch("click");
+
+  // Reopen support: support draft restored intact
+  clickTrigger("support");
+  assert.equal(replyEl.value, "buyer@example.com");
+  assert.equal(nickEl.value, "买家小明");
+  assert.equal(noteEl.value, "爱发电订单号 #998877 未收到链接");
+
+  // Reopen read22 and submit: verifies 2.5.9 version & clears only read22 draft
+  clickTrigger("read22");
+  assert.equal(replyEl.value, "reader@example.com");
+  assert.equal(nickEl.value, "阿明");
+  assert.equal(noteEl.value, "零基础，晚上 8 点");
+  els.get("contact-form").dispatch("submit", { preventDefault() {} });
+  await new Promise((r) => setTimeout(r, 10));
+
+  assert.ok(lastFetchPayload, "Expected Web3Forms fetch call");
+  assert.ok(lastFetchPayload.message.includes("软件版本口径：2.5.9"), "Submit payload missing 2.5.9");
+  assert.equal(lastFetchPayload.message.includes("2.5.6"), false, "Submit payload leaked stale 2.5.6");
+  assert.equal(lastFetchPayload.message.includes("昵称/称呼：阿明"), true, "Submit payload missing nickname");
+  assert.equal(replyEl.value, "", "read22 contact should clear after submit");
+  assert.equal(nickEl.value, "", "read22 nickname should clear after submit");
+  assert.equal(noteEl.value, "", "read22 note should clear after submit");
+
+  // Switch back to support: support draft must STILL be preserved
+  clickTrigger("support");
+  assert.equal(replyEl.value, "buyer@example.com");
+  assert.equal(nickEl.value, "买家小明");
+  assert.equal(noteEl.value, "爱发电订单号 #998877 未收到链接");
 });
