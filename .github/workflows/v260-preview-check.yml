@@ -100,10 +100,10 @@ jobs:
                 const target = await page.locator('#sample-practice').getAttribute('href');
                 assert.equal(target,'https://feat-v2-6-0.poju-spanish.pages.dev/?book=trial50&item='+id);
                 const [drill] = await Promise.all([context.waitForEvent('page'), page.locator('#sample-practice').click()]);
-                await drill.waitForLoadState('domcontentloaded');
-                await drill.evaluate(() => navigator.serviceWorker.ready.then(() => true));
-                await drill.locator('#heroStartBtn:enabled').waitFor();
-                await drill.locator('#showAnswerButton:enabled').click();
+                await drill.waitForURL(/^https:\/\/feat-v2-6-0\.poju-spanish\.pages\.dev\/\?book=trial50/, {waitUntil:'domcontentloaded',timeout:20000});
+                await drill.locator('#heroStartBtn:enabled').waitFor({timeout:15000});
+                await drill.locator('#answerInput:not([readonly])').waitFor({timeout:15000});
+                await drill.locator('#showAnswerButton:enabled').click({timeout:10000});
                 await drill.locator('#revealedAnswer').waitFor({state:'visible',timeout:7000});
                 assert.ok((await drill.innerText('#revealedAnswer')).includes(word));
                 console.log('Word handoff OK',width,word);
