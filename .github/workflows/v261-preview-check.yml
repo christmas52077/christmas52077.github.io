@@ -1,0 +1,44 @@
+name: V261 branch checks
+on:
+  push:
+    branches: ['feat/v2.6.1']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Chrome checks
+        if: always()
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
+          python3 -m http.server 4190 --bind 127.0.0.1 --directory . > "$RUNNER_TEMP/http.log" 2>&1 &
+          trap 'kill "$!"' EXIT
+          cat > "$RUNNER_TEMP/ui/check.mjs" <<'END_JS'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright-core';
+          const browser=await chromium.launch({channel:'chrome'});
+          const home='http://127.0.0.1:4190/';
+          try {
+          const link='https://christmas52077.gumroad.com/l/wvvxw';
+          const page=await browser.newPage();
+          const response=await page.goto(link,{waitUntil:'domcontentloaded',timeout:25000});
+          await page.waitForTimeout(2200);
+          console.log('PROBE HTTP',response.status(),page.url(),await page.title());
+          const opts=await page.locator('input[type=radio],[role=radio],option').evaluateAll(nodes=>nodes.map(el=>[el.value,el.getAttribute('aria-checked'),el.checked,(el.closest('label')||el).textContent.trim().slice(0,100)]));
+          console.log('PROBE choices',JSON.stringify(opts).slice(0,1000));
+          const labels=await page.evaluate(()=>{let versions=[];function find(obj){if(obj&&typeof obj==='object'){if(obj.name&&(obj.id||obj.external_id)&&/核心|套|拉美|实战|组合|合购/.test(String(obj.name)))versions.push({name:obj.name,id:obj.id,external_id:obj.external_id}); for(let k of Object.values(obj))find(k)}}
+          for(const el of document.querySelectorAll('script[type="application/json"],[data-react-props],[data-page]')){try{find(JSON.parse(el.getAttribute('data-react-props')||el.getAttribute('data-page')||el.textContent))}catch{}}
+          return versions});
+          console.log('PROBE variants',JSON.stringify(labels).slice(0,1200));
+          console.log('PROBE product', (await page.locator("body").innerText()).replace(/\s+/g,' ').slice(-500));
+          } finally {await browser.close()}
+          END_JS
+          node "$RUNNER_TEMP/ui/check.mjs"
