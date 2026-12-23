@@ -92,7 +92,7 @@
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Web",
         "inLanguage": "zh-Hans",
-        "softwareVersion": "2.6.0",
+        "softwareVersion": "2.6.1",
         "isAccessibleForFree": true,
         "description": "给中文学习者使用的免费西语听打和情景点读工具，免登录。首次联网完成缓存后，内置文本和已成功缓存的音频可离线使用。完整词包另购。",
         "offers": {
@@ -757,7 +757,7 @@
     }
     .proof-pills {
       list-style: none;
-      margin: 18px 0 22px;
+      margin: 18px 0 8px;
       padding: 0;
       display: flex;
       flex-wrap: wrap;
@@ -840,6 +840,16 @@
     }
     .hero-btn-row { margin-top: 2px; gap: 8px; }
     .hero-btn-row .btn { padding: 8px 14px; font-size: 0.86rem; }
+    .hero-listen {
+      display: block;
+      width: fit-content;
+      margin: 0 0 12px;
+      color: var(--ink);
+      font-size: .88rem;
+      line-height: 40px;
+      text-decoration: underline;
+      text-underline-offset: .22em;
+    }
     .hero-promise {
       margin-top: 2px;
       font-size: 0.8rem;
@@ -1914,7 +1924,14 @@
     .log-panel article p + p { margin-top: .55em; }
     .log-panel .updates-title { border-top: 1px solid var(--border); padding-top: 16px; margin-bottom: 0; }
     .recent-updates { list-style: none; padding: 0; display: grid; gap: 8px; }
-    .recent-updates li { display: grid; grid-template-columns: max-content 1fr; gap: 14px; }
+    .log-panel time { color: var(--muted); font: .8rem/1.6 var(--mono); white-space: nowrap; }
+    .log-panel article time { margin-inline-start: 8px; }
+    .recent-updates li { display: grid; grid-template-columns: max-content max-content 1fr; gap: 0 14px; }
+    .recent-updates time { line-height: 2.15; }
+    @media (max-width: 720px) {
+      .recent-updates li { grid-template-columns: max-content 1fr; }
+      .recent-updates li span { grid-column: 1 / -1; }
+    }
     .recent-updates strong { color: var(--ink); font: 600 .88rem/1.95 var(--mono); }
     #faq, #legal { grid-column: 1 / -1; min-width: 0; }
     .faq-bubble { padding: 16px 20px; border-radius: 18px 18px 18px 4px; background: var(--card-subtle); }
@@ -1991,6 +2008,8 @@
           <li><a href="https://es.christmas52077.com/?tab=stories" target="_blank" rel="noopener noreferrer"><strong>10 课点读 · 20 篇</strong> <span>A1–A2 故事 ↗</span></a></li>
           <li><a href="#read22"><strong>22 遍</strong> <span>共读实验</span></a></li>
         </ul>
+
+        <a class="hero-listen" href="#listen-here">先听三个词 ↓</a>
 
         <div class="bento-grid-2" id="path" aria-label="两大核心入口">
           <!-- Card 1: Free Tool + mini factura -->
@@ -2368,7 +2387,7 @@
                         <li>随包附赠 1 页《买家导入与使用指南》。不含 120 条一线实景增补与合购版后续勘误更新。</li>
                       </ul>
                       <div class="pack-det-links">
-                        <a href="https://christmas52077.gumroad.com/l/wvvxw?utm_source=christmas52077.com&utm_medium=pack_modal" rel="noopener noreferrer" target="_blank">海外 · Gumroad（US$9.90） ↗</a>
+                        <a href="https://christmas52077.gumroad.com/l/wvvxw?utm_source=christmas52077.com&utm_medium=pack_modal&amp;variant=%E7%89%88%E6%9C%AC%E4%B8%80%EF%BC%9A%E5%85%A8%E9%98%B6%E6%A0%B8%E5%BF%83%205%2C113%20%E8%AF%8D%EF%BC%88%E7%94%B5%E5%AD%90%E8%AF%8D%E5%8C%85%20%2B%20302%20%E9%A1%B5%20PDF%EF%BC%89" rel="noopener noreferrer" target="_blank">海外 · Gumroad（US$9.90） ↗</a>
                         <a href="https://afdian.com/item/92d76816ed2c11f1afff52540025c377?utm_source=christmas52077.com&utm_medium=pack_modal" rel="noopener noreferrer" target="_blank">国内 · 爱发电（¥68） ↗</a>
                       </div>
                     </div>
@@ -2390,7 +2409,7 @@
                         <li>随包附赠 1 页《买家导入与使用指南》。不含合购版后续勘误更新。</li>
                       </ul>
                       <div class="pack-det-links">
-                        <a href="https://christmas52077.gumroad.com/l/wvvxw?utm_source=christmas52077.com&utm_medium=pack_modal" rel="noopener noreferrer" target="_blank">海外 · Gumroad（US$9.90） ↗</a>
+                        <a href="https://christmas52077.gumroad.com/l/wvvxw?utm_source=christmas52077.com&utm_medium=pack_modal&amp;variant=%E7%89%88%E6%9C%AC%E4%BA%8C%EF%BC%9A%E8%A5%BF%E7%8F%AD%E7%89%99%E8%AF%AD%E7%BB%8F%E5%95%86%E4%B8%8E%E7%94%9F%E6%B4%BB%E5%AE%9E%E6%88%98%20358%20%E6%9D%A1%20%2B%20%E8%B5%A0%20120%20%E6%9D%A1%E5%AE%9E%E6%99%AF%E5%A2%9E%E8%A1%A5%EF%BC%88%E5%85%B1%20478%20%E6%9D%A1%EF%BC%89" rel="noopener noreferrer" target="_blank">海外 · Gumroad（US$9.90） ↗</a>
                         <a href="https://afdian.com/item/92d76816ed2c11f1afff52540025c377?utm_source=christmas52077.com&utm_medium=pack_modal" rel="noopener noreferrer" target="_blank">国内 · 爱发电（¥68） ↗</a>
                       </div>
                     </div>
@@ -2412,7 +2431,7 @@
                         <li>随包附赠 1 页《买家导入与使用指南》，享后续勘误与修订版免费更新。</li>
                       </ul>
                       <div class="pack-det-links">
-                        <a href="https://christmas52077.gumroad.com/l/wvvxw?utm_source=christmas52077.com&utm_medium=pack_modal" rel="noopener noreferrer" target="_blank">海外 · Gumroad（US$14.90） ↗</a>
+                        <a href="https://christmas52077.gumroad.com/l/wvvxw?utm_source=christmas52077.com&utm_medium=pack_modal&amp;variant=%E7%89%88%E6%9C%AC%E4%B8%89%EF%BC%9A%E4%B8%A4%E5%A5%97%E5%85%A8%E6%8B%BF%E5%90%88%E8%B4%AD%E7%89%88%EF%BC%88%E5%85%A8%E5%A5%97%E7%94%B5%E5%AD%90%E8%AF%8D%E5%8C%85%20%2B%20PDF%EF%BC%8C%E7%AB%8B%E7%9C%81%20%244.9%EF%BC%89" rel="noopener noreferrer" target="_blank">海外 · Gumroad（US$14.90） ↗</a>
                         <a href="https://afdian.com/item/92d76816ed2c11f1afff52540025c377?utm_source=christmas52077.com&utm_medium=pack_modal" rel="noopener noreferrer" target="_blank">国内 · 爱发电（¥98） ↗</a>
                       </div>
                     </div>
@@ -2465,13 +2484,13 @@
         <h2 id="log-title">公开实验日志</h2>
         <div class="bento-grid-2">
           <article>
-            <span class="pill pill-blue">001</span>
+            <span class="pill pill-blue">001</span> <time datetime="2026-12-22">2026-12-22</time>
             <h3>为什么多邻国连胜 400 天，我依然开不了口？</h3>
             <p>看到 <span lang="es">tarjeta</span> 和 <span lang="es">efectivo</span>，我认得出哪个是「现金」。可站到收银台前，没人把选项摆在我面前。想问一句「刷卡还是现金？」，我还是会卡壳。</p>
             <p>我给自己换了道题。收银前，先不看屏幕，把 <span lang="es">¿Tarjeta o efectivo?</span> 说一遍。打卡让我每天接触西语，轮到我先开口，还得单独练。</p>
           </article>
           <article>
-            <span class="pill pill-yellow">002</span>
+            <span class="pill pill-yellow">002</span> <time datetime="2026-12-22">2026-12-22</time>
             <h3>为什么 22 遍共读的前 7 遍先看原文，再盲听？</h3>
             <p>第一次听一句话，我常常连词在哪里断开都分不清。前 7 遍就看着原文跟读，把听到的声音和词对上。第 8 遍遮住文字，漏了哪一段，就回去看那几个词。</p>
             <p>7 遍是我们这次试的节奏。听打能核对拼写，判断不了发音，也练不到顾客临时换个问法时怎么接话。最后还得找个人聊几句。</p>
@@ -2479,9 +2498,9 @@
         </div>
         <h3 class="updates-title">最近更新</h3>
         <ul class="recent-updates">
-          <li><strong>V2.6.0</strong><span>官网可以原地试听三个词，听打站新增桌面安装入口，修复故事直链定位。</span></li>
-          <li><strong>V2.5.9</strong><span>指定词练完再刷新，接着本轮进度走。查看答案的题单独计数。</span></li>
-          <li><strong>V2.5.8</strong><span>每本词书分别记住练到哪一题，切换词书后可以接着练。</span></li>
+          <li><strong>V2.6.1</strong><time datetime="2026-12-22">2026-12-22</time><span>首屏可直达试听，词包链接预选对应版本。故事切篇后刷新再后退，能回到原来那一篇。</span></li>
+          <li><strong>V2.6.0</strong><time datetime="2026-12-22">2026-12-22</time><span>官网可以原地试听三个词，听打站新增桌面安装入口，修复故事直链定位。</span></li>
+          <li><strong>V2.5.9</strong><time datetime="2026-12-20">2026-12-20</time><span>指定词练完再刷新，接着本轮进度走。查看答案的题单独计数。</span></li>
         </ul>
       </section>
 
@@ -2760,7 +2779,7 @@
             </div>
             <form class="contact-form" id="contact-form" novalidate>
               <input id="contact-botcheck" name="botcheck" type="text" value="" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-              <input id="contact-app-version" name="app_version" type="hidden" value="2.6.0">
+              <input id="contact-app-version" name="app_version" type="hidden" value="2.6.1">
               <div class="contact-field">
                 <label class="contact-label" id="contact-reply-label" for="contact-reply-input">你的邮箱或微信/X 账号 <span class="contact-req" id="contact-reply-req">（必填，用来给你发共读邀请）</span></label>
                 <input class="contact-input" id="contact-reply-input" name="contact" type="text" placeholder="例如：name@example.com、微信号或 @X账号" autocomplete="email" required>
@@ -3253,7 +3272,7 @@
     (function () {
       // Only this pair of branch previews should navigate between each other.
       const [branch, project, ...domain] = location.hostname.split(".");
-      if (branch === "feat-v2-6-0" && project === "christmas52077" && domain.join(".") === "pages.dev") {
+      if (["feat-v2-6-0", "feat-v2-6-1"].includes(branch) && project === "christmas52077" && domain.join(".") === "pages.dev") {
         document.querySelectorAll('a[href^="https://es.christmas52077.com/"]').forEach(link => {
           link.hostname = [branch, "poju-spanish", ...domain].join(".");
         });
@@ -3728,7 +3747,7 @@
           }
           setReplyError("");
           var mode = CONTACT_MODES[activeTopic];
-          var appVersion = appVersionInput ? String(appVersionInput.value || "2.6.0") : "2.6.0";
+          var appVersion = appVersionInput ? String(appVersionInput.value || "2.6.1") : "2.6.1";
           var payload = {
             access_key: WEB3FORMS_ACCESS_KEY,
             subject: mode.subject,

@@ -375,7 +375,7 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
     // Only the home page update list may show the three release numbers.
     const updates = rel === "index.html" ? rawHtml.match(/<ul class="recent-updates">[\s\S]*?<\/ul>/)?.[0] : "";
     if (rel === "index.html") {
-      assert.deepEqual(updates?.match(/\bV\d+\.\d+\.\d+\b/g), ["V2.6.0", "V2.5.9", "V2.5.8"]);
+      assert.deepEqual(updates?.match(/\bV\d+\.\d+\.\d+\b/g), ["V2.6.1", "V2.6.0", "V2.5.9"]);
     }
     const visibleText = rawHtml.replace(updates || "", "")
       .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
@@ -1208,16 +1208,16 @@ test("regression: v2.5.6 dynamic contact modal branching, unified copy, and zero
   };
   walkAudioTerms(ROOT_DIR);
 
-  // 4. Version parity = 2.6.0
-  assert.equal(siteCfg.softwareVersion, "2.6.0");
+  // 4. Version parity = 2.6.1
+  assert.equal(siteCfg.softwareVersion, "2.6.1");
   const ldMatch = indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(ldMatch, "Missing JSON-LD in index.html");
   const ld = JSON.parse(ldMatch[1]);
   const appNode = ld["@graph"].find((n) => n["@type"] === "SoftwareApplication");
-  assert.equal(appNode.softwareVersion, "2.6.0");
-  assert.ok(indexHtml.includes('id="contact-app-version" name="app_version" type="hidden" value="2.6.0"'), "index.html missing hidden app_version 2.6.0");
+  assert.equal(appNode.softwareVersion, "2.6.1");
+  assert.ok(indexHtml.includes('id="contact-app-version" name="app_version" type="hidden" value="2.6.1"'), "index.html missing hidden app_version 2.6.1");
   assert.equal(indexHtml.includes("2.5.6"), false, "Stale 2.5.6 left in index.html");
-  assert.ok(readmeMd.includes("SoftwareApplication（听打软件 V2.6.0）"), "README.md missing V2.6.0");
+  assert.ok(readmeMd.includes("SoftwareApplication（听打软件 V2.6.1）"), "README.md missing V2.6.1");
 });
 
 test("regression: 8-page 22-pass co-reading PDF guide is integrated in #read22 and _headers", () => {
@@ -1629,7 +1629,7 @@ test("regression: v2.5.9 P1-06 draft isolation, 400-day hero story, PDF-aligned 
   );
   assert.ok(indexHtml.includes("跳转第三方页面后，请确认核对所选版本再付款。"));
 
-  // 4. P1-06 complete draft isolation + 2.6.0 payload version in #contact-modal VM harness
+  // 4. P1-06 complete draft isolation + 2.6.1 payload version in #contact-modal VM harness
   const contactScriptMatch = indexHtml.match(
     /<!-- Unified Contact & Free Experiment Modal controller[\s\S]*?<script>([\s\S]*?)<\/script>/
   );
@@ -1680,7 +1680,7 @@ test("regression: v2.5.9 P1-06 draft isolation, 400-day hero story, PDF-aligned 
   ]) {
     els.set(id, makeEl(id));
   }
-  els.set("contact-app-version", makeEl("contact-app-version", "2.6.0"));
+  els.set("contact-app-version", makeEl("contact-app-version", "2.6.1"));
 
   const docListeners = new Map();
   let lastFetchPayload = null;
@@ -1747,7 +1747,7 @@ test("regression: v2.5.9 P1-06 draft isolation, 400-day hero story, PDF-aligned 
   assert.equal(nickEl.value, "买家小明");
   assert.equal(noteEl.value, "爱发电订单号 #998877 未收到链接");
 
-  // Reopen read22 and submit: verifies 2.6.0 version & clears only read22 draft
+  // Reopen read22 and submit: verifies 2.6.1 version & clears only read22 draft
   clickTrigger("read22");
   assert.equal(replyEl.value, "reader@example.com");
   assert.equal(nickEl.value, "阿明");
@@ -1756,7 +1756,7 @@ test("regression: v2.5.9 P1-06 draft isolation, 400-day hero story, PDF-aligned 
   await new Promise((r) => setTimeout(r, 10));
 
   assert.ok(lastFetchPayload, "Expected Web3Forms fetch call");
-  assert.ok(lastFetchPayload.message.includes("软件版本口径：2.6.0"), "Submit payload missing 2.6.0");
+  assert.ok(lastFetchPayload.message.includes("软件版本口径：2.6.1"), "Submit payload missing 2.6.1");
   assert.equal(lastFetchPayload.message.includes("2.5.6"), false, "Submit payload leaked stale 2.5.6");
   assert.equal(lastFetchPayload.message.includes("昵称/称呼：阿明"), true, "Submit payload missing nickname");
   assert.equal(replyEl.value, "", "read22 contact should clear after submit");
@@ -1783,4 +1783,24 @@ test("V2.6.0 试听、故事、公开日志与十组 FAQ 保留静态内容", ()
   assert.ok(html.includes('href="https://es.christmas52077.com/?tab=stories&amp;story=story-02"'));
   assert.ok(html.includes("公开实验日志") && html.includes(">001<") && html.includes(">002<"));
   assert.equal((html.match(/<li><strong>V2\.[\d.]+<\/strong>/g) || []).length, 3);
+});
+
+test("V2.6.1 首屏试听、三种词包预选、公开日期与分享图", () => {
+  const html = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
+  assert.match(html, /<section class="hero"[^>]*>[\s\S]*?href="#listen-here">先听三个词 ↓<\/a>[\s\S]*?<\/section>/);
+  assert.equal((html.match(/id="listen-here"/g) || []).length, 1);
+  const links = [...html.matchAll(/href="(https:\/\/christmas52077\.gumroad\.com\/l\/wvvxw\?[^"]*pack_modal[^"]*)"/g)];
+  const versions = links.map(([, href]) => new URL(href.replaceAll("&amp;", "&")).searchParams.get("variant"));
+  assert.equal(versions.length, 3);
+  assert.match(versions[0], /^版本一：全阶核心 5,113 词/);
+  assert.match(versions[1], /^版本二：.*358 条.*120 条.*478 条/);
+  assert.match(versions[2], /^版本三：两套全拿合购版/);
+  const logs = html.match(/<section [^>]*id="experiments"[\s\S]*?<\/section>/)[0];
+  const dates = [...logs.matchAll(/<time datetime="([^"]+)">\1<\/time>/g)].map(m => m[1]);
+  assert.deepEqual(dates, ["2026-12-22", "2026-12-22", "2026-12-22", "2026-12-22", "2026-12-20"]);
+  for (const name of ["og:image", "twitter:image"]) {
+    assert.ok(html.includes('"' + name + '" content="https://christmas52077.com/og.png"'));
+  }
+  const png = fs.readFileSync(path.join(ROOT_DIR, "og.png"));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
 });
