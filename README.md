@@ -4,6 +4,10 @@
 
 视觉按「纸上词刊」来做：浅色为默认（支持切换深色），粉彩红 / 黄 / 蓝便当格，杂志式大标题与 01—07 细线分栏。页头标志是自制的极简小鱼 SVG。不放真人照片或面部插画。
 
+## V2.6.0
+
+首页的「先听三个词」直接播放听打站的西班牙标准配音（es-ES），支持 0.6x、0.8x、1.0x。公开实验日志、最近更新和 10 组问答可直接阅读。修改问答时请同步 FAQPage，运行 `node --test tests/assistant.test.mjs` 核对。
+
 ## 页面与目录结构
 
 - `index.html`：品牌首页（Hero + `factura` 翻卡、3 步上手阶梯 `#path`、01 免费听打工具、02 50 条试读、03 完整词包、04 作者与「新手怎么开始（3 步必看）」分流、05 精力手册 + 2×2 常用工具 + 关注合作与问答）
@@ -38,7 +42,7 @@
   - YouTube (@christmas52077)：https://www.youtube.com/@christmas52077
   - Bluesky：https://bsky.app/profile/christmas52077.bsky.social
   - 商务赞助 / 推广合作：https://transformer.gg/c/christmas52077
-- **JSON-LD**：首页含 Person、WebSite、SoftwareApplication（听打软件 V2.5.9）、Product 与 FAQPage；指南页含 BreadcrumbList、Article / CollectionPage 与 FAQPage。
+- **JSON-LD**：首页含 Person、WebSite、SoftwareApplication（听打软件 V2.6.0）、Product 与 FAQPage；指南页含 BreadcrumbList、Article / CollectionPage 与 FAQPage。
 
 ## 本站不放的内容
 
