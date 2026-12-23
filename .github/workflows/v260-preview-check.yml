@@ -35,7 +35,8 @@ jobs:
           try {
             for (const width of [375, 1440]) {
               const height = width === 375 ? 812 : 900;
-              const page = await browser.newPage({viewport: {width,height}, hasTouch: width === 375});
+              const context = await browser.newContext({viewport: {width,height}, hasTouch: width === 375});
+              const page = await context.newPage();
               const errors = [];
               page.setDefaultTimeout(7000);
               page.on('pageerror', error => errors.push(error.message));
@@ -98,8 +99,9 @@ jobs:
                 await page.locator('[data-item="'+id+'"][data-mp3]').click();
                 const target = await page.locator('#sample-practice').getAttribute('href');
                 assert.equal(target,'https://feat-v2-6-0.poju-spanish.pages.dev/?book=trial50&item='+id);
-                const drill = await page.context().newPage();
-                await drill.goto(target,{waitUntil:'domcontentloaded',timeout:15000});
+                const [drill] = await Promise.all([context.waitForEvent('page'), page.locator('#sample-practice').click()]);
+                await drill.waitForLoadState('domcontentloaded');
+                await drill.evaluate(() => navigator.serviceWorker.ready.then(() => true));
                 await drill.locator('#heroStartBtn:enabled').waitFor();
                 await drill.locator('#showAnswerButton:enabled').click();
                 await drill.locator('#revealedAnswer').waitFor({state:'visible',timeout:7000});
@@ -110,7 +112,7 @@ jobs:
               const pdf = await page.request.get('https://feat-v2-6-0.christmas52077.pages.dev/downloads/poju-22-pass-reading-guide.pdf');
               assert.equal((await pdf.body()).slice(0,5).toString(),'%PDF-');
               console.log('PDF response OK',pdf.status());
-              await page.close();
+              await context.close();
             }
           } finally { await browser.close(); }
           END_JS
