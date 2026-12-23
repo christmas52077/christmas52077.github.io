@@ -372,7 +372,12 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
   ];
   for (const rel of htmlFiles) {
     const rawHtml = fs.readFileSync(path.join(ROOT_DIR, rel), "utf8");
-    const visibleText = rawHtml
+    // Only the home page update list may show the three release numbers.
+    const updates = rel === "index.html" ? rawHtml.match(/<ul class="recent-updates">[\s\S]*?<\/ul>/)?.[0] : "";
+    if (rel === "index.html") {
+      assert.deepEqual(updates?.match(/\bV\d+\.\d+\.\d+\b/g), ["V2.6.0", "V2.5.9", "V2.5.8"]);
+    }
+    const visibleText = rawHtml.replace(updates || "", "")
       .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
       .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
       .replace(/<[^>]+>/g, " ");

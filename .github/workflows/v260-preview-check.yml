@@ -94,6 +94,19 @@ jobs:
               assert.equal(await storyPage.evaluate(()=>document.documentElement.scrollWidth),width);
               console.log('Cross-site preview story OK',width,storyPage.url());
               await storyPage.close();
+              for (const [id,word] of [['6','factura'],['33','tarjeta'],['32','efectivo']]) {
+                await page.locator('[data-item="'+id+'"][data-mp3]').click();
+                const target = await page.locator('#sample-practice').getAttribute('href');
+                assert.equal(target,'https://feat-v2-6-0.poju-spanish.pages.dev/?book=trial50&item='+id);
+                const drill = await page.context().newPage();
+                await drill.goto(target,{waitUntil:'domcontentloaded',timeout:15000});
+                await drill.locator('#heroStartBtn:enabled').waitFor();
+                await drill.locator('#showAnswerButton:enabled').click();
+                await drill.locator('#revealedAnswer').waitFor({state:'visible',timeout:7000});
+                assert.ok((await drill.innerText('#revealedAnswer')).includes(word));
+                console.log('Word handoff OK',width,word);
+                await drill.close();
+              }
               const pdf = await page.request.get('https://feat-v2-6-0.christmas52077.pages.dev/downloads/poju-22-pass-reading-guide.pdf');
               assert.equal((await pdf.body()).slice(0,5).toString(),'%PDF-');
               console.log('PDF response OK',pdf.status());
