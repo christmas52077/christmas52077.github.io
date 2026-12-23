@@ -80,8 +80,23 @@ jobs:
               assert.equal(await page.locator('.recent-updates li').count(),3);
               assert.equal(await page.locator('#experiments article').count(),2);
               assert.equal(await page.locator('[rel="sponsored noopener"]').count(),4);
-              await page.emulateMedia({colorScheme:'dark'});
+              await page.click('#theme-toggle');
+              assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
               await check('dark mode');
+              await page.goto('https://feat-v2-6-0.christmas52077.pages.dev/',{waitUntil:'domcontentloaded',timeout:20000});
+              await page.waitForSelector('#listen-here');
+              const story = page.locator('.story-teaser a');
+              assert.equal(await story.getAttribute('href'),'https://feat-v2-6-0.poju-spanish.pages.dev/?tab=stories&story=story-02');
+              const [storyPage] = await Promise.all([page.context().waitForEvent('page'),story.click()]);
+              await storyPage.waitForSelector('#storyTitleEs',{timeout:15000});
+              await storyPage.waitForFunction(() => document.querySelector('#storyTitleEs').textContent==='La tapa azul');
+              assert.equal(await storyPage.locator('#storyTitleZh').textContent(),'蓝色杯盖');
+              assert.equal(await storyPage.evaluate(()=>document.documentElement.scrollWidth),width);
+              console.log('Cross-site preview story OK',width,storyPage.url());
+              await storyPage.close();
+              const pdf = await page.request.get('https://feat-v2-6-0.christmas52077.pages.dev/downloads/poju-22-pass-reading-guide.pdf');
+              assert.equal((await pdf.body()).slice(0,5).toString(),'%PDF-');
+              console.log('PDF response OK',pdf.status());
               await page.close();
             }
           } finally { await browser.close(); }

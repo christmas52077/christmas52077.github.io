@@ -3252,9 +3252,10 @@
   <script>
     (function () {
       // Only this pair of branch previews should navigate between each other.
-      if (location.hostname === "feat-v2-6-0.christmas52077.pages.dev") {
+      const [branch, project, ...domain] = location.hostname.split(".");
+      if (branch === "feat-v2-6-0" && project === "christmas52077" && domain.join(".") === "pages.dev") {
         document.querySelectorAll('a[href^="https://es.christmas52077.com/"]').forEach(link => {
-          link.hostname = "feat-v2-6-0.poju-spanish.pages.dev";
+          link.hostname = [branch, "poju-spanish", ...domain].join(".");
         });
       }
 
@@ -3266,6 +3267,7 @@
         pill.type = "button";
         pill.textContent = answer.dataset.topic;
         pill.title = answer.querySelector("h3").textContent;
+        pill.setAttribute("aria-label", pill.textContent + " " + pill.title);
         pill.setAttribute("aria-controls", answer.id);
         pill.addEventListener("click", () => choose(answer));
         choices.append(pill);
