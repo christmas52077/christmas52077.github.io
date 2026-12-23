@@ -21,6 +21,10 @@ jobs:
           node scripts/sync-kb.mjs --check
           node --test tests/*.test.mjs
           if command -v pdfinfo >/dev/null; then pdfinfo downloads/poju-22-pass-reading-guide.pdf | grep -E '^Pages: +8$'; fi
+          if ! fc-list :lang=zh | grep -q .; then
+            (cd "$RUNNER_TEMP" && apt-get download fonts-noto-cjk && dpkg-deb --extract fonts-noto-cjk*.deb fonts && mkdir -p "$HOME/.local/share/fonts" && cp fonts/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/" && fc-cache -f) || echo 'Using Chrome system fonts'
+          fi
+          fc-list :lang=zh | head -2
       - name: Chrome checks
         if: always()
         run: |
@@ -51,6 +55,7 @@ jobs:
             const link=page.locator('a[href="#listen-here"]');
             const box=await link.boundingBox();
             console.log('VIEW anchor',width,JSON.stringify(box));
+            assert(box.y>=0 && box.y+box.height<=page.viewportSize().height,'hero link above fold');
             assert(box.x>=0 && box.x+box.width<=width && box.height>=24);
             assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior),'smooth');
             await link.click();
