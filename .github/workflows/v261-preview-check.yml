@@ -27,18 +27,19 @@ jobs:
           const browser=await chromium.launch({channel:'chrome'});
           const home='http://127.0.0.1:4190/';
           try {
-          const link='https://christmas52077.gumroad.com/l/wvvxw';
-          const page=await browser.newPage();
-          const response=await page.goto(link,{waitUntil:'domcontentloaded',timeout:25000});
-          await page.waitForTimeout(2200);
-          console.log('PROBE HTTP',response.status(),page.url(),await page.title());
-          const opts=await page.locator('input[type=radio],[role=radio],option').evaluateAll(nodes=>nodes.map(el=>[el.value,el.getAttribute('aria-checked'),el.checked,(el.closest('label')||el).textContent.trim().slice(0,100)]));
-          console.log('PROBE choices',JSON.stringify(opts).slice(0,1000));
-          const labels=await page.evaluate(()=>{let versions=[];function find(obj){if(obj&&typeof obj==='object'){if(obj.name&&(obj.id||obj.external_id)&&/核心|套|拉美|实战|组合|合购/.test(String(obj.name)))versions.push({name:obj.name,id:obj.id,external_id:obj.external_id}); for(let k of Object.values(obj))find(k)}}
-          for(const el of document.querySelectorAll('script[type="application/json"],[data-react-props],[data-page]')){try{find(JSON.parse(el.getAttribute('data-react-props')||el.getAttribute('data-page')||el.textContent))}catch{}}
-          return versions});
-          console.log('PROBE variants',JSON.stringify(labels).slice(0,1200));
-          console.log('PROBE product', (await page.locator("body").innerText()).replace(/\s+/g,' ').slice(-500));
+          const variants=[{"name":"版本一：全阶核心 5,113 词（电子词包 + 302 页 PDF）","id":"pdZTwDD4x51tTbDSgWlg0g=="},{"name":"版本二：西班牙语经商与生活实战 358 条 + 赠 120 条实景增补（共 478 条）","id":"Cg4o0prjPxOFgSf5XYaybg=="},{"name":"版本三：两套全拿合购版（全套电子词包 + PDF，立省 $4.9）","id":"PTpKMDOz4pPbLYFeO0zZjw=="}];
+          for(let i=0;i<3;i++) {
+            for(const key of ['id','name']){
+              const page=await browser.newPage();
+              const url='https://christmas52077.gumroad.com/l/wvvxw?utm_source=christmas52077.com&utm_medium=pack_modal&variant='+encodeURIComponent(variants[i][key]);
+              const resp=await page.goto(url,{waitUntil:'domcontentloaded',timeout:25000});
+              await page.locator('[role=radio][aria-checked=true]').first().waitFor({timeout:4500}).catch(()=>{});
+              const flags=await page.locator('[role=radio]').evaluateAll(arr=>arr.map(x=>x.getAttribute('aria-checked')));
+              console.log('PROBE select',i,key,resp.status(),JSON.stringify(flags));
+              await page.close();
+              if(flags.indexOf('true')===i)break;
+            }
+          }
           } finally {await browser.close()}
           END_JS
           node "$RUNNER_TEMP/ui/check.mjs"
