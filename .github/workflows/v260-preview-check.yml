@@ -1,0 +1,89 @@
+name: V260 preview verification
+on:
+  push:
+    branches: ['feat/v2.6.0']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax and build
+        run: |
+          for f in functions/api/chat.js functions/_kb.js assets/assistant.js scripts/*.mjs tests/*.mjs; do node --check "$f"; done
+          node scripts/sync-kb.mjs --check
+      - name: Run regression tests
+        run: node --test tests/*.test.mjs
+      - name: Check phone and desktop with Chrome
+        if: always()
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --no-audit --no-fund --ignore-scripts playwright-core@1.56.1
+          python3 -m http.server 4190 --bind 127.0.0.1 --directory . > "$RUNNER_TEMP/http.log" 2>&1 &
+          trap 'kill "$!"' EXIT
+          cat > "$RUNNER_TEMP/ui/check.mjs" <<'END_JS'
+          import assert from 'node:assert/strict';
+          import { chromium } from 'playwright-core';
+          const browser = await chromium.launch({channel:'chrome'});
+          const home = 'http://127.0.0.1:4190/';
+          try {
+            for (const width of [375, 1440]) {
+              const height = width === 375 ? 812 : 900;
+              const page = await browser.newPage({viewport: {width,height}, hasTouch: width === 375});
+              const errors = [];
+              page.setDefaultTimeout(7000);
+              page.on('pageerror', error => errors.push(error.message));
+              const check = async label => {
+                const sizes = await page.evaluate(() => [innerWidth,document.documentElement.scrollWidth]);
+                console.log(label, width, height, sizes);
+                assert.equal(sizes[0],sizes[1]);
+                assert.deepEqual(errors, []);
+              };
+              await page.addInitScript(() => {
+                window.samples = [];
+                document.addEventListener('playing', e => {
+                  if (e.target instanceof HTMLAudioElement) window.samples.push(e.target.playbackRate);
+                },true);
+                const nativePlay = HTMLMediaElement.prototype.play;
+                HTMLMediaElement.prototype.play = function(...args){
+                  this.addEventListener('playing', () => window.samples.push(this.playbackRate), {once:true});
+                  return nativePlay.apply(this,args);
+                };
+              });
+              await page.goto(home);
+              await check('home');
+              await page.locator('#listen-here').scrollIntoViewIfNeeded();
+              const cards = page.locator('#listen-here [data-mp3]');
+              assert.equal(await cards.count(),3);
+              for (const [i,id] of [6,33,32].entries()) {
+                const rate = ['0.6','0.8','1.0'][i];
+                await page.click('[data-rate="'+rate+'"]');
+                await cards.nth(i).click();
+                await page.waitForFunction(speed => window.samples.includes(speed),Number(rate),{timeout:12000});
+                assert.ok((await page.locator('#sample-practice').getAttribute('href')).endsWith('item='+id));
+                assert.equal(page.url(),home);
+                await check('MP3 '+id+' '+rate+'x');
+              }
+              assert.equal(await page.locator('.faq-choices button').count(),10);
+              for (let i=0;i<10;i++) {
+                await page.locator('.faq-choices button').nth(i).click();
+                assert.equal(await page.locator('.faq-bubble:visible').count(),1);
+                assert.ok(await page.locator('#answer-'+(i+1)).isVisible());
+                await check('FAQ '+(i+1));
+              }
+              assert.equal(await page.locator('.recent-updates li').count(),3);
+              assert.equal(await page.locator('#experiments article').count(),2);
+              assert.equal(await page.locator('[rel="sponsored noopener"]').count(),4);
+              await page.emulateMedia({colorScheme:'dark'});
+              await check('dark mode');
+              await page.close();
+            }
+          } finally { await browser.close(); }
+          END_JS
+          node "$RUNNER_TEMP/ui/check.mjs"

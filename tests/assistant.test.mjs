@@ -1183,7 +1183,7 @@ test("regression: v2.5.6 dynamic contact modal branching, unified copy, and zero
     "478 条（含 358 条实战 + 120 条一线实景增补）",
     "3 页 PDF 精简试读版",
   ]) {
-    assert.ok(indexHtml.includes(token), `index.html missing unified v2.5.9 copy: ${token}`);
+    assert.ok(indexHtml.includes(token), `index.html missing unified v2.6.0 copy: ${token}`);
   }
   assert.equal(indexHtml.includes("去工具里练这句"), false, "Old factura CTA copy still present");
 
@@ -1203,16 +1203,16 @@ test("regression: v2.5.6 dynamic contact modal branching, unified copy, and zero
   };
   walkAudioTerms(ROOT_DIR);
 
-  // 4. Version parity = 2.5.9
-  assert.equal(siteCfg.softwareVersion, "2.5.9");
+  // 4. Version parity = 2.6.0
+  assert.equal(siteCfg.softwareVersion, "2.6.0");
   const ldMatch = indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(ldMatch, "Missing JSON-LD in index.html");
   const ld = JSON.parse(ldMatch[1]);
   const appNode = ld["@graph"].find((n) => n["@type"] === "SoftwareApplication");
-  assert.equal(appNode.softwareVersion, "2.5.9");
-  assert.ok(indexHtml.includes('id="contact-app-version" name="app_version" type="hidden" value="2.5.9"'), "index.html missing hidden app_version 2.5.9");
+  assert.equal(appNode.softwareVersion, "2.6.0");
+  assert.ok(indexHtml.includes('id="contact-app-version" name="app_version" type="hidden" value="2.6.0"'), "index.html missing hidden app_version 2.6.0");
   assert.equal(indexHtml.includes("2.5.6"), false, "Stale 2.5.6 left in index.html");
-  assert.ok(readmeMd.includes("SoftwareApplication（听打软件 V2.5.9）"), "README.md missing V2.5.9");
+  assert.ok(readmeMd.includes("SoftwareApplication（听打软件 V2.6.0）"), "README.md missing V2.6.0");
 });
 
 test("regression: 8-page 22-pass co-reading PDF guide is integrated in #read22 and _headers", () => {
@@ -1268,7 +1268,7 @@ test("regression: minimal UX polish (B1/B2/B3/B4/B7)", async () => {
   // B2: Hero eyebrow includes 墨西哥 identity
   assert.ok(
     indexHtml.includes('<p class="eyebrow">在墨西哥开店的 Chris · 一个和你一样学西语的普通人</p>'),
-    "Missing updated v2.5.9 hero eyebrow"
+    "Missing updated v2.6.0 hero eyebrow"
   );
   assert.equal(indexHtml.includes("海外实体店一线实战整理"), false, "Old eyebrow wording still present");
 
@@ -1388,7 +1388,7 @@ test("regression: minimal UX polish (B1/B2/B3/B4/B7)", async () => {
     audioBtn.setAttribute("data-audio-url", "https://es.christmas52077.com/audio/test.mp3");
     audioBtn.setAttribute("data-fallback-text", "¿Me puede enviar la factura por correo?");
     audioBtn.setAttribute("aria-pressed", "false");
-    audioBtn.textContent = "▶ 听标准西语发音";
+    audioBtn.textContent = "▶ 听西班牙标准配音";
     const statusEl = makeFakeEl("hero-audio-status");
     const createdAudios = [];
     let cancelCount = 0;
@@ -1473,13 +1473,13 @@ test("regression: minimal UX polish (B1/B2/B3/B4/B7)", async () => {
   a1.onplaying();
   assert.equal(h1.audioBtn.textContent, "■ 停止发音");
   h1.audioBtn.dispatch("click");
-  assert.equal(h1.audioBtn.textContent, "▶ 听标准西语发音", "First Stop click must reset immediately");
+  assert.equal(h1.audioBtn.textContent, "▶ 听西班牙标准配音", "First Stop click must reset immediately");
   assert.equal(h1.audioBtn.getAttribute("aria-pressed"), "false");
   assert.equal(a1.paused, true);
   if (stalePlaying) stalePlaying();
   a1._resolvePlay();
   await new Promise((r) => setTimeout(r, 0));
-  assert.equal(h1.audioBtn.textContent, "▶ 听标准西语发音", "Late events/promises must not flip back to Stop");
+  assert.equal(h1.audioBtn.textContent, "▶ 听西班牙标准配音", "Late events/promises must not flip back to Stop");
   assert.equal(h1.audioBtn.getAttribute("aria-pressed"), "false");
 
   // Case 2: MP3 error -> TTS fallback -> first Stop click resets immediately and cancels speechSynthesis
@@ -1491,7 +1491,7 @@ test("regression: minimal UX polish (B1/B2/B3/B4/B7)", async () => {
   assert.equal(h2.statusEl.textContent, "使用设备西语语音播报");
   const cancelsBeforeStop = h2.getCancelCount();
   h2.audioBtn.dispatch("click");
-  assert.equal(h2.audioBtn.textContent, "▶ 听标准西语发音", "First Stop click on TTS must reset immediately");
+  assert.equal(h2.audioBtn.textContent, "▶ 听西班牙标准配音", "First Stop click on TTS must reset immediately");
   assert.equal(h2.audioBtn.getAttribute("aria-pressed"), "false");
   assert.equal(h2.statusEl.textContent, "");
   assert.ok(h2.getCancelCount() > cancelsBeforeStop, "Stopping TTS must call speechSynthesis.cancel()");
@@ -1521,7 +1521,7 @@ test("regression: round-3 final polish (R1/R2/R3/R6/S3/S4/S5)", () => {
   );
   assert.ok(
     heroHtml.includes("免费练习 · 无需注册 · 无需绑卡 · 不用下载软件"),
-    "Missing v2.5.9 hero trust line"
+    "Missing v2.6.0 hero trust line"
   );
   assert.ok(
     heroHtml.includes('id="hero-pack-bar"') && heroHtml.includes('href="#packs"'),
@@ -1589,7 +1589,7 @@ test("regression: round-3 final polish (R1/R2/R3/R6/S3/S4/S5)", () => {
   assert.match(headersTxt, /\/legal\/\r?\n\s+Cache-Control:\s*no-cache/);
   assert.ok(sitemapXml.includes("https://christmas52077.com/legal/"), "sitemap.xml missing /legal/");
 
-  const accentPhrase = "以标准西语（es-ES）为主，内置 5 国 AI 口音（含墨西哥/拉美）可选";
+  const accentPhrase = "以标准西班牙语（es-ES）为主，内置 5 国 AI 口音（含墨西哥/拉美）可选";
   assert.ok(indexHtml.includes(accentPhrase), "index.html missing unified accent positioning");
   assert.ok(legalHtml.includes(accentPhrase), "legal/index.html missing unified accent positioning");
   assert.equal(indexHtml.includes("西班牙本土标准西班牙语"), false, "Old Spain-only phrasing still present in index.html");
@@ -1624,7 +1624,7 @@ test("regression: v2.5.9 P1-06 draft isolation, 400-day hero story, PDF-aligned 
   );
   assert.ok(indexHtml.includes("跳转第三方页面后，请确认核对所选版本再付款。"));
 
-  // 4. P1-06 complete draft isolation + 2.5.9 payload version in #contact-modal VM harness
+  // 4. P1-06 complete draft isolation + 2.6.0 payload version in #contact-modal VM harness
   const contactScriptMatch = indexHtml.match(
     /<!-- Unified Contact & Free Experiment Modal controller[\s\S]*?<script>([\s\S]*?)<\/script>/
   );
@@ -1675,7 +1675,7 @@ test("regression: v2.5.9 P1-06 draft isolation, 400-day hero story, PDF-aligned 
   ]) {
     els.set(id, makeEl(id));
   }
-  els.set("contact-app-version", makeEl("contact-app-version", "2.5.9"));
+  els.set("contact-app-version", makeEl("contact-app-version", "2.6.0"));
 
   const docListeners = new Map();
   let lastFetchPayload = null;
@@ -1742,7 +1742,7 @@ test("regression: v2.5.9 P1-06 draft isolation, 400-day hero story, PDF-aligned 
   assert.equal(nickEl.value, "买家小明");
   assert.equal(noteEl.value, "爱发电订单号 #998877 未收到链接");
 
-  // Reopen read22 and submit: verifies 2.5.9 version & clears only read22 draft
+  // Reopen read22 and submit: verifies 2.6.0 version & clears only read22 draft
   clickTrigger("read22");
   assert.equal(replyEl.value, "reader@example.com");
   assert.equal(nickEl.value, "阿明");
@@ -1751,7 +1751,7 @@ test("regression: v2.5.9 P1-06 draft isolation, 400-day hero story, PDF-aligned 
   await new Promise((r) => setTimeout(r, 10));
 
   assert.ok(lastFetchPayload, "Expected Web3Forms fetch call");
-  assert.ok(lastFetchPayload.message.includes("软件版本口径：2.5.9"), "Submit payload missing 2.5.9");
+  assert.ok(lastFetchPayload.message.includes("软件版本口径：2.6.0"), "Submit payload missing 2.6.0");
   assert.equal(lastFetchPayload.message.includes("2.5.6"), false, "Submit payload leaked stale 2.5.6");
   assert.equal(lastFetchPayload.message.includes("昵称/称呼：阿明"), true, "Submit payload missing nickname");
   assert.equal(replyEl.value, "", "read22 contact should clear after submit");
@@ -1763,4 +1763,19 @@ test("regression: v2.5.9 P1-06 draft isolation, 400-day hero story, PDF-aligned 
   assert.equal(replyEl.value, "buyer@example.com");
   assert.equal(nickEl.value, "买家小明");
   assert.equal(noteEl.value, "爱发电订单号 #998877 未收到链接");
+});
+
+test("V2.6.0 试听、故事、公开日志与十组 FAQ 保留静态内容", () => {
+  const html = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+  const entries = graph.find(item => item["@type"] === "FAQPage").mainEntity;
+  const staticFaq = Array.from(html.matchAll(/<article class="faq-bubble"[^>]*>\s*<h3>([^<]+)<\/h3>\s*<p>(.*?)<\/p>/g),
+    ([, q, a]) => [q, a.replace(/<[^>]*>/g, "")]);
+  assert.equal(entries.length, 10);
+  assert.deepEqual(staticFaq, entries.map(item => [item.name, item.acceptedAnswer.text]));
+  assert.equal((html.match(/data-mp3="https:\/\/es\.christmas52077\.com\/audio\/es-ES-ElviraNeural\/[a-f0-9]{12}\.mp3"/g) || []).length, 3);
+  assert.deepEqual(Array.from(html.matchAll(/data-rate="([\d.]+)"/g), m => m[1]), ["0.6","0.8","1.0"]);
+  assert.ok(html.includes('href="https://es.christmas52077.com/?tab=stories&amp;story=story-02"'));
+  assert.ok(html.includes("公开实验日志") && html.includes(">001<") && html.includes(">002<"));
+  assert.equal((html.match(/<li><strong>V2\.[\d.]+<\/strong>/g) || []).length, 3);
 });
