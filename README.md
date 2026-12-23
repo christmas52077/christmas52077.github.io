@@ -4,6 +4,10 @@
 
 视觉按「纸上词刊」来做：浅色为默认（支持切换深色），粉彩红 / 黄 / 蓝便当格，杂志式大标题与 01—07 细线分栏。页头标志是自制的极简小鱼 SVG。不放真人照片或面部插画。
 
+## V2.6.1
+
+首屏的「先听三个词」跳到 `#listen-here`。词包表的三个 Gumroad 入口按完整版本名预选，商品改名后需同步更新 `variant` 并逐项核对。实验日志和最近更新使用墨西哥城日期。分享图 `og.png` 保持 1200 × 630。
+
 ## V2.6.0
 
 首页的「先听三个词」直接播放听打站的西班牙标准配音（es-ES），支持 0.6x、0.8x、1.0x。公开实验日志、最近更新和 10 组问答可直接阅读。修改问答时请同步 FAQPage，运行 `node --test tests/assistant.test.mjs` 核对。
@@ -42,7 +46,7 @@
   - YouTube (@christmas52077)：https://www.youtube.com/@christmas52077
   - Bluesky：https://bsky.app/profile/christmas52077.bsky.social
   - 商务赞助 / 推广合作：https://transformer.gg/c/christmas52077
-- **JSON-LD**：首页含 Person、WebSite、SoftwareApplication（听打软件 V2.6.0）、Product 与 FAQPage；指南页含 BreadcrumbList、Article / CollectionPage 与 FAQPage。
+- **JSON-LD**：首页含 Person、WebSite、SoftwareApplication（听打软件 V2.6.1）、Product 与 FAQPage；指南页含 BreadcrumbList、Article / CollectionPage 与 FAQPage。
 
 ## 本站不放的内容
 

@@ -15,6 +15,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Syntax, build and regression tests
+        run: |
+          for f in functions/api/chat.js functions/_kb.js assets/assistant.js scripts/*.mjs workers/chat-limiter/*.mjs tests/*.mjs; do node --check "$f"; done
+          node scripts/sync-kb.mjs --check
+          node --test tests/*.test.mjs
+          if command -v pdfinfo >/dev/null; then pdfinfo downloads/poju-22-pass-reading-guide.pdf | grep -E '^Pages: +8$'; fi
       - name: Chrome checks
         if: always()
         run: |
@@ -27,18 +33,75 @@ jobs:
           const browser=await chromium.launch({channel:'chrome'});
           const home='http://127.0.0.1:4190/';
           try {
-          const variants=[{"name":"版本一：全阶核心 5,113 词（电子词包 + 302 页 PDF）","id":"pdZTwDD4x51tTbDSgWlg0g=="},{"name":"版本二：西班牙语经商与生活实战 358 条 + 赠 120 条实景增补（共 478 条）","id":"Cg4o0prjPxOFgSf5XYaybg=="},{"name":"版本三：两套全拿合购版（全套电子词包 + PDF，立省 $4.9）","id":"PTpKMDOz4pPbLYFeO0zZjw=="}];
-          for(let i=0;i<3;i++) {
-            for(const key of ['id','name']){
-              const page=await browser.newPage();
-              const url='https://christmas52077.gumroad.com/l/wvvxw?utm_source=christmas52077.com&utm_medium=pack_modal&variant='+encodeURIComponent(variants[i][key]);
-              const resp=await page.goto(url,{waitUntil:'domcontentloaded',timeout:25000});
-              await page.locator('[role=radio][aria-checked=true]').first().waitFor({timeout:4500}).catch(()=>{});
-              const flags=await page.locator('[role=radio]').evaluateAll(arr=>arr.map(x=>x.getAttribute('aria-checked')));
-              console.log('PROBE select',i,key,resp.status(),JSON.stringify(flags));
-              await page.close();
-              if(flags.indexOf('true')===i)break;
+          for(const width of [375,1440]) {
+            const context=await browser.newContext({viewport:{width,height:width===375?812:900},hasTouch:width===375});
+            const page=await context.newPage();
+            const errors=[];
+            page.on('pageerror',e=>errors.push(e.message));
+            page.setDefaultTimeout(10000);
+            async function checkWidth(label) {
+              const docWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
+              console.log('VIEW',label,width,docWidth);
+              assert.equal(docWidth,width,label);
             }
+          
+            await page.goto(home,{waitUntil:'domcontentloaded'});
+            await page.evaluate(()=>document.fonts.ready);
+            await checkWidth('home');
+            const link=page.locator('a[href="#listen-here"]');
+            const box=await link.boundingBox();
+            console.log('VIEW anchor',width,JSON.stringify(box));
+            assert(box.x>=0 && box.x+box.width<=width && box.height>=24);
+            assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior),'smooth');
+            await link.click();
+            await page.waitForFunction(()=>location.hash==='#listen-here' && Math.abs(document.querySelector('#listen-here').getBoundingClientRect().top-parseFloat(getComputedStyle(document.querySelector('#listen-here')).scrollMarginTop))<4);
+            await page.waitForTimeout(400);
+            const info=await page.evaluate(()=>[document.querySelector('header').getBoundingClientRect().bottom,document.querySelector('#listen-here').getBoundingClientRect().top]);
+            console.log('VIEW sticky header, sample',...info);
+            assert(info[1]>=info[0]-1);
+            assert.equal(await page.locator('#listen-here [data-mp3]').count(),3);
+            for(const rate of ['0.6','0.8','1.0']){
+              const btn=page.locator('[data-rate="'+rate+'"]');
+              await btn.click();assert.equal(await btn.getAttribute('aria-pressed'),'true');
+            }
+            await page.emulateMedia({reducedMotion:'reduce'});
+            assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior),'auto');
+            const rects=await page.locator('.hero-listen, #experiments time, #experiments .recent-updates span, .sample-words button').evaluateAll(arr=>arr.map(e=>e.getBoundingClientRect().toJSON()));
+            assert(rects.every(r=>r.left>=0 && r.right<=width && r.height>0));
+            assert.equal(await page.locator('#experiments time').count(),5);
+            const productLinks=[];
+            for (const id of ['core','latam','bundle']) {
+              const row=page.locator('#pack-'+id);
+              await row.locator('summary').click();
+              const product=row.locator('a[href*="gumroad.com"]');
+              assert(await product.isVisible());
+              productLinks.push(await product.evaluate(a=>a.href));
+              await checkWidth(id);
+              await row.locator('summary').click();
+            }
+            console.log('OK anchor, motion, dates and product rows',width);
+            if(width===375) {
+              for(const [i,url] of productLinks.entries()){
+                const product=await browser.newPage();
+                const resp=await product.goto(url,{waitUntil:'domcontentloaded',timeout:25000});
+                assert.equal(resp.status(),200);
+                await product.locator('[role=radio][aria-checked=true]').first().waitFor({timeout:10000});
+                const flags=await product.locator('[role=radio]').evaluateAll(arr=>arr.map(x=>x.getAttribute('aria-checked')==='true'));
+                assert.deepEqual(flags,[0,1,2].map(n=>n===i));
+                console.log('OK live Gumroad variant',i+1,JSON.stringify(flags));
+                await product.close();
+              }
+            }
+            const host='feat-v2-6-1.christmas52077.pages.dev';
+            await page.route('https://'+host+'/**',route=>route.fulfill({status:200,contentType:'text/html',path:'index.html'}));
+            assert.equal(await page.locator('#hero-primary-cta').evaluate(a=>a.hostname),'es.christmas52077.com');
+            await page.goto('https://'+host+'/',{waitUntil:'domcontentloaded'});
+            assert.equal(await page.locator('#hero-primary-cta').evaluate(a=>a.hostname),'feat-v2-6-1.poju-spanish.pages.dev');
+            console.log('OK preview and production destinations',width);
+          
+            assert.deepEqual(errors,[]);
+            await context.close();
+            console.log('OK Chrome',width);
           }
           } finally {await browser.close()}
           END_JS
