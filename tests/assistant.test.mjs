@@ -218,7 +218,7 @@ test("frontend: QUICK_QA presets match local answers with zero red-line leaks", 
   }
 
   const q1 = getLocalQuickAnswer("免费听打和付费词包有什么区别？");
-  assert.ok(q1.includes("TypeWords"));
+  assert.ok(q1.includes("开源项目"));
   assert.ok(q1.includes("https://christmas52077.gumroad.com/l/wvvxw"));
   assert.ok(q1.includes("https://afdian.com/item/92d76816ed2c11f1afff52540025c377"));
 
@@ -298,7 +298,7 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
     "¥98",
     "爱发电",
     "百度网盘",
-    "免翻墙直连",
+    "快捷登录/验证",
     "零基础 3 步上手",
     "不含真人录音",
     "5 国 6 种 AI 合成音色",
@@ -315,12 +315,12 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
     "海内外为同一份词包、内容完全相同",
     "当地币种与最终金额",
     "订单邮件与 Gumroad 下载页",
-    "永久链接与提取码",
+    "下载链接与提取码",
     "重复付款",
     "切勿重复付款",
     "不支持因个人主观原因的无理由退换",
     "商务赞助 / 推广合作",
-    "TypeWords",
+    "开源项目",
     "韦拉克鲁斯",
     "哑铃",
     "拉美实战（含一线实景 120 条）",
@@ -395,7 +395,7 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
   const indexHtml = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
   assert.ok(indexHtml.includes('id="path"'), "index.html missing #path 3-step ladder");
   assert.ok(indexHtml.includes('id="guides"'), "index.html missing #guides section");
-  assert.ok(indexHtml.includes("TypeWords"), "index.html missing TypeWords attribution");
+  assert.ok(indexHtml.includes("开源项目"), "index.html missing 开源项目 attribution");
   assert.ok(indexHtml.includes('id="buy-afdian-btn"'), "index.html missing #buy-afdian-btn");
   assert.ok(indexHtml.includes("https://afdian.com/item/92d76816ed2c11f1afff52540025c377"), "index.html missing Afdian URL");
   assert.ok(indexHtml.includes("国内购买 · 爱发电（微信 / 支付宝 · ¥68–¥98）"), "index.html missing Afdian button label");
@@ -406,7 +406,7 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
     indexHtml.includes("<meta name='impact-site-verification' value='556230d1-45d2-4b00-a0df-faed659e20f2'>"),
     "index.html missing Impact site verification meta tag"
   );
-  assert.ok(indexHtml.includes("听打界面示例 · 这里只能查看"), "index.html missing static demo caption");
+  assert.ok(indexHtml.includes("静态示例 · 练习请用下方入口"), "index.html missing static demo caption");
   assert.ok(indexHtml.includes('id="preview-lightbox"'), "index.html missing preview lightbox");
   assert.ok(indexHtml.includes('id="app-demo-launch-btn"'), "index.html missing demo launch button");
   assert.ok(indexHtml.includes('id="preview-lightbox-launch"'), "index.html missing lightbox launch button");
@@ -450,7 +450,7 @@ test("backend: KB parity, v1.8.8 facts, zero old domains/links, headers, and zer
   assert.ok(indexHtml.includes("（需登录 X 查看）"), "index.html missing X login hint");
   assert.ok(indexHtml.includes("商务赞助与推广合作") && indexHtml.includes("商务赞助 / 推广合作"), "index.html missing sponsorship label");
   assert.ok(indexHtml.includes("Gumroad 邮件和下载页") || indexHtml.includes("订单邮件与 Gumroad 下载页自动交付"), "index.html missing Gumroad delivery detail");
-  assert.ok(indexHtml.includes("百度网盘永久链接和提取码"), "index.html missing Afdian permanent link + extract code");
+  assert.ok(indexHtml.includes("百度网盘下载链接和提取码"), "index.html missing Afdian download link + extract code");
   assert.ok(indexHtml.includes("不支持因个人主观原因的无理由退换"), "index.html missing refined refund wording");
 
   const kbCode = fs.readFileSync(path.join(ROOT_DIR, "functions", "_kb.js"), "utf8");
@@ -621,7 +621,7 @@ test("backend: enforces 200-char limit, truncates history to 4 rounds / 200 char
 
     const sysPrompt = capturedBody.systemInstruction.parts[0].text;
     assert.ok(sysPrompt.includes("120–180 字"));
-    assert.ok(sysPrompt.includes("TypeWords"));
+    assert.ok(sysPrompt.includes("开源项目"));
     assert.ok(sysPrompt.includes("软件设置"));
     assert.ok(sysPrompt.includes("越界或未覆盖问题"));
     assert.ok(sysPrompt.includes("去 X 私信站长 (@christmas52077)"));
@@ -1164,7 +1164,7 @@ test("regression: v2.5.6 dynamic contact modal branching, unified copy, and zero
   // 1. Dynamic #contact-modal copy & privacy notice
   for (const token of [
     "加入下一期 22 遍西语共读免费候补",
-    "8 人小群免费跟读、关麦零社恐、随时可退",
+    "8 人小群免费跟读、关麦练习、随时可退",
     "你的西语基础 + 每天方便跟读的时间",
     "加入下一期免费候补",
     "复制候补模板",
@@ -1208,16 +1208,16 @@ test("regression: v2.5.6 dynamic contact modal branching, unified copy, and zero
   };
   walkAudioTerms(ROOT_DIR);
 
-  // 4. Version parity = 2.6.1
-  assert.equal(siteCfg.softwareVersion, "2.6.1");
+  // 4. Version parity = 2.7.0
+  assert.equal(siteCfg.softwareVersion, "2.7.0");
   const ldMatch = indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(ldMatch, "Missing JSON-LD in index.html");
   const ld = JSON.parse(ldMatch[1]);
   const appNode = ld["@graph"].find((n) => n["@type"] === "SoftwareApplication");
-  assert.equal(appNode.softwareVersion, "2.6.1");
-  assert.ok(indexHtml.includes('id="contact-app-version" name="app_version" type="hidden" value="2.6.1"'), "index.html missing hidden app_version 2.6.1");
+  assert.equal(appNode.softwareVersion, "2.7.0");
+  assert.ok(indexHtml.includes('id="contact-app-version" name="app_version" type="hidden" value="2.7.0"'), "index.html missing hidden app_version 2.7.0");
   assert.equal(indexHtml.includes("2.5.6"), false, "Stale 2.5.6 left in index.html");
-  assert.ok(readmeMd.includes("SoftwareApplication（听打软件 V2.6.1）"), "README.md missing V2.6.1");
+  assert.ok(readmeMd.includes("SoftwareApplication（听打软件 V2.7.0）"), "README.md missing V2.7.0");
 });
 
 test("regression: 8-page 22-pass co-reading PDF guide is integrated in #read22 and _headers", () => {
@@ -1253,14 +1253,14 @@ test("regression: 8-page 22-pass co-reading PDF guide is integrated in #read22 a
 test("regression: minimal UX polish (B1/B2/B3/B4/B7)", async () => {
   const indexHtml = fs.readFileSync(path.join(ROOT_DIR, "index.html"), "utf8");
 
-  // B1: Only '免费练第 1 题：factura（30 秒）↗' is a solid/primary button inside hero #path
+  // B1: Only '免费练第一个词：factura ↗' is a solid/primary button inside hero #path
   const pathStart = indexHtml.indexOf('<div class="bento-grid-2" id="path"');
   assert.ok(pathStart !== -1, "Missing #path container");
   const pathEnd = indexHtml.indexOf("</section>", pathStart);
   const pathHtml = indexHtml.slice(pathStart, pathEnd);
   const primaryMatches = [...pathHtml.matchAll(/class="[^"]*\b(btn-theme-[a-z]+|btn-solid)\b[^"]*"[^>]*>([^<]+)</g)];
   assert.equal(primaryMatches.length, 1, `Expected strictly 1 primary button in #path, found ${primaryMatches.length}`);
-  assert.equal(primaryMatches[0][2].trim(), "免费练第 1 题：factura（30 秒）↗");
+  assert.equal(primaryMatches[0][2].trim(), "免费练第一个词：factura ↗");
   assert.ok(
     pathHtml.includes('<button class="btn btn-soft-amber" type="button" data-open-contact="read22">加入下一期免费候补</button>'),
     "#path Card 2 CTA should be soft/secondary"
@@ -1521,7 +1521,7 @@ test("regression: round-3 final polish (R1/R2/R3/R6/S3/S4/S5)", () => {
   assert.ok(heroHtml.includes('class="bento-grid-2" id="path"'), "Hero #path must use .bento-grid-2");
   assert.equal(/US\$|¥68|¥98/.test(heroHtml), false, "Hero #home should not display pack prices");
   assert.ok(
-    heroHtml.includes('id="hero-primary-cta" href="https://es.christmas52077.com/?book=trial50&amp;item=6" rel="noopener noreferrer" target="_blank">免费练第 1 题：factura（30 秒）↗</a>'),
+    heroHtml.includes('id="hero-primary-cta" href="https://es.christmas52077.com/?book=trial50&amp;item=6" rel="noopener noreferrer" target="_blank">免费练第一个词：factura ↗</a>'),
     "Missing R3 primary CTA linking to factura item=6"
   );
   assert.ok(
@@ -1542,7 +1542,7 @@ test("regression: round-3 final polish (R1/R2/R3/R6/S3/S4/S5)", () => {
     "Missing 22-pass breakdown formula in #read22 details"
   );
   assert.ok(
-    indexHtml.includes("仅用于拉群通知，绝不发广告，随时可退；提交后 48 小时内发你 8 页共读手册与第 1 天示范音频"),
+    indexHtml.includes("仅用于拉群通知，可随时退出；提交后 48 小时内发你 8 页共读手册与第 1 天示范音频"),
     "Missing expectation/privacy note in #contact-modal"
   );
   assert.ok(indexHtml.includes('id="contact-nickname-input"'), "Missing optional nickname input in #contact-modal");
@@ -1555,7 +1555,7 @@ test("regression: round-3 final polish (R1/R2/R3/R6/S3/S4/S5)", () => {
 
   // S3 + S5: italki transparent disclosure + pack jump bar + 2-business-day SLA
   assert.ok(
-    indexHtml.includes("推广链接 · 推荐人「诚然听不见」· 首次充值 $20+ 双方各得 $10 课时抵扣（以 italki 页面为准）"),
+    indexHtml.includes("推广链接 · 推荐人「诚然听不见」· 奖励条件以 italki 页面为准"),
     "Missing S3 italki transparent disclosure"
   );
   for (const anchor of ["#pack-faq-pricing", "#pack-delivery-info", "#pack-refund-info"]) {
@@ -1607,7 +1607,7 @@ test("regression: v2.5.9 P1-06 draft isolation, 400-day hero story, PDF-aligned 
   assert.ok(indexHtml.includes('<p class="eyebrow">在墨西哥开店的 Chris · 一个和你一样学西语的普通人</p>'));
   assert.ok(indexHtml.includes("<h1>西语打卡了 400 多天，<br>顾客一开口，我还是得掏手机。</h1>"));
   assert.ok(
-    indexHtml.includes('<p class="hero-sub">后来我把每天真正用到的西语整理出来，反复听、跟着读、遮住答案自己说。现在你也可以免费试一次。</p>')
+    indexHtml.includes('<p class="hero-sub">我把店里常用的西语整理成词句。先听一遍，再遮住答案，试着自己说。</p>')
   );
   assert.ok(indexHtml.includes('<p class="hero-promise" id="hero-promise">免费练习 · 无需注册 · 无需绑卡 · 不用下载软件</p>'));
 
@@ -1629,7 +1629,7 @@ test("regression: v2.5.9 P1-06 draft isolation, 400-day hero story, PDF-aligned 
   );
   assert.ok(indexHtml.includes("跳转第三方页面后，请确认核对所选版本再付款。"));
 
-  // 4. P1-06 complete draft isolation + 2.6.1 payload version in #contact-modal VM harness
+  // 4. P1-06 complete draft isolation + 2.7.0 payload version in #contact-modal VM harness
   const contactScriptMatch = indexHtml.match(
     /<!-- Unified Contact & Free Experiment Modal controller[\s\S]*?<script>([\s\S]*?)<\/script>/
   );
@@ -1680,7 +1680,7 @@ test("regression: v2.5.9 P1-06 draft isolation, 400-day hero story, PDF-aligned 
   ]) {
     els.set(id, makeEl(id));
   }
-  els.set("contact-app-version", makeEl("contact-app-version", "2.6.1"));
+  els.set("contact-app-version", makeEl("contact-app-version", "2.7.0"));
 
   const docListeners = new Map();
   let lastFetchPayload = null;
@@ -1747,7 +1747,7 @@ test("regression: v2.5.9 P1-06 draft isolation, 400-day hero story, PDF-aligned 
   assert.equal(nickEl.value, "买家小明");
   assert.equal(noteEl.value, "爱发电订单号 #998877 未收到链接");
 
-  // Reopen read22 and submit: verifies 2.6.1 version & clears only read22 draft
+  // Reopen read22 and submit: verifies 2.7.0 version & clears only read22 draft
   clickTrigger("read22");
   assert.equal(replyEl.value, "reader@example.com");
   assert.equal(nickEl.value, "阿明");
@@ -1756,7 +1756,7 @@ test("regression: v2.5.9 P1-06 draft isolation, 400-day hero story, PDF-aligned 
   await new Promise((r) => setTimeout(r, 10));
 
   assert.ok(lastFetchPayload, "Expected Web3Forms fetch call");
-  assert.ok(lastFetchPayload.message.includes("软件版本口径：2.6.1"), "Submit payload missing 2.6.1");
+  assert.ok(lastFetchPayload.message.includes("软件版本口径：2.7.0"), "Submit payload missing 2.7.0");
   assert.equal(lastFetchPayload.message.includes("2.5.6"), false, "Submit payload leaked stale 2.5.6");
   assert.equal(lastFetchPayload.message.includes("昵称/称呼：阿明"), true, "Submit payload missing nickname");
   assert.equal(replyEl.value, "", "read22 contact should clear after submit");
