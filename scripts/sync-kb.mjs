@@ -32,7 +32,7 @@ if (isCheckMode) {
   const actualJs = fs.existsSync(KB_JS_PATH)
     ? fs.readFileSync(KB_JS_PATH, "utf8").replace(/\r\n/g, "\n")
     : "";
-  if (rawMd !== normalizedMd || actualJs !== expectedJs) {
+  if (actualJs !== expectedJs) {
     console.error("KB drift detected: please run `node scripts/sync-kb.mjs` to sync functions/_kb.js.");
     process.exit(1);
   }

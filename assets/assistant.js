@@ -1,3 +1,4 @@
+/* 历史助手兼容资源，当前首页不加载。 */
 (function () {
   "use strict";
 
@@ -16,7 +17,7 @@
     {
       question: "免费听打和付费词包有什么区别？",
       answer: [
-        "[免费听打](https://es.christmas52077.com/) 基于开源 TypeWords 免费免注册；[完整词包](https://christmas52077.gumroad.com/l/wvvxw) / [爱发电](https://afdian.com/item/92d76816ed2c11f1afff52540025c377) 付费：",
+        "[免费听打](https://es.christmas52077.com/) 基于开源项目免费免注册；[完整词包](https://christmas52077.gumroad.com/l/wvvxw) / [爱发电](https://afdian.com/item/92d76816ed2c11f1afff52540025c377) 付费：",
         "1. 免费：核心 100 词、拉美实战 50 句、50 条精选试读、墨西哥圣诞实战 32 词、10 课 60 句情景点读。",
         "2. 付费：核心 5,113 词，拉美实战 478 条（含 358 条实战 + 120 条一线实景增补），$9.9/¥68，合购 $14.9/¥98。"
       ].join("\n")
