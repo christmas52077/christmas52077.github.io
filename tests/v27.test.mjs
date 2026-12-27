@@ -9,6 +9,16 @@ const find = type => graph.find(n => n['@type'] === type);
 const products = graph.filter(n => n['@type'] === 'Product');
 const home = 'https://christmas52077.com/';
 
+test('首页购买区说明交付内容和语音范围，两处隐私说明均覆盖回译闪卡', () => {
+  const summary = html.slice(html.indexOf('id="buy-gumroad-btn"'), html.indexOf('id="pack-policy-details"'));
+  assert.ok(summary.includes('你购买的是可导入的 CSV 和可打印的 PDF，不附预制 MP3；免费内置词书含 5 国 6 种 AI 音色，导入词包使用当前设备西语朗读（拉美实战 478 条 = 358 条基础 + 赠 120 条）'));
+  for (const page of [html.slice(html.indexOf('id="privacy"')), read('legal/index.html')]) {
+    assert.ok(page.includes('回译闪卡（/cards/）的自定义原句、进度与队列仅存本机浏览器'));
+    assert.ok(page.includes('这些闪卡数据不会自动随表单或访问统计上传'));
+    assert.ok(page.includes('Web3Forms') && page.includes('访问统计与基础访问日志'));
+  }
+});
+
 test('V2.7 品牌实体、创始人和四个公开平台相互关联', () => {
   const org = find('Organization');
   assert.equal(find('WebSite').publisher['@id'], org['@id']);
