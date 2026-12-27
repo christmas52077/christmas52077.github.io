@@ -700,7 +700,7 @@ function dataFor(db,key) {
 function initial() {
   return {demo:fresh(sample),custom:fresh([]),view:{active:'demo',mode:'flash'}};
 }
-let state=initial(), storage=null, volatile=false;
+let state=initial(), storage=null, unreadable=false, temporary=false;
 let cached=Object.create(null);
 function warning(text) { $('storageAlert').hidden=!text; $('storageAlert').textContent=text; }
 function startup() {
@@ -708,8 +708,8 @@ function startup() {
     storage=window.localStorage;
     for (const k of names) cached[k]=storage.getItem(prefix+k);
   } catch {
-    storage=null; volatile=true;
-    warning('浏览器已限制本地存储。进度仅保留在当前页面，请及时导出 JSON。');
+    storage=null;
+    warning('无法读取本机进度。请允许浏览器使用本地存储后刷新，或在备份菜单开启临时练习。');
     return;
   }
   try {
@@ -721,13 +721,14 @@ function startup() {
     if (db.view.active==='custom' && !db.custom.cards.length) db.view.active='demo';
     state=db;
   } catch {
-    volatile=true;
-    warning('原有数据无法读取，已保护原记录。本次为临时练习，可用有效 JSON 恢复。');
+    unreadable=true;
+    warning('原有数据无法读取，已保护原记录。请在备份菜单导入有效 JSON 或开启临时练习。');
   }
 }
 const activeDeck=()=>state[state.view.active];
-function persist(force=false) {
-  if (!storage || (volatile && !force)) return true;
+const canOfferTemporary=()=>!storage || unreadable || names.every(k=>cached[k]===null);
+function persist(next,restoring=false) {
+  if (!storage || (unreadable && !restoring)) return false;
   const updated=[];
   try {
     for (const k of names) {
@@ -737,43 +738,56 @@ function persist(force=false) {
       }
     }
     for (const k of names) {
-      const output=k==='custom' && !state.custom.cards.length ? null : JSON.stringify(dataFor(state,k));
+      const output=k==='custom' && !next.custom.cards.length ? null : JSON.stringify(dataFor(next,k));
       if (output===cached[k]) continue;
       if (output===null) storage.removeItem(prefix+k);
       else storage.setItem(prefix+k,output);
       updated.push([k,output]);
+      ensure(storage.getItem(prefix+k)===output);
     }
     for (const [k,output] of updated) cached[k]=output;
-    volatile=false; warning('');
+    unreadable=false; temporary=false; warning('');
     return true;
   } catch {
     // 发生配额错误时回滚已写入的键，保留导入前的词库和进度。
     try {
-      for (const [k] of updated) {
+      for (const [k,output] of updated.reverse()) {
+        if (storage.getItem(prefix+k)!==output) continue;
         if (cached[k]===null) storage.removeItem(prefix+k);
         else storage.setItem(prefix+k,cached[k]);
+        ensure(storage.getItem(prefix+k)===cached[k]);
       }
-    } catch { volatile=true; }
-    if (names.every(k=>cached[k]===null) && !updated.length) {
-      storage=null; volatile=true;
-      warning('当前浏览器无法保存数据。本次可临时练习，离开前请导出 JSON。');
-      return true;
+    } catch {
+      storage=null;
+      warning('本机进度未能完整恢复。请先导出 JSON 备份，再刷新页面。');
+      return false;
     }
-    warning('无法写入本机。请导出 JSON，并检查浏览器存储权限和可用空间。');
+    warning(canOfferTemporary()
+      ? '本次操作未保存。请检查存储权限和空间后重试，或在备份菜单开启临时练习。'
+      : '本次操作未保存。请检查浏览器存储权限和可用空间后重试。');
     return false;
   }
 }
-function prepareRound() {
-  const d=activeDeck();
-  if (d.day!==today()) { d.day=today(); d.rounds=[]; }
-  return currentRound(d);
+// 新建轮次只改副本，避免保存失败时改变原队列或导出的备份。
+function prepareRound(d) {
+  const day=today();
+  const next={...d,day,rounds:d.day===day ? d.rounds.slice() : []};
+  currentRound(next);
+  return next;
 }
-function replaceState(next,force=false) {
-  const old=state;
+function commit(next,restoring=false) {
+  // 只有用户主动开启临时练习才允许跳过写入。确认恢复有效备份可解除原数据保护。
+  const saveToDevice=!temporary || (restoring && storage!==null);
+  if (saveToDevice && !persist(next,restoring)) return false;
   state=next;
-  prepareRound();
-  if (!persist(force)) {
-    state=old;
+  return true;
+}
+function commitDeck(deck) {
+  return commit({...state,[state.view.active]:deck});
+}
+function replaceState(next,restoring=false) {
+  const key=next.view.active;
+  if (!commit({...next,[key]:prepareRound(next[key])},restoring)) {
     report('未能保存','原练习未被替换。请检查页面顶部的提示。');
     return false;
   }
@@ -837,7 +851,7 @@ function importCards(cards) {
   const old=state.custom, next=updateDeck(old,cards);
   const apply=()=>{
     if (replaceState({...state,custom:next,view:{active:'custom',mode:'flash'}})) {
-      toast('已导入 '+summary(next)+(volatile?'（临时）':''));
+      toast('已导入 '+summary(next)+(temporary?'（临时）':''));
     }
   };
   if (!old.cards.length) { apply(); return; }
@@ -860,14 +874,19 @@ function restore(text) {
   catch { throw new Error('JSON 格式有误，请选择完整的备份文件。'); }
   const db=checkBackup(obj);
   popup('确认恢复备份？','备份含 '+db.custom.cards.length+' 张自定义卡片。将覆盖当前浏览器的自定义词库和两套 SRS 进度。',[
-    ['确认恢复',()=>{ if (replaceState(db,true)) toast(volatile?'已临时恢复，请保留备份':'已恢复词库与练习进度'); },'primary'],
+    ['确认恢复',()=>{ if (replaceState(db,true)) toast(temporary?'已临时恢复，请保留备份':'已恢复词库与练习进度'); },'primary'],
     ['先导出当前备份',download],['取消']
   ]);
 }
-$('backup').onclick=()=>popup('进度备份 (JSON)',
-  '备份包含自定义词库、两套 SRS 进度和本轮队列。换设备或清除浏览器数据前，请保存一份。备份含原句，请妥善保管。',[
-    ['导出 JSON',download,'primary'],['导入 JSON 恢复',()=>$('jsonFile').click()]
-  ]);
+$('backup').onclick=()=>{
+  const items=[['导出 JSON',download,'primary'],['导入 JSON 恢复',()=>$('jsonFile').click()]];
+  if (!temporary && canOfferTemporary()) items.push(['开启临时练习（仅本页）',()=>{
+    temporary=true;
+    warning('临时练习不会保存到本机。离开前请导出 JSON。');
+  }]);
+  popup('进度备份 (JSON)',
+    '备份包含自定义词库、两套 SRS 进度和本轮队列。换设备或清除浏览器数据前，请保存一份。备份含原句，请妥善保管。',items);
+};
 for (const id of ['csvFile','jsonFile']) {
   $(id).onchange=async e=>{
     const file=e.target.files[0];
@@ -1047,10 +1066,9 @@ function drawCard() {
       tough?'选过“不会”或“困难”的句子会出现在这里。':'新卡和已到复习日期的卡片会出现在这里。';
     $('again').textContent=done && d.filter==='all'?'再练一轮':'练习全部卡片';
     $('again').onclick=()=>{
-      const restart=d.filter==='all';
-      d.filter='all';
-      if (restart || !currentRound(d).queue.length) currentRound(d,true);
-      persist(); draw();
+      const next=prepareRound({...d,filter:'all'});
+      if (d.filter==='all' || !currentRound(next).queue.length) currentRound(next,true);
+      if (commitDeck(next)) draw();
     };
     return;
   }
@@ -1064,9 +1082,13 @@ function drawCard() {
 }
 function rate(grade) {
   if (!faceUp || !isFlash() || !current || modal.open || rollover()) return;
-  const d=activeDeck(), r=currentRound(d);
-  schedule(d,r.queue[0],grade);
-  persist(); drawCard();
+  const d=activeDeck();
+  // 评分会改动所有已开轮次的嵌套队列。卡片正文和已有评分对象只读，可共享。
+  const rounds=d.rounds.map(r=>({...r,queue:r.queue.slice(),checks:r.checks.slice(),
+    easy:r.easy.slice(),passed:r.passed.slice()}));
+  const next={...d,records:d.records.slice(),rounds};
+  schedule(next,currentRound(next).queue[0],grade);
+  if (commitDeck(next)) drawCard();
 }
 $('card').onclick=e=>{
   if (!e.target.closest('button') && !e.target.closest('#finish')) turn();
@@ -1078,24 +1100,32 @@ $('sound').onclick=()=>{ if (current && faceUp) speak(current.es,$('sound')); };
 grades.forEach(b=>b.onclick=()=>rate(Number(b.dataset.grade)));
 function changeSelection(patch) {
   const d=activeDeck();
-  Object.assign(d,patch);
-  prepareRound(); persist(); draw();
+  if (!commitDeck(prepareRound({...d,...patch}))) {
+    $('lesson').value=d.lesson;
+    $('recLesson').value=d.recLesson;
+    return false;
+  }
+  draw();
+  return true;
 }
 actions.forEach(b=>b.onclick=()=>{
   if (activeDeck().filter!==b.dataset.filter) changeSelection({filter:b.dataset.filter});
 });
 $('lesson').onchange=e=>{
   const l=e.target.value;
-  if (l && l!==activeDeck().recLesson) resetTimer();
-  changeSelection(l?{lesson:l,recLesson:l}:{lesson:l});
+  const reset=l && l!==activeDeck().recLesson;
+  if (changeSelection(l?{lesson:l,recLesson:l}:{lesson:l}) && reset) resetTimer();
   e.target.blur();
 };
 $('recLesson').onchange=e=>{
-  resetTimer(); changeSelection({recLesson:e.target.value}); e.target.blur();
+  if (changeSelection({recLesson:e.target.value})) resetTimer();
+  e.target.blur();
 };
 function changeMode(mode) {
   if (state.view.mode===mode) return;
-  pauseTimer(); state.view.mode=mode; prepareRound(); persist(); draw();
+  const next={...state,view:{...state.view,mode},[state.view.active]:prepareRound(activeDeck())};
+  if (!commit(next)) return;
+  pauseTimer(); draw();
 }
 for (const mode of modes) {
   const tab=$(mode+'Tab');
@@ -1104,7 +1134,7 @@ for (const mode of modes) {
     if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
     e.preventDefault();
     const other=e.key==='Home'?'flash':e.key==='End'?'retell':(isFlash()?'retell':'flash');
-    changeMode(other); $(other+'Tab').focus();
+    changeMode(other); $(state.view.mode+'Tab').focus();
   };
 }
 document.addEventListener('keydown',e=>{
@@ -1186,7 +1216,7 @@ function setReference(open) {
 $('peek').onclick=()=>setReference(!reference);
 function rollover() {
   if (activeDeck().day===today()) return false;
-  prepareRound(); persist();
+  if (!commitDeck(prepareRound(activeDeck()))) return true;
   if (isFlash()) drawCard();
   toast('已按本地日期更新复习队列');
   return true;
@@ -1196,7 +1226,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 window.addEventListener('pageshow',()=>rollover());
 window.addEventListener('storage',event=>{
-  if (event.key===null || event.key.startsWith(prefix)) warning('进度在其他标签页有变化，请刷新后再继续练习。');
+  if (!temporary && (event.key===null || event.key.startsWith(prefix))) warning('进度在其他标签页有变化，请刷新后再继续练习。');
 });
 setInterval(()=>{ if (!document.hidden) rollover(); },30000);
 
@@ -1240,7 +1270,10 @@ try {
     document.querySelector('meta[name="theme-color"]').content='#16141c';
   }
 } catch {}
-prepareRound(); persist(); draw();
+// 首次写入失败仍展示初始卡片，后续评分可以重试，不自动切换到临时练习。
+state[state.view.active]=prepareRound(activeDeck());
+persist(state);
+draw();
 try { installInfo(); } catch {} // 图标生成失败不影响练习
 })();
 </script>
